@@ -683,7 +683,11 @@ Header actions mohou horizontálně scrollovat.
 
 ## 26. GitHub Pages
 
-Workflow:
+Validation workflow:
+
+.github/workflows/ci.yml
+
+Deployment workflow:
 
 .github/workflows/deploy-pages.yml
 
