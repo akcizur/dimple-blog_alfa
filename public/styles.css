@@ -3486,7 +3486,9 @@ body,
   --dimple-neu-control:
     0 3px 9px rgba(24, 30, 40, .07),
     inset 0 1px 0 rgba(255, 255, 255, .98);
-  --dimple-neu-pointer: rgba(255, 255, 255, .62);
+  --dimple-reflection-strong: rgba(255, 255, 255, .22);
+  --dimple-reflection-mid: rgba(255, 255, 255, .14);
+  --dimple-reflection-soft: rgba(255, 255, 255, .08);
 }
 
 :root[data-theme='dark'] {
@@ -3501,7 +3503,9 @@ body,
   --dimple-neu-control:
     0 3px 10px rgba(0, 0, 0, .26),
     inset 0 1px 0 rgba(255, 255, 255, .06);
-  --dimple-neu-pointer: rgba(255, 255, 255, .095);
+  --dimple-reflection-strong: rgba(255, 255, 255, .085);
+  --dimple-reflection-mid: rgba(255, 255, 255, .055);
+  --dimple-reflection-soft: rgba(255, 255, 255, .03);
 }
 
 /* Follow the pointer with a soft reflection inside each existing card.
@@ -3524,13 +3528,29 @@ body,
   border-radius: inherit;
   background:
     radial-gradient(
-      210px circle at var(--glow-x, 50%) var(--glow-y, 50%),
-      var(--dimple-neu-pointer),
-      transparent 74%
+      ellipse 46% 25% at calc(var(--glow-x, 50%) - 10%) calc(var(--glow-y, 50%) - 8%),
+      var(--dimple-reflection-strong) 0%,
+      transparent 78%
+    ),
+    radial-gradient(
+      ellipse 27% 49% at calc(var(--glow-x, 50%) + 12%) calc(var(--glow-y, 50%) + 9%),
+      var(--dimple-reflection-mid) 0%,
+      transparent 80%
+    ),
+    radial-gradient(
+      ellipse 59% 18% at calc(var(--glow-x, 50%) + 19%) calc(var(--glow-y, 50%) - 13%),
+      var(--dimple-reflection-soft) 0%,
+      transparent 84%
     );
+  filter: blur(24px);
+  mix-blend-mode: soft-light;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 260ms ease;
+  transform: scale(1.06);
+  transition:
+    opacity 360ms ease,
+    filter 420ms ease,
+    transform 420ms cubic-bezier(.2, .7, .2, 1);
 }
 
 .post-link[data-glow='true'] > .post > * {
@@ -3548,6 +3568,28 @@ body,
     background-color var(--motion-duration-hover) ease,
     border-color var(--motion-duration-hover) ease,
     box-shadow 260ms ease;
+}
+
+/* Let the reflections settle rather than snapping with every pointer event. */
+@property --glow-x {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --glow-y {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+.post-link[data-glow='true'] > .post::after {
+  transition:
+    opacity 360ms ease,
+    filter 420ms ease,
+    transform 420ms cubic-bezier(.2, .7, .2, 1),
+    --glow-x 180ms ease-out,
+    --glow-y 180ms ease-out;
 }
 
 .post-link:focus-visible .post-list,
@@ -3569,7 +3611,9 @@ body,
 
   .post-link[data-glow='true']:hover > .post::after,
   .post-link[data-glow='true']:focus-visible > .post::after {
-    opacity: 1;
+    opacity: .68;
+    filter: blur(27px);
+    transform: scale(1.1);
   }
 
   .nav-button:hover,
