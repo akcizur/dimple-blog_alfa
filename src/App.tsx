@@ -9,7 +9,7 @@ import {
   X,
 } from 'lucide-react'
 import { PostPage } from './components/PostPage'
-import { PostCard } from './components/PostCard'
+import { HomePage } from './components/HomePage'
 import { posts } from './data/posts'
 import { VIEW_MODE_ORDER, VIEW_MODES } from './config/viewModes'
 import { usePreferences } from './hooks/usePreferences'
@@ -332,9 +332,19 @@ export default function App() {
     : undefined
 
   useEffect(() => {
-    document.title = selectedPost
-      ? selectedPost.title + ' | Dimple'
-      : 'Dimple | Independent writing'
+    const title = selectedPost?.seoTitle ?? 'Dimple | The Quiet Journal'
+    const description = selectedPost?.excerpt ??
+      'An independent journal about writing, thinking, and making things with care.'
+
+    document.title = title
+    const descriptionTag = document.querySelector<HTMLMetaElement>('meta[name="description"]')
+    if (descriptionTag) descriptionTag.content = description
+
+    const socialTitle = document.querySelector<HTMLMetaElement>('meta[property="og:title"]')
+    if (socialTitle) socialTitle.content = title
+
+    const socialDescription = document.querySelector<HTMLMetaElement>('meta[property="og:description"]')
+    if (socialDescription) socialDescription.content = description
   }, [selectedPost])
 
   const filteredPosts = useMemo(() => {
@@ -342,7 +352,7 @@ export default function App() {
     if (!query) return posts
 
     return posts.filter(post =>
-      [post.title, post.excerpt, post.category, post.date]
+      [post.title, post.excerpt, post.category, post.date, ...post.tags, post.content]
         .some(value => normalizeSearchValue(value).includes(query)),
     )
   }, [searchQuery])
@@ -656,9 +666,12 @@ export default function App() {
     <div className="app" onClick={handleAppClick} onPointerMove={handleGlowPointerMove}>
       <header ref={headerRef} className={'site-header' + (searchOpen ? ' has-search-open' : '')}>
         <div className="header-inner">
-          <a className="brand brand-link soft-emboss soft-emboss--header" href="./" aria-label="Dimple home">
-            Dimple
-          </a>
+          <div className="brand-lockup">
+            <a className="brand brand-link" href="./" aria-label="Dimple home">
+              DIMPLE<span className="brand-period">.</span>
+            </a>
+            <span className="brand-note">INDEPENDENT JOURNAL</span>
+          </div>
 
           <nav className="header-actions" aria-label="Site controls">
             {!selectedPost && (
@@ -745,7 +758,7 @@ export default function App() {
                     pageRef.current?.querySelector<HTMLAnchorElement>('.posts .post-link')?.click()
                   }
                 }}
-                placeholder="Search by title, topic, or date..."
+                placeholder="Search titles, topics, and the full text..."
                 aria-label="Search posts"
                 aria-keyshortcuts="Control+K Meta+K"
                 tabIndex={searchOpen ? 0 : -1}
@@ -772,61 +785,12 @@ export default function App() {
       {selectedPost ? (
         <PostPage post={selectedPost} posts={posts} />
       ) : (
-        <main className="main-content">
-          <section className="hero">
-            <h1 className="hero-title soft-emboss soft-emboss--canvas" data-transition-item="hero-title">
-              Writing about craft,<br />ideas, and the work.
-            </h1>
-            <p className="hero-copy" data-transition-item="hero-copy">
-              Dimple is an independent blog about writing, thinking, and building things worth reading. Published weekly.
-            </p>
-            <code className="site-chip" data-transition-item="site-chip">dimple.blog</code>
-          </section>
-
-          <div className="posts-heading" data-transition-item="posts-heading">
-            <h2 className="soft-emboss soft-emboss--canvas">Posts</h2>
-            <span aria-live="polite">
-              {searchQuery
-                ? `${filteredPosts.length} of ${posts.length} articles`
-                : `${posts.length} articles`}
-            </span>
-          </div>
-
-          <div className={VIEW_MODES[viewMode].containerClass}>
-            {filteredPosts.map((post, index) => (
-              <PostCard
-                key={post.id}
-                post={post}
-                mode={viewMode}
-                index={index}
-                searchQuery={searchQuery}
-                articleClassName={`post post-${viewMode}`}
-              />
-            ))}
-          </div>
-
-          {searchQuery && filteredPosts.length === 0 && (
-            <div className="empty-search" data-transition-item="empty-search">
-              <Search className="ui-icon" size={20} strokeWidth={2} aria-hidden="true" />
-              <strong>No posts found</strong>
-              <span>Try a different search.</span>
-              <button
-                type="button"
-                className="empty-search-reset"
-                onClick={() => setSearchQuery('')}
-              >
-                Clear search
-              </button>
-            </div>
-          )}
-
-          <section className="newsletter" data-transition-item="newsletter">
-            <div className="newsletter-copy">
-              <h3 className="soft-emboss soft-emboss--glass">Get it in your inbox</h3>
-              <p>Email subscriptions are not connected yet. This section will be activated when a real mailing service is configured.</p>
-            </div>
-          </section>
-        </main>
+        <HomePage
+          posts={filteredPosts}
+          allPosts={posts}
+          mode={viewMode}
+          searchQuery={searchQuery}
+        />
       )}
         </div>
       </div>
@@ -834,7 +798,7 @@ export default function App() {
       <footer className="site-footer">
         <div className="footer-inner">
           <div className="footer-copy">
-            <span><strong>DIMPLE</strong> · Independent writing</span>
+            <span><strong>DIMPLE</strong> · The Quiet Journal</span>
             <span>© 2026</span>
           </div>
 
