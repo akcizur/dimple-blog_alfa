@@ -649,6 +649,8 @@ export default function App() {
     )
 
     const syncPost = (event: PopStateEvent) => {
+      setSearchOpen(false)
+      setSettingsOpen(false)
       historyBackPendingRef.current = false
       const nextIndex = Number.isInteger(event.state?.__kaapHistoryIndex)
         ? event.state.__kaapHistoryIndex as number
