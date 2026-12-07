@@ -3468,3 +3468,110 @@ body,
     margin-top: 32px;
   }
 }
+
+/* -------------------------------------------------------------------------- */
+/* Quiet neuromorphic hover                                                   */
+/* Keep Dimple's existing monochrome surfaces, geometry and layout intact.   */
+/* -------------------------------------------------------------------------- */
+
+:root:not([data-theme='dark']) {
+  --dimple-neu-raised:
+    0 7px 18px rgba(22, 27, 35, .055),
+    0 2px 5px rgba(22, 27, 35, .035),
+    inset 0 1px 0 rgba(255, 255, 255, .96);
+  --dimple-neu-pressed:
+    inset 0 2px 5px rgba(22, 27, 35, .055),
+    inset 0 -1px 0 rgba(255, 255, 255, .9);
+  --dimple-neu-control:
+    0 2px 7px rgba(22, 27, 35, .055),
+    inset 0 1px 0 rgba(255, 255, 255, .94);
+}
+
+:root[data-theme='dark'] {
+  --dimple-neu-raised:
+    0 8px 19px rgba(0, 0, 0, .28),
+    0 2px 5px rgba(0, 0, 0, .2),
+    inset 0 1px 0 rgba(255, 255, 255, .045);
+  --dimple-neu-pressed:
+    inset 0 2px 5px rgba(0, 0, 0, .24),
+    inset 0 -1px 0 rgba(255, 255, 255, .035);
+  --dimple-neu-control:
+    0 2px 8px rgba(0, 0, 0, .2),
+    inset 0 1px 0 rgba(255, 255, 255, .045);
+}
+
+/* The card only gains a soft lift and shallow light/shade. Its size, radius,
+   spacing and existing directional motion are deliberately unchanged. */
+.post-grid,
+.posts-magazine .post-magazine.is-featured,
+.post-related-card {
+  transition:
+    transform var(--motion-duration-hover) var(--motion-ease-standard),
+    background-color var(--motion-duration-hover) ease,
+    border-color var(--motion-duration-hover) ease,
+    box-shadow var(--motion-duration-hover) ease;
+}
+
+.post-link:focus-visible .post-grid,
+.posts-magazine .post-link:focus-visible .post-magazine.is-featured,
+.post-related-card:focus-visible {
+  box-shadow: var(--dimple-neu-raised);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .post-link:hover .post-grid,
+  .posts-magazine .post-link:hover .post-magazine.is-featured,
+  .post-related-card:hover {
+    box-shadow: var(--dimple-neu-raised);
+  }
+
+  .nav-button:hover,
+  .footer-icon-link:hover,
+  .empty-search-reset:hover {
+    box-shadow: var(--dimple-neu-control);
+  }
+}
+
+/* A quiet inset response makes circular controls feel tactile without
+   changing their silhouette or introducing a new button treatment. */
+.nav-button,
+.footer-icon-link,
+.empty-search-reset {
+  transition:
+    background-color var(--motion-duration-hover) ease,
+    border-color var(--motion-duration-hover) ease,
+    color var(--motion-duration-hover) ease,
+    transform var(--motion-duration-press) var(--motion-ease-standard),
+    box-shadow var(--motion-duration-hover) ease;
+}
+
+.nav-button:active,
+.footer-icon-link:active,
+.empty-search-reset:active,
+.post-link:active .post-grid,
+.posts-magazine .post-link:active .post-magazine.is-featured,
+.post-related-card:active {
+  box-shadow: var(--dimple-neu-pressed);
+}
+
+@media (hover: none) {
+  .post-link:hover .post-grid,
+  .posts-magazine .post-link:hover .post-magazine.is-featured,
+  .post-related-card:hover,
+  .nav-button:hover,
+  .footer-icon-link:hover,
+  .empty-search-reset:hover {
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .post-grid,
+  .posts-magazine .post-magazine.is-featured,
+  .post-related-card,
+  .nav-button,
+  .footer-icon-link,
+  .empty-search-reset {
+    transition: none !important;
+  }
+}
