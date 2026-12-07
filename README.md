@@ -1,16 +1,20 @@
-# Dimple / KAAP
+# Dimple
 
 > Malé statické publikační rozhraní postavené na Vite + React + TypeScript, navržené pro minimalistický osobní publishing frontend a GitHub Pages.
 
-**Repository:** akcizur/kaap  
+**Repository:** akcizur/dimple-blog_alfa  
 **UI brand:** Dimple  
 **package.json name:** dimple  
-**GitHub Pages:** https://akcizur.github.io/kaap/  
+**GitHub Pages:** https://akcizur.github.io/dimple-blog_alfa/  
 **Website reference:** https://dimple.blog  
 **Default branch:** main  
 **Documented revision:** 24 November 2026 · exclusive motion framework
 
 ---
+
+## UX refresh
+
+The interface follows the Refined Editorial direction: a neutral monochrome canvas, restrained card surfaces, pill-shaped search, directional article navigation, and reduced-motion-aware hover feedback. Search is accent-insensitive, highlights matching text, and supports keyboard navigation to the first result. Article detail includes related reading and previous/next navigation; the six demo entries still contain excerpts rather than full article bodies.
 
 ## 1. Co projekt je
 
@@ -46,7 +50,7 @@ Hlavní technické části:
 
 | Vrstva | Hodnota |
 |---|---|
-| repository | akcizur/kaap |
+| repository | akcizur/dimple-blog_alfa |
 | package name | dimple |
 | application brand | Dimple |
 | website | dimple.blog |
@@ -722,7 +726,7 @@ vite.config.ts používá:
 - jinak GitHub Actions + název repository,
 - lokálně /.
 
-Pro repository akcizur/kaap tak GitHub Pages build míří na:
+Pro repository akcizur/dimple-blog_alfa tak GitHub Pages build míří na:
 
 /kaap/
 
@@ -930,7 +934,7 @@ Tyto tři soubory tvoří dokumentační source of truth projektu.
 
 ## 37. Repository
 
-https://github.com/akcizur/kaap
+https://github.com/akcizur/dimple-blog_alfa
 
 ---
 

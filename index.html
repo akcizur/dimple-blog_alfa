@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f1f2f5" />
+    <meta name="theme-color" content="#ffffff" />
     <meta
       name="description"
-      content="Dimple — independent writing about craft, ideas, and the work."
+      content="Dimple is an independent editorial space for writing about craft, ideas, and the work."
     />
     <script>
       (() => {
@@ -24,13 +24,13 @@
           root.style.colorScheme = theme
 
           const themeColor = document.querySelector('meta[name="theme-color"]')
-          if (themeColor) themeColor.content = theme === 'dark' ? '#090a0d' : '#f1f2f5'
+          if (themeColor) themeColor.content = theme === 'dark' ? '#090a0d' : '#ffffff'
         } catch {
           // Keep the default theme when browser storage is unavailable.
         }
       })()
     </script>
-    <title>Dimple</title>
+    <title>Dimple | Independent writing</title>
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>

@@ -583,8 +583,8 @@ Timing a easing se řídí společným frameworkem v src/motion/index.ts a CSS t
 - icon: 240ms,
 - panel: 300ms,
 - theme: 420ms,
-- route exit: 190ms,
-- route enter: 260ms.
+- route exit: 250ms,
+- route enter: 380ms.
 
 Používej opacity, color, background-color, border-color a malé transformace. Layout změna používá shared-element View Transitions; starší prohlížeče mají měřený FLIP fallback. Zachovej scroll anchor a zabraň překryvu interakcí během přesunu. Trvalé dekorativní smyčky nejsou povolené.
 
@@ -742,7 +742,7 @@ Runtime je v src/motion/index.ts. Exportuje MOTION presety, motionDirector, Moti
 - CSS vlastní hover a surface feedback; WAAPI vlastní pohyb ikony a celé stránky. Jedna vlastnost jednoho elementu nesmí mít dva vlastníky.
 
 ### Časování
-- press 120ms, hover 180ms, icon 240ms, panel 300ms, theme 420ms, route exit 190ms, route enter 260ms.
+- press 120ms, hover 180ms, icon 240ms, panel 300ms, theme 420ms, route exit 250ms, route enter 380ms.
 
 ### Navigace
 Otevření článku posílá seznam doleva a detail vstupuje zprava. Zpět a Forward používají opačný směr. Odchozí animace se dokončí a připne před výměnou obsahu; vstupní začne až po commitu nové stránky. Žádný crossfade ani překryv dvou stránek.
@@ -756,3 +756,16 @@ Každá WAAPI animace má cancel handle. Route cleanup uklidí aktivní efekty a
 ## 38. Search panel layout
 
 The open search panel is part of the sticky header's normal document flow. It expands the header and pushes page content down instead of covering the hero or the first article. The search field remains a pill; keyboard focus is indicated on the pill container, never by a rectangular browser outline on the inner input.
+
+
+## 39. Refined Editorial UX
+
+- Light theme uses a neutral white canvas; dark theme remains near-black.
+- Text is solid and readable: no emboss, text-fill tricks, or decorative gradients.
+- Search uses a pill field, accent-insensitive matching, keyboard selection, and restrained match highlighting.
+- Interactive icon controls remain true circles; text actions and search use pill geometry.
+- Article detail includes archive position, related posts, and previous/next navigation.
+- Grid and featured surfaces are the only places where rounded content-card geometry is introduced.
+- Hover never changes application state. It gives a small visual response and has an equivalent focus-visible state.
+- Route motion: 250ms exit and 380ms enter; route transitions remain serial and direction-aware.
+- The six current demo posts contain excerpts only. Do not display a reading progress indicator until full article bodies exist.
