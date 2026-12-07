@@ -14,7 +14,7 @@
 
 ## UX refresh
 
-The interface follows the Refined Editorial direction: a neutral monochrome canvas, restrained card surfaces, pill-shaped search, directional article navigation, and reduced-motion-aware hover feedback. Search is accent-insensitive and supports keyboard navigation to the first result. Article detail includes related reading and previous/next navigation; the six demo entries still contain excerpts rather than full article bodies.
+The interface follows the Refined Editorial direction: a neutral monochrome canvas, restrained card surfaces, pill-shaped search, directional article navigation, and reduced-motion-aware hover feedback. Search is accent-insensitive, highlights matching text, and supports keyboard navigation to the first result. Article detail includes related reading and previous/next navigation; the six demo entries still contain excerpts rather than full article bodies.
 
 ## 1. Co projekt je
 

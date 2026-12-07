@@ -3318,3 +3318,22 @@ body,
     transition: none !important;
   }
 }
+
+
+/* Search result emphasis */
+.search-match {
+  padding: 0 1px;
+  border-radius: 2px;
+  background: var(--surface-strong);
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--text-soft);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .search-match {
+    text-decoration: none;
+  }
+}

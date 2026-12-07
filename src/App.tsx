@@ -785,7 +785,7 @@ export default function App() {
 
           <div className="posts-heading" data-transition-item="posts-heading">
             <h2 className="soft-emboss soft-emboss--canvas">Posts</h2>
-            <span>
+            <span aria-live="polite">
               {searchQuery
                 ? `${filteredPosts.length} of ${posts.length} articles`
                 : `${posts.length} articles`}
@@ -799,6 +799,7 @@ export default function App() {
                 post={post}
                 mode={viewMode}
                 index={index}
+                searchQuery={searchQuery}
                 articleClassName={`post post-${viewMode}`}
               />
             ))}
