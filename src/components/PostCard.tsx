@@ -1,5 +1,4 @@
 import type { CSSProperties } from 'react'
-import { ArrowUpRight } from 'lucide-react'
 import type { Post } from '../data/posts'
 import type { ViewMode } from '../config/viewModes'
 
@@ -50,149 +49,53 @@ function highlightSearchMatch(value: string, query: string) {
 }
 
 export function PostCard({ post, mode, index, searchQuery, articleClassName }: PostCardProps) {
-  const transitionStyle = {
+  const viewTransitionStyle = {
     viewTransitionName: 'post-card-' + post.id,
   } as CSSProperties
-  const number = String(index + 1).padStart(2, '0')
-  const title = highlightSearchMatch(post.title, searchQuery)
-  const category = highlightSearchMatch(post.category, searchQuery)
-  const excerpt = highlightSearchMatch(post.excerpt, searchQuery)
-
-  if (mode === 'magazine' && index === 0) {
+  if (mode === 'compact') {
     return (
-      <a
-        className="post-link post-link--feature"
-        href={'?post=' + post.id}
-        style={transitionStyle}
-        aria-label={'Read ' + post.title}
-        data-transition-item="post-card"
-        data-post-id={post.id}
-      >
-        <article className={articleClassName + ' is-featured'}>
-          <div className="feature-copy">
-            <div className="post-kicker">
-              <span>{category}</span>
-              <i aria-hidden="true">/</i>
-              <span>{post.date}</span>
-            </div>
-            <span className="feature-label">THE LEAD STORY</span>
-            <h3>{title}</h3>
-            <p>{excerpt}</p>
-            <span className="feature-read-link">Read the story <ArrowUpRight size={15} strokeWidth={1.8} aria-hidden="true" /></span>
-          </div>
-          <div className="feature-art" aria-hidden="true">
-            <span className="feature-art-caption">DIMPLE JOURNAL</span>
-            <strong>{number}</strong>
-            <span className="feature-art-bottom">A THOUGHT, GIVEN ROOM</span>
-          </div>
-          <div className="feature-meta">
-            <span>{post.readTime} read</span>
-            <span>{post.wordCount.toLocaleString('en-US')} words</span>
-            <span>№ {number}</span>
-          </div>
-        </article>
-      </a>
+      <a className="post-link" href={`?post=${post.id}`} style={viewTransitionStyle} aria-label={`Read ${post.title}`} data-transition-item="post-card" data-post-id={post.id}><article className={articleClassName} tabIndex={0}>
+        <div className="compact-copy">
+          <span className="post-category">{highlightSearchMatch(post.category, searchQuery)}</span>
+          <span className="compact-title">{highlightSearchMatch(post.title, searchQuery)}</span>
+        </div>
+        <span className="compact-date post-date-text">{post.date}</span>
+      </article></a>
     )
   }
 
   if (mode === 'magazine') {
     return (
-      <a
-        className="post-link post-link--magazine-row"
-        href={'?post=' + post.id}
-        style={transitionStyle}
-        aria-label={'Read ' + post.title}
-        data-transition-item="post-card"
-        data-post-id={post.id}
+      <a className="post-link" href={`?post=${post.id}`} style={viewTransitionStyle} aria-label={`Read ${post.title}`} data-transition-item="post-card" data-post-id={post.id}><article
+        className={`${articleClassName}${index === 0 ? ' is-featured' : ''}`}
+        tabIndex={0}
       >
-        <article className="post post-magazine-row">
-          <span className="post-row-number">{number}</span>
-          <div className="post-row-copy">
-            <span className="post-kicker">{category} <i aria-hidden="true">/</i> {post.date}</span>
-            <h3>{title}</h3>
-            <p>{excerpt}</p>
-          </div>
-          <span className="post-row-readtime">{post.readTime}</span>
-          <ArrowUpRight className="post-row-arrow" size={17} strokeWidth={1.7} aria-hidden="true" />
-        </article>
-      </a>
+        <div className="post-kicker">{highlightSearchMatch(post.category, searchQuery)} · <span className="post-kicker-date">{post.date}</span></div>
+        <h4 className="soft-emboss soft-emboss--glass">{highlightSearchMatch(post.title, searchQuery)}</h4>
+        {index === 0 && <p>{highlightSearchMatch(post.excerpt, searchQuery)}</p>}
+      </article></a>
     )
   }
 
   if (mode === 'grid') {
     return (
-      <a
-        className="post-link"
-        href={'?post=' + post.id}
-        style={transitionStyle}
-        aria-label={'Read ' + post.title}
-        data-transition-item="post-card"
-        data-post-id={post.id}
-      >
-        <article className={articleClassName}>
-          <div className="grid-card-top">
-            <span className="post-kicker">{category}</span>
-            <span className="grid-card-number">{number}</span>
-          </div>
-          <h3>{title}</h3>
-          <p>{excerpt}</p>
-          <div className="grid-card-bottom">
-            <span>{post.date}</span>
-            <span>{post.readTime} read</span>
-            <ArrowUpRight size={16} strokeWidth={1.8} aria-hidden="true" />
-          </div>
-        </article>
-      </a>
-    )
-  }
-
-  if (mode === 'compact') {
-    return (
-      <a
-        className="post-link"
-        href={'?post=' + post.id}
-        style={transitionStyle}
-        aria-label={'Read ' + post.title}
-        data-transition-item="post-card"
-        data-post-id={post.id}
-      >
-        <article className={articleClassName}>
-          <span className="compact-number">{number}</span>
-          <span className="compact-category">{category}</span>
-          <span className="compact-title">{title}</span>
-          <span className="compact-date">{post.date}</span>
-          <span className="compact-readtime">{post.readTime}</span>
-          <ArrowUpRight className="compact-arrow" size={15} strokeWidth={1.7} aria-hidden="true" />
-        </article>
-      </a>
+      <a className="post-link" href={`?post=${post.id}`} style={viewTransitionStyle} aria-label={`Read ${post.title}`} data-transition-item="post-card" data-post-id={post.id}><article className={articleClassName} tabIndex={0}>
+        <div className="post-kicker">{highlightSearchMatch(post.category, searchQuery)}</div>
+        <h4 className="soft-emboss soft-emboss--glass">{highlightSearchMatch(post.title, searchQuery)}</h4>
+        <p>{highlightSearchMatch(post.excerpt, searchQuery)}</p>
+        <div className="post-date post-date-text">{post.date}</div>
+      </article></a>
     )
   }
 
   return (
-    <a
-      className="post-link"
-      href={'?post=' + post.id}
-      style={transitionStyle}
-      aria-label={'Read ' + post.title}
-      data-transition-item="post-card"
-      data-post-id={post.id}
-    >
-      <article className={articleClassName}>
-        <span className="list-number">{number}</span>
-        <div className="list-copy">
-          <div className="post-kicker">
-            <span>{category}</span>
-            <i aria-hidden="true">/</i>
-            <span>{post.date}</span>
-          </div>
-          <h3>{title}</h3>
-          <p>{excerpt}</p>
-        </div>
-        <div className="list-meta">
-          <span>{post.readTime} read</span>
-          <ArrowUpRight size={17} strokeWidth={1.7} aria-hidden="true" />
-        </div>
-      </article>
-    </a>
+    <a className="post-link" href={`?post=${post.id}`} style={viewTransitionStyle} aria-label={`Read ${post.title}`} data-transition-item="post-card" data-post-id={post.id}><article className={articleClassName} tabIndex={0}>
+      <h4 className="soft-emboss soft-emboss--glass">{highlightSearchMatch(post.title, searchQuery)}</h4>
+      <p>{highlightSearchMatch(post.excerpt, searchQuery)}</p>
+      <div className="post-meta">
+        <span>{highlightSearchMatch(post.category, searchQuery)}</span>
+        <span><span className="post-date-text">{post.date}</span> · {post.readTime}</span>
+      </div>
+    </article></a>
   )
 }
