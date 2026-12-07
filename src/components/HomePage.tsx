@@ -10,9 +10,10 @@ type HomePageProps = {
   allPosts: Post[]
   mode: ViewMode
   searchQuery: string
+  onClearSearch: () => void
 }
 
-export function HomePage({ posts, allPosts, mode, searchQuery }: HomePageProps) {
+export function HomePage({ posts, allPosts, mode, searchQuery, onClearSearch }: HomePageProps) {
   const [activeCategory, setActiveCategory] = useState('All')
 
   const categories = useMemo(
@@ -131,8 +132,12 @@ export function HomePage({ posts, allPosts, mode, searchQuery }: HomePageProps) 
             <Search size={22} strokeWidth={1.6} aria-hidden="true" />
             <strong>No entries in this corner of the archive.</strong>
             <span>Try another topic or return to all articles.</span>
-            <button type="button" className="text-action" onClick={() => setActiveCategory('All')}>
-              Show every article <ArrowUpRight size={14} aria-hidden="true" />
+            <button
+              type="button"
+              className="text-action"
+              onClick={isSearching ? onClearSearch : () => setActiveCategory('All')}
+            >
+              {isSearching ? 'Clear search' : 'Show every article'} <ArrowUpRight size={14} aria-hidden="true" />
             </button>
           </div>
         )}
