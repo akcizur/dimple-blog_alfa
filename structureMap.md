@@ -1,119 +1,208 @@
-# Dimple · Structure Map
+# Structure Map
 
-## Application flow
+## 1. Účel
 
-~~~text
+Technická mapa aktuální implementace Dimple / KAAP. Popisuje existující soubory a skutečné datové toky; neplánované komponenty se zde neuvádějí jako hotové.
+
+## 2. Root tree
+
+```text
+dimple-blog_alfa/
+├── .github/workflows/
+│   ├── ci.yml
+│   └── deploy-pages.yml
+├── public/
+│   ├── .nojekyll
+│   └── styles.css
+├── src/
+│   ├── components/
+│   │   ├── PostCard.tsx
+│   │   └── PostPage.tsx
+│   ├── config/viewModes.ts
+│   ├── data/posts.ts
+│   ├── hooks/usePreferences.ts
+│   ├── motion/
+│   │   └── index.ts
+│   ├── App.tsx
+│   ├── main.tsx
+│   └── vite-env.d.ts
+├── designRules.md
+├── index.html
+├── package.json
+├── README.md
+├── tsconfig.json
+└── vite.config.ts
+```
+
+## 3. Ownership
+
+| Soubor | Odpovědnost |
+|---|---|
+| `index.html` | HTML shell, základní metadata a načtení aplikace |
+| `src/main.tsx` | fonty a React bootstrap |
+| `src/App.tsx` | kompozice stránky, search, výběr článku a navbar controls |
+| `src/components/PostCard.tsx` | prezentace položky v jednom ze čtyř layoutů |
+| `src/components/PostPage.tsx` | detail a dlouhé čtení článku |
+| `src/components/MarkdownContent.tsx` | bezpečné vykreslení Markdown bloku a inline syntaxe |
+| `src/content/posts/*.md` | samostatné texty článků |
+| `src/config/viewModes.ts` | pořadí, ikony, popisky a CSS třídy layoutů |
+| `src/data/posts.ts` | statická data šesti článků a typ Post |
+| `src/hooks/usePreferences.ts` | theme a viewMode v React state + localStorage |
+| `src/motion/index.ts` | sdílené motion presety, exkluzivní kanály, WAAPI a rušení animací |
+| `public/styles.css` | globální CSS, tokeny, komponenty a responsive pravidla |
+| `vite.config.ts` | React plugin a GitHub Pages base path |
+| `.github/workflows/ci.yml` | TypeScript a produkční build na push a pull request |
+| `.github/workflows/deploy-pages.yml` | build a deployment na GitHub Pages |
+
+## 4. Dependency flow
+
+```text
 index.html
   └── src/main.tsx
-        └── src/App.tsx
-              ├── hooks/usePreferences.ts
-              ├── config/viewModes.ts
-              ├── data/posts.ts
-              │     └── content/posts/*.md
-              ├── components/HomePage.tsx
-              │     └── components/PostCard.tsx
-              ├── components/PostPage.tsx
-              │     └── components/MarkdownContent.tsx
-              └── motion/index.ts
-~~~
+       └── src/App.tsx
+            ├── src/data/posts.ts
+            ├── src/config/viewModes.ts
+            ├── src/hooks/usePreferences.ts
+            ├── components/PostCard.tsx
+            └── components/PostPage.tsx
+```
 
-## Responsibilities
+Globální stylesheet `public/styles.css` se načítá z HTML shellu; není importován jako CSS modul v React stromu.
 
-| Path | Responsibility |
+## 5. App state
+
+`App.tsx` vlastní:
+- `searchOpen`
+- `searchQuery`
+- `selectedPostId`
+
+`usePreferences()` vlastní:
+- `theme`
+- `viewMode`
+
+Odvozené hodnoty:
+- `selectedPost` — dohledání postu podle ID
+- `filteredPosts` — klientský filtr datasetu
+
+Newsletter nemá stav přihlášení ani submit handler. UI výslovně informuje, že integrace zatím není připojena.
+
+## 6. Preferences a persistence
+
+Storage keys:
+- `dimple-theme`
+- `dimple-view`
+
+Theme se inicializuje z validní hodnoty localStorage, jinak z `prefers-color-scheme`, s fallbackem na light. View mode se načítá pouze tehdy, pokud odpovídá klíči v `VIEW_MODES`; fallback je list.
+
+Zápis do localStorage probíhá v efektu hooku po změně preferences.
+
+## 7. Post data
+
+Aktuální typ:
+
+```ts
+type Post = {
+  id: number
+  title: string
+  excerpt: string
+  category: string
+  date: string
+  readTime: string
+}
+```
+
+Metadata šesti položek jsou v `src/data/posts.ts`. Každý text je v samostatném Markdown souboru pod `src/content/posts/`; importuje se pomocí Vite `?raw`. Model zahrnuje slug, tagy, related IDs, počet slov a vypočtený čas čtení.
+
+## 8. View modes
+
+`src/config/viewModes.ts` definuje pořadí:
+1. list
+2. grid
+3. magazine
+4. compact
+
+Konfigurace poskytuje ikonu, label, wrapper class a className karty. `App.tsx` nyní používá `VIEW_MODES[viewMode].containerClass` přímo na wrapperu seznamu; wrapper a prezentační režim karty tak sdílejí stejný zdroj konfigurace.
+
+## 9. Search
+
+Search je synchronní klientský filtr nad title, excerpt, category, date, tagy a celým Markdown tělem. Query se trimuje, převádí na lowercase a normalizuje diakritiku.
+
+## 10. Routing
+
+Detail používá query parametr:
+
+```text
+/kaap/?post=1
+```
+
+Při inicializaci aplikace se ID načte z `window.location.search`. Karty jsou běžné anchor odkazy a back link vede na listing. `App.tsx` poslouchá `popstate` a při browser history změně synchronizuje vybrané ID.
+
+Nejde o clean-slug routing ani o staticky generované HTML jednotlivých článků.
+
+## 11. Newsletter
+
+Newsletter provider ani backend nejsou nakonfigurovány. Formulář a simulovaný success stav byly odstraněny. Aktuální sekce pouze transparentně oznamuje, že email subscription není připojeno.
+
+## 12. CSS
+
+Jediný globální stylesheet je `public/styles.css`. Obsahuje:
+- light/dark CSS variables,
+- base styles,
+- header a search panel,
+- hero a post listing,
+- čtyři layouty,
+- newsletter a footer,
+- detail článku,
+- responsive pravidla.
+
+## 13. Build a deployment
+
+`vite.config.ts` vybírá base path v pořadí:
+1. `VITE_BASE_PATH`
+2. `GITHUB_ACTIONS` + název repozitáře
+3. lokální `/`
+
+GitHub Actions workflow reaguje na push do `main` a ruční spuštění. Používá Node 22, `npm install`, `npm run build`, upload `dist` a deploy GitHub Pages.
+
+## 14. Aktuální limity
+
+- Obsah je statický TypeScript dataset.
+- Texty článků jsou v Markdownu a renderer podporuje nadpisy, odstavce, zvýraznění, odkazy, citace, seznamy a code bloky.
+- Routing používá `?post=id`.
+- Newsletter není připojen ke službě.
+- CSS zůstává globální.
+- Tailwind balíčky jsou v dependencies, ale nejsou aktivovány ve Vite konfiguraci.
+- Automatické testy a samostatný typecheck script zatím nejsou součástí package scripts.
+
+## 15. Bezpečná místa pro změny
+
+| Potřeba | Místo |
 |---|---|
-| src/App.tsx | Global app state, URL navigation, search state, theme/layout controls, route and layout transitions |
-| src/components/HomePage.tsx | Journal masthead content, archive header, category filters, result state, view composition |
-| src/components/PostCard.tsx | Rendering for List, Grid, Magazine, and Compact |
-| src/components/PostPage.tsx | Article header, reading progress, share/copy action, related reading, previous/next |
-| src/components/MarkdownContent.tsx | Markdown block and inline rendering without raw HTML |
-| src/config/viewModes.ts | View-mode names, icons, classes, and cycle order |
-| src/data/posts.ts | Article metadata, Markdown imports, word count, estimated reading time |
-| src/content/posts/*.md | Long-form article bodies |
-| src/hooks/usePreferences.ts | Persistent theme and view preferences |
-| src/motion/index.ts | Shared motion presets and exclusive WAAPI channels |
-| public/styles.css | Tokens, typography, layout, component styling, responsive rules |
-| vite.config.ts | Build and GitHub Pages base path |
+| přidání článku | `src/data/posts.ts` |
+| změna datového modelu | `src/data/posts.ts` + consumers |
+| nový layout | `src/config/viewModes.ts`, `PostCard.tsx`, CSS |
+| theme token | `public/styles.css` |
+| navbar/search | `src/App.tsx` |
+| persistent preference | `src/hooks/usePreferences.ts` |
+| detail článku | `src/components/PostPage.tsx` |
+| base path | `vite.config.ts` |
+| deployment | `.github/workflows/deploy-pages.yml` |
 
-## Content model
+## 16. Dokumentační source of truth
 
-The Post type includes:
+- `README.md` — účel, stack a provoz projektu
+- `designRules.md` — vizuální pravidla
+- `structureMap.md` — skutečná technická struktura a datové toky
 
-- id: stable numeric identifier used by the current ?post= URL.
-- slug: future-facing editorial slug.
-- title: display title.
-- excerpt: archive and social description.
-- category: primary category.
-- date: human-readable date.
-- publishedAt: ISO date for semantic time metadata.
-- tags: search terms.
-- content: imported Markdown body.
-- relatedIds: ordered related article identifiers.
-- wordCount: calculated from the body.
-- readTime: calculated at 220 words per minute.
-- seoTitle: derived title used by document metadata.
+## 17. Motion framework
 
-Metadata and Markdown body are deliberately separate. Add a body file under src/content/posts/, import it with Vite's ?raw suffix, add the import to contentById, and add a matching metadata entry.
+src/motion/index.ts je jediným runtime vlastníkem WAAPI animací.
 
-## Markdown renderer
+- MOTION obsahuje route exit/enter a control icon timing.
+- motionDirector spravuje exkluzivní route a single-flight control kanál.
+- beginRoute() ruší aktivní motion a blokuje další control animace.
+- endRoute() uklidí zbylé efekty a uvolní zámek.
+- play() vrací cancellable MotionHandle.
+- prefersReducedMotion() poskytuje společné rozhodnutí pro okamžitou variantu.
 
-MarkdownContent.tsx supports:
-
-- headings (# through ### output levels),
-- paragraphs,
-- strong and italic emphasis,
-- inline code and fenced code blocks,
-- links,
-- blockquotes,
-- ordered and unordered lists,
-- horizontal rules.
-
-Raw HTML is never inserted into the document. Add renderer support before relying on additional Markdown syntax in article files.
-
-## URL and history
-
-The current static route is:
-
-~~~text
-/?post=1
-~~~
-
-App.tsx reads the query parameter on initial load and listens to popstate. In-app article links are intercepted so route changes can use the motion director while preserving browser Back/Forward and list scroll restoration.
-
-The slug field is present for a later migration to clean editorial URLs. It is not currently used as a route.
-
-## View system
-
-viewModes.ts defines the mode cycle:
-
-1. List
-2. Grid
-3. Magazine
-4. Compact
-
-Each mode has a distinct card composition in PostCard.tsx. Stable viewTransitionName values allow articles to move between layouts without losing their identity.
-
-## Motion ownership
-
-- motionDirector owns route and control WAAPI motion.
-- CSS owns hover, borders, and surface feedback.
-- Native View Transitions own supported shared-layout snapshots.
-- FLIP is the fallback for layout changes in browsers without View Transitions.
-
-Do not stack two animation owners on one element/property. Page exit and entry remain serial.
-
-## Persistence
-
-Local storage keys:
-
-- dimple-theme
-- dimple-view
-
-If storage is unavailable, the current session still works with in-memory state.
-
-## Deployment
-
-- ci.yml: TypeScript check and Vite build.
-- deploy-pages.yml: build and deploy dist/ to GitHub Pages.
-- vite.config.ts: derives the base path from GITHUB_REPOSITORY.
-
-The production path is /dimple-blog_alfa/, generated from the repository name rather than hard-coded.
+CSS tokeny v public/styles.css odpovídají stejné timing stupnici. Layout switch používá shared-element View Transitions a měřený FLIP fallback; zachovává scroll anchor bez reloadu.

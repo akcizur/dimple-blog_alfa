@@ -3,19 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f5f4ef" />
+    <meta name="theme-color" content="#ffffff" />
     <meta
       name="description"
-      content="Dimple is an independent journal about writing, thinking, and making things with care. Less noise. Better questions. Work worth returning to."
+      content="Dimple is an independent editorial space for writing about craft, ideas, and the work."
     />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Dimple" />
-    <meta property="og:title" content="Dimple | The Quiet Journal" />
-    <meta
-      property="og:description"
-      content="An independent journal about writing, thinking, and making things with care."
-    />
-    <meta name="twitter:card" content="summary" />
     <script>
       (() => {
         try {
@@ -32,13 +24,13 @@
           root.style.colorScheme = theme
 
           const themeColor = document.querySelector('meta[name="theme-color"]')
-          if (themeColor) themeColor.content = theme === 'dark' ? '#141512' : '#f5f4ef'
+          if (themeColor) themeColor.content = theme === 'dark' ? '#090a0d' : '#ffffff'
         } catch {
           // Keep the default theme when browser storage is unavailable.
         }
       })()
     </script>
-    <title>Dimple | The Quiet Journal</title>
+    <title>Dimple | Independent writing</title>
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
