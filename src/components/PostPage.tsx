@@ -25,7 +25,7 @@ export function PostPage({ post, posts }: PostPageProps) {
   return (
     <main className="main-content post-page">
       <div className="post-page-topline">
-        <a className="back-link" href="./" aria-label="Back to all posts" data-transition-item="back-link">
+        <a className="back-link" href="./" aria-label="Back to all posts" data-transition-item="back-link" data-cursor-object="true">
           <ArrowLeft className="ui-icon" size={16} strokeWidth={2} aria-hidden="true" />
           <span>All posts</span>
         </a>
@@ -80,6 +80,7 @@ export function PostPage({ post, posts }: PostPageProps) {
             <a
               className="post-related-card"
               href={'?post=' + item.id}
+              data-cursor-object="true"
               key={item.id}
               aria-label={'Read ' + item.title}
             >
@@ -96,7 +97,7 @@ export function PostPage({ post, posts }: PostPageProps) {
 
       <nav className="post-neighbors" aria-label="Article navigation">
         {olderPost ? (
-          <a className="post-neighbor post-neighbor--older" href={'?post=' + olderPost.id}>
+          <a className="post-neighbor post-neighbor--older" href={'?post=' + olderPost.id} data-cursor-object="true">
             <span className="post-neighbor-direction">
               <ArrowLeft size={14} strokeWidth={1.8} aria-hidden="true" />
               Previous article
@@ -111,7 +112,7 @@ export function PostPage({ post, posts }: PostPageProps) {
         )}
 
         {newerPost ? (
-          <a className="post-neighbor post-neighbor--newer" href={'?post=' + newerPost.id}>
+          <a className="post-neighbor post-neighbor--newer" href={'?post=' + newerPost.id} data-cursor-object="true">
             <span className="post-neighbor-direction">
               Next article
               <ArrowRight size={14} strokeWidth={1.8} aria-hidden="true" />
@@ -119,7 +120,7 @@ export function PostPage({ post, posts }: PostPageProps) {
             <strong>{newerPost.title}</strong>
           </a>
         ) : (
-          <a className="post-neighbor post-neighbor--newer" href="./">
+          <a className="post-neighbor post-neighbor--newer" href="./" data-cursor-object="true">
             <span className="post-neighbor-direction">Back to archive</span>
             <strong>Browse all writing</strong>
           </a>
