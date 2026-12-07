@@ -8,7 +8,9 @@ Technická mapa aktuální implementace Dimple / KAAP. Popisuje existující sou
 
 ```text
 dimple-blog_alfa/
-├── .github/workflows/deploy-pages.yml
+├── .github/workflows/
+│   ├── ci.yml
+│   └── deploy-pages.yml
 ├── public/
 │   ├── .nojekyll
 │   └── styles.css
@@ -47,6 +49,7 @@ dimple-blog_alfa/
 | `src/motion/index.ts` | sdílené motion presety, exkluzivní kanály, WAAPI a rušení animací |
 | `public/styles.css` | globální CSS, tokeny, komponenty a responsive pravidla |
 | `vite.config.ts` | React plugin a GitHub Pages base path |
+| `.github/workflows/ci.yml` | TypeScript a produkční build na push a pull request |
 | `.github/workflows/deploy-pages.yml` | build a deployment na GitHub Pages |
 
 ## 4. Dependency flow
