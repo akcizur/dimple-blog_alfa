@@ -4203,3 +4203,17 @@ body,
     opacity: 1;
   }
 }
+
+.site-header.has-settings-open .nav-panel--settings.is-open {
+  border-top-width: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-panel--settings:not(.is-open) {
+    max-height: 0 !important;
+  }
+
+  .nav-panel--settings.is-open {
+    max-height: 112px !important;
+  }
+}
