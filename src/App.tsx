@@ -62,6 +62,19 @@ export default function App() {
   const historyBackPendingRef = useRef(false)
   const transitionIdRef = useRef(0)
   const activePageAnimationsRef = useRef<MotionHandle[]>([])
+  const cursorFrameRef = useRef<number | null>(null)
+  const cursorPointRef = useRef({ x: 0, y: 0 })
+  const cursorEventTargetRef = useRef<Element | null>(null)
+  const activeCursorTargetRef = useRef<HTMLElement | null>(null)
+
+  useEffect(() => {
+    return () => {
+      if (cursorFrameRef.current !== null) {
+        window.cancelAnimationFrame(cursorFrameRef.current)
+      }
+      releaseCursorTarget()
+    }
+  }, [])
 
 
   function clearActivePageTransition() {
@@ -223,18 +236,103 @@ export default function App() {
     }
   }
 
+  function releaseCursorTarget() {
+    const target = activeCursorTargetRef.current
+    if (!target) return
+
+    target.removeAttribute('data-cursor-near')
+    target.style.removeProperty('--cursor-proximity')
+    target.style.removeProperty('--cursor-pull-x')
+    target.style.removeProperty('--cursor-pull-y')
+    activeCursorTargetRef.current = null
+  }
+
+  function handleAppPointerLeave() {
+    if (cursorFrameRef.current !== null) {
+      window.cancelAnimationFrame(cursorFrameRef.current)
+      cursorFrameRef.current = null
+    }
+    releaseCursorTarget()
+  }
+
   function handleGlowPointerMove(event: ReactPointerEvent<HTMLDivElement>) {
-    if (event.pointerType !== 'mouse') return
+    if (event.pointerType !== 'mouse' && event.pointerType !== 'pen') return
 
-    const target = event.target
-    if (!(target instanceof Element)) return
+    cursorPointRef.current = { x: event.clientX, y: event.clientY }
+    cursorEventTargetRef.current = event.target instanceof Element ? event.target : null
+    if (cursorFrameRef.current !== null) return
 
-    const control = target.closest<HTMLElement>('[data-glow="true"]')
-    if (!control) return
+    cursorFrameRef.current = window.requestAnimationFrame(() => {
+      cursorFrameRef.current = null
+      const { x, y } = cursorPointRef.current
+      const app = pageRef.current?.closest<HTMLElement>('.app')
+      if (!app) {
+        releaseCursorTarget()
+        return
+      }
 
-    const bounds = control.getBoundingClientRect()
-    control.style.setProperty('--glow-x', (event.clientX - bounds.left) + 'px')
-    control.style.setProperty('--glow-y', (event.clientY - bounds.top) + 'px')
+      const eventTarget = cursorEventTargetRef.current
+      const directTarget = eventTarget?.closest<HTMLElement>(
+        '[data-glow="true"], [data-cursor-object="true"]',
+      )
+      let target = directTarget && app.contains(directTarget) ? directTarget : null
+      let nearestDistance = 0
+
+      // When the pointer is just outside a control, gently engage only the
+      // nearest object. This avoids activating a whole row of nearby cards.
+      if (!target) {
+        let closestDistance = 64
+        const candidates = app.querySelectorAll<HTMLElement>(
+          '[data-glow="true"], [data-cursor-object="true"]',
+        )
+
+        for (const candidate of candidates) {
+          if (candidate.getClientRects().length === 0 || candidate.closest('[aria-hidden="true"]')) continue
+
+          const bounds = candidate.getBoundingClientRect()
+          if (bounds.width === 0 || bounds.height === 0) continue
+
+          const nearestX = Math.min(Math.max(x, bounds.left), bounds.right)
+          const nearestY = Math.min(Math.max(y, bounds.top), bounds.bottom)
+          const distance = Math.hypot(x - nearestX, y - nearestY)
+          if (distance < closestDistance) {
+            closestDistance = distance
+            nearestDistance = distance
+            target = candidate
+          }
+        }
+      }
+
+      if (!target) {
+        releaseCursorTarget()
+        return
+      }
+
+      if (activeCursorTargetRef.current !== target) releaseCursorTarget()
+
+      const bounds = target.getBoundingClientRect()
+      const localX = Math.min(Math.max(x - bounds.left, 0), bounds.width)
+      const localY = Math.min(Math.max(y - bounds.top, 0), bounds.height)
+      const proximity = target === directTarget
+        ? 1
+        : Math.max(0, 1 - nearestDistance / 64)
+
+      // A sub-pixel magnetic pull makes the surface acknowledge the pointer
+      // without changing its layout or competing with existing transitions.
+      const offsetX = x - (bounds.left + bounds.width / 2)
+      const offsetY = y - (bounds.top + bounds.height / 2)
+      const pullLimit = target.matches('.post-link') ? .8 : .55
+      const pullX = Math.max(-1, Math.min(1, offsetX / Math.max(bounds.width * .42, 18))) * pullLimit * proximity
+      const pullY = Math.max(-1, Math.min(1, offsetY / Math.max(bounds.height * .42, 18))) * pullLimit * proximity
+
+      target.setAttribute('data-cursor-near', 'true')
+      target.style.setProperty('--cursor-proximity', proximity.toFixed(3))
+      target.style.setProperty('--cursor-pull-x', pullX.toFixed(2) + 'px')
+      target.style.setProperty('--cursor-pull-y', pullY.toFixed(2) + 'px')
+      target.style.setProperty('--glow-x', localX.toFixed(1) + 'px')
+      target.style.setProperty('--glow-y', localY.toFixed(1) + 'px')
+      activeCursorTargetRef.current = target
+    })
   }
 
   function handleAppClick(event: ReactMouseEvent<HTMLDivElement>) {
@@ -654,7 +752,7 @@ export default function App() {
   }
 
   return (
-    <div className="app" onClick={handleAppClick} onPointerMove={handleGlowPointerMove}>
+    <div className="app" onClick={handleAppClick} onPointerMove={handleGlowPointerMove} onPointerLeave={handleAppPointerLeave}>
       <header ref={headerRef} className={'site-header' + (searchOpen ? ' has-search-open' : '')}>
         <div className="header-inner">
           <a className="brand brand-link soft-emboss soft-emboss--header" href="./" aria-label="Dimple home">
