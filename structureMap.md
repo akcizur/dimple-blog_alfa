@@ -7,7 +7,7 @@ Technická mapa aktuální implementace Dimple / KAAP. Popisuje existující sou
 ## 2. Root tree
 
 ```text
-kaap/
+dimple-blog_alfa/
 ├── .github/workflows/deploy-pages.yml
 ├── public/
 │   ├── .nojekyll

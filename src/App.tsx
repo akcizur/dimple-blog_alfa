@@ -15,6 +15,13 @@ import { VIEW_MODE_ORDER, VIEW_MODES } from './config/viewModes'
 import { usePreferences } from './hooks/usePreferences'
 import { MOTION, motionDirector, type MotionHandle } from './motion'
 
+function normalizeSearchValue(value: string) {
+  return value
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+}
+
 export default function App() {
   const { preferences, updatePreference } = usePreferences()
   const [searchOpen, setSearchOpen] = useState(false)
@@ -294,6 +301,7 @@ export default function App() {
       return
     }
 
+    setSearchOpen(false)
     event.preventDefault()
     const currentState = window.history.state ?? {}
     window.history.replaceState(
@@ -323,15 +331,19 @@ export default function App() {
     ? posts.find(post => post.id === selectedPostId)
     : undefined
 
+  useEffect(() => {
+    document.title = selectedPost
+      ? selectedPost.title + ' | Dimple'
+      : 'Dimple | Independent writing'
+  }, [selectedPost])
+
   const filteredPosts = useMemo(() => {
-    const query = searchQuery.trim().toLowerCase()
+    const query = normalizeSearchValue(searchQuery.trim())
     if (!query) return posts
 
     return posts.filter(post =>
       [post.title, post.excerpt, post.category, post.date]
-        .join(' ')
-        .toLowerCase()
-        .includes(query),
+        .some(value => normalizeSearchValue(value).includes(query)),
     )
   }, [searchQuery])
 
@@ -644,7 +656,9 @@ export default function App() {
     <div className="app" onClick={handleAppClick} onPointerMove={handleGlowPointerMove}>
       <header ref={headerRef} className={'site-header' + (searchOpen ? ' has-search-open' : '')}>
         <div className="header-inner">
-          <span className="brand soft-emboss soft-emboss--header">Dimple</span>
+          <a className="brand brand-link soft-emboss soft-emboss--header" href="./" aria-label="Dimple home">
+            Dimple
+          </a>
 
           <nav className="header-actions" aria-label="Site controls">
             {!selectedPost && (
@@ -711,7 +725,7 @@ export default function App() {
           aria-hidden={!searchOpen}
         >
           <div className="nav-panel-inner">
-            <div className="nav-search">
+            <div className="nav-search" role="search">
               <Search className="ui-icon" size={15} strokeWidth={2} aria-hidden="true" />
               <input
                 ref={searchInputRef}
@@ -719,8 +733,21 @@ export default function App() {
                 type="search"
                 value={searchQuery}
                 onChange={(event: ChangeEvent<HTMLInputElement>) => setSearchQuery(event.target.value)}
-                placeholder="Search posts by title, category, or date..."
+                onKeyDown={(event) => {
+                  if (event.key === 'ArrowDown') {
+                    const firstResult = pageRef.current?.querySelector<HTMLAnchorElement>('.posts .post-link')
+                    if (firstResult) {
+                      event.preventDefault()
+                      firstResult.focus()
+                    }
+                  } else if (event.key === 'Enter' && searchQuery.trim() && filteredPosts.length > 0) {
+                    event.preventDefault()
+                    pageRef.current?.querySelector<HTMLAnchorElement>('.posts .post-link')?.click()
+                  }
+                }}
+                placeholder="Search by title, topic, or date..."
                 aria-label="Search posts"
+                aria-keyshortcuts="Control+K Meta+K"
                 tabIndex={searchOpen ? 0 : -1}
               />
               {searchQuery && (
@@ -743,7 +770,7 @@ export default function App() {
       <div className="page-stage">
         <div ref={pageRef} className="page-transition">
       {selectedPost ? (
-        <PostPage post={selectedPost} />
+        <PostPage post={selectedPost} posts={posts} />
       ) : (
         <main className="main-content">
           <section className="hero">
@@ -782,6 +809,13 @@ export default function App() {
               <Search className="ui-icon" size={20} strokeWidth={2} aria-hidden="true" />
               <strong>No posts found</strong>
               <span>Try a different search.</span>
+              <button
+                type="button"
+                className="empty-search-reset"
+                onClick={() => setSearchQuery('')}
+              >
+                Clear search
+              </button>
             </div>
           )}
 
@@ -826,7 +860,7 @@ export default function App() {
 
             <a
               className="footer-icon-link" data-glow="true"
-              href="https://github.com/akcizur/kaap"
+              href="https://github.com/akcizur/dimple-blog_alfa"
               target="_blank"
               rel="noreferrer"
               title="GitHub"
