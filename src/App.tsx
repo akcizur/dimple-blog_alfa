@@ -790,6 +790,7 @@ export default function App() {
           allPosts={posts}
           mode={viewMode}
           searchQuery={searchQuery}
+          onClearSearch={() => setSearchQuery('')}
         />
       )}
         </div>
