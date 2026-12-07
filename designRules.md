@@ -1,172 +1,771 @@
-# Dimple · Design Rules
+# Design Rules
 
-## 1. Product character
+## 1. Role dokumentu
 
-Dimple is **The Quiet Journal**: an independent editorial space, not a generic dashboard or a card catalogue.
+Toto je vizuální pravidlovník pro Dimple / KAAP.
 
-The interface should feel deliberate, calm, typographic, and human. Its job is to make the writing feel important and the navigation feel almost invisible.
+Designový základ:
 
-Primary principles:
+**minimal editorial interface + monochrome utility UI + compact navigation + generous whitespace**
 
-- Depth over noise.
-- Editorial hierarchy over decorative UI.
-- Specific language over generic product copy.
-- Whitespace as structure, not wasted space.
-- Motion as orientation and continuity, never spectacle.
+Nová UI část nesmí působit jako samostatný dashboard přilepený k existující stránce.
 
-## 2. Visual identity
+---
 
-### Colour
+## 2. Design DNA
 
-The palette is warm monochrome.
+Primární vlastnosti:
 
-Light theme:
-- Paper: #f5f4ef
-- Raised paper: #fbfaf6
-- Card: #fffefa
-- Ink: #1d1e1a
-- Muted text: #72746d
-- Faint text: #96988f
-- Hairline: #deded5
+1. monochromatický,
+2. kompaktní,
+3. editorialní,
+4. typografický,
+5. klidný,
+6. funkční,
+7. nízký vizuální šum.
 
-Dark theme:
-- Paper: #141512
-- Raised paper: #191a16
-- Card: #1d1e19
-- Ink: #efefe7
-- Muted text: #a0a297
-- Faint text: #777a70
-- Hairline: #30312a
+Sekundární vlastnosti:
 
-Keep contrast purposeful. Metadata may be quiet, but body copy and interactive controls must remain readable.
+- jemné borders,
+- velmi malé ikony,
+- omezené radius,
+- metadata v Fragment Mono,
+- krátké mikroanimace,
+- minimum stínů.
 
-### Typography
+---
 
-- **Serif display:** system editorial serif stack, used for large headlines, article titles, and reading copy.
-- **Google Sans:** interface, paragraphs in compact contexts, and navigation.
-- **Fragment Mono:** issue labels, dates, indexes, category markers, and small metadata.
+## 3. Barevná pravidla
 
-Display headings use tight tracking and compact line-height. Long-form body text uses a readable measure and generous leading. Do not use the mono face for paragraphs.
+Používej existující CSS tokeny.
 
-### Surfaces
+### Light
 
-- The page background is the paper surface.
-- Archive cards use thin borders and subtle tonal separation.
-- Avoid heavy shadows, glossy gradients, large rounded panels, and ornamental badges.
-- Buttons are circular or pill-shaped. Cards and editorial surfaces may use restrained rectangular geometry.
+- --bg: #fff
+- --surface: #fafafa
+- --surface-strong: #f5f5f5
+- --surface-dark: #fff
+- --text: #171717
+- --text-muted: #525252
+- --text-soft: #737373
+- --text-faint: #a3a3a3
+- --text-subtle: #d4d4d4
+- --border: #ebebeb
+- --border-soft: #f5f5f5
+- --border-strong: #e5e5e5
+- --accent: #000
+- --accent-contrast: #fff
 
-## 3. Homepage composition
+### Dark
 
-The masthead contains the DIMPLE. wordmark, a small independent-journal descriptor, and three direct controls: layout, theme, and search.
+- --bg: #0a0a0a
+- --surface: #0d0d0d
+- --surface-strong: #141414
+- --surface-dark: #111
+- --text: #f5f5f5
+- --text-muted: #a3a3a3
+- --text-soft: #737373
+- --text-faint: #525252
+- --text-subtle: #404040
+- --border: #1f1f1f
+- --border-soft: #1a1a1a
+- --border-strong: #262626
+- --accent: #fff
+- --accent-contrast: #000
 
-The journal cover contains:
-- publication label and issue marker;
-- one strong editorial statement;
-- a short explanation of the publication;
-- a quiet issue/index detail.
+### Rule
 
-The archive starts below a clear rule. Its heading, count, category filters, and current layout state must read as one navigational unit.
+Nepřidávej novou brand barvu bez vědomého redesignu.
 
-The closing note is a small colophon, not a fake newsletter form.
+Komunikační hierarchie se řeší:
 
-## 4. Archive modes
+- kontrastem,
+- background shift,
+- border,
+- opacity,
+- typography,
+- icon.
 
-The four modes must have distinct information hierarchies.
+---
 
-### List
+## 4. Monochrome first
 
-- Vertical editorial sequence.
-- Number, category/date, title, excerpt, and reading time.
-- Thin separators.
-- Reading flow takes priority over card surfaces.
+Dimple nemá běžný barevný accent systém.
 
-### Grid
+Preferuj:
 
-- Two-column discovery layout on desktop, one column on narrow screens.
-- Independent card surfaces with category, index, title, excerpt, and metadata.
-- Gentle lift on hover, never a large zoom.
+transparent → surface-strong → border-strong
 
-### Magazine
+Ne:
 
-- First entry becomes a lead story with a dark, high-contrast feature surface.
-- Remaining entries become editorial rows.
-- The lead is compositionally different, not merely larger.
+blue → purple → gradient → glow.
 
-### Compact
+Barva je výjimka. Černá, bílá a neutrální šedé jsou normální stav.
 
-- Dense index/table-like rows.
-- Stable columns for number, category, title, date, and reading time.
-- Avoid excerpt blocks and card padding.
+---
 
-## 5. Article reader
+## 5. Typografie
 
-The article page is a reading environment, not a detail card.
+### Google Sans
 
-- Back navigation remains visible and directional.
-- Category and publication date precede the title.
-- Title and excerpt establish the story before metadata.
-- Reading width stays narrow, around 660–700px.
-- Headings, paragraphs, blockquotes, and lists have distinct rhythm.
-- A subtle progress line reports reading position.
-- Copy-link action, related entries, and previous/next navigation sit outside the main prose flow.
-- Never invent an author, source, image, comment count, or social metric.
+Použití:
 
-## 6. Interaction
+- body,
+- headings,
+- brand,
+- nav,
+- forms,
+- buttons.
 
-- Search opens from the masthead and supports Ctrl/⌘ + K and Escape.
-- Search ignores accents and covers the full article text.
-- Arrow Down moves from the search field to the first result; Enter opens it.
-- Category filters are real filters and expose their active state with aria-pressed.
-- Layout preference and theme persist locally.
-- Back/Forward browser navigation must stay in sync with the current article.
-- Hover feedback should be visible but restrained.
-- Keyboard focus must remain visible.
+### Fragment Mono
 
-## 7. Motion
+Použití:
 
-The shared motion director lives in src/motion/index.ts.
+- date,
+- category,
+- kicker,
+- read time,
+- metadata,
+- jemná editorial označení.
 
-- Page navigation is directional and strictly serial.
-- The outgoing page completes before the incoming page begins.
-- Layout switches use shared identities, with View Transitions where supported and FLIP otherwise.
-- Controls use single-flight icon transitions.
-- CSS owns hover and surface changes; WAAPI owns route and icon movement.
-- Do not animate the same property on the same element from CSS and WAAPI.
-- Avoid repeated ambient animation, parallax that distracts from text, or overlapping transitions.
-- Honour prefers-reduced-motion.
+Fragment Mono nesmí nahradit běžný body text.
 
-Default motion should communicate what changed and where the reader went.
+---
 
-## 8. Responsive behaviour
+## 6. Typografická hierarchie
 
-- Desktop uses a wide editorial canvas with clear outer margins.
-- Tablet narrows the aside before it removes content.
-- Mobile collapses the hero to one column and keeps its issue marker visible.
-- Grid becomes one column.
-- Magazine lead remains distinct, but its artwork moves below the copy.
-- Compact mode removes secondary columns before reducing title readability.
-- Article text remains a single readable column.
-- Category filters scroll horizontally rather than wrapping into a crowded toolbar.
+### Hero
 
-## 9. Accessibility and performance
+Aktuální reference:
 
-- Use semantic header, nav, main, article, section, and footer elements.
-- Every icon-only control needs an accessible label.
-- Buttons and anchors must be keyboard operable.
-- Use aria-live for dynamic result counts.
-- Never convey an active state only through colour.
-- Keep Markdown rendering in React; raw HTML is not interpreted.
-- Keep images and third-party scripts out unless they serve a clear editorial purpose.
-- Keep GitHub Pages output static and avoid runtime services.
+- 26–40px clamp,
+- weight 800,
+- tracking přibližně -0.03em,
+- line-height 1.1.
 
-## 10. Change checklist
+### List title
 
-- [ ] The writing remains the strongest visual element.
-- [ ] All four archive modes have genuinely different composition.
-- [ ] Light and dark themes both preserve readable contrast.
-- [ ] Search, category filtering, and clear states work together.
-- [ ] Article links, Back, Forward, and refresh work.
-- [ ] Reading progress and copy-link feedback work.
-- [ ] Desktop, tablet, and mobile layouts remain intentional.
-- [ ] Reduced motion is respected.
-- [ ] Type check and production build pass.
+- 18px,
+- weight 700,
+- line-height 1.3.
+
+### Grid title
+
+- 15px,
+- weight 700,
+- line-height 1.35.
+
+### Magazine featured
+
+- 20px,
+- weight 700.
+
+### Detail title
+
+- 32–54px clamp,
+- weight 700,
+- tracking přibližně -0.045em,
+- line-height 1.03.
+
+### Standard excerpt
+
+14px / 1.7.
+
+### Hero copy
+
+15px / 1.7.
+
+### Detail excerpt
+
+18px / 1.7.
+
+---
+
+## 7. Metadata
+
+Metadata mají být vizuálně sekundární.
+
+Typický pattern:
+
+11px + Fragment Mono + weight 400.
+
+Datum používá extra-small treatment kolem 9px.
+
+Datum nemá konkurovat title.
+
+---
+
+## 8. Layout width
+
+Hlavní content width = 768px.
+
+To je významný identity anchor.
+
+Nová hlavní sekce nemá svévolně používat:
+
+- 1200px,
+- 1440px,
+- full dashboard canvas.
+
+Široká plocha je výjimka.
+
+---
+
+## 9. Spacing
+
+Desktop reference:
+
+- header 56px,
+- horizontal padding 24px,
+- main vertical padding 48px,
+- hero bottom 40px,
+- list gap 36px,
+- newsletter top 64px.
+
+Mobile:
+
+- horizontal 16px,
+- main top 36px,
+- main bottom 44px.
+
+Whitespace je součást designu.
+
+Nezahušťuj layout pouze kvůli využití prostoru.
+
+---
+
+## 10. Radius and control geometry
+
+There are only two allowed shapes for interactive controls:
+
+- **Circle** for icon-only actions.
+- **Pill** for text actions, links, search, and form controls.
+
+A button must never use a rounded-rectangle or squircle radius.
+
+Rounded-rectangle corners are reserved for **content cards and editorial surfaces**. Their radius may express hierarchy:
+
+- standard post cards = 15–17px,
+- featured/grid cards = 18–21px,
+- newsletter and detail surfaces = 19–22px.
+
+Other geometry:
+
+- icon controls = 50% / true circle,
+- pill controls and fields = 999px,
+- small chips = pill.
+
+Do not let a card radius leak into a button, navigation control, or form action.
+
+---
+
+## 11. Header
+
+Header je:
+
+- sticky,
+- 56px,
+- blur,
+- translucent,
+- thin border.
+
+Není to hero panel.
+
+Má poskytovat navigaci, ne soupeřit s obsahem.
+
+---
+
+## 12. Navigation controls
+
+Desktop:
+
+36 × 36px.
+
+Mobile:
+
+32 × 32px.
+
+Icon:
+
+15px, stroke 2.
+
+Default:
+
+- transparent,
+- soft text.
+
+Hover/focus/active:
+
+- surface-strong,
+- border-strong,
+- text.
+
+Aktivace nemá způsobit velký layout shift.
+
+---
+
+## 13. Direct navbar controls
+
+Navbar je jediná navigační vrstva. Neexistuje Settings menu ani subnavbar.
+
+Hlavní řádek obsahuje:
+
+- Dimple brand,
+- Layout,
+- Theme,
+- Search.
+
+### Layout
+
+Jeden kruhový button.
+
+Kliknutí cyklicky mění:
+
+List → Grid → Magazine → Compact → List
+
+Uvnitř je pouze ikona aktuálního layoutu.
+
+### Theme
+
+Jeden kruhový button.
+
+Kliknutí přepíná:
+
+Light ↔ Dark
+
+Uvnitř je pouze ikona aktuálního theme.
+
+### Search
+
+Jeden kruhový button. Kliknutí otevře search field jako overlay pod 56px navbar.
+
+### Removed controls
+
+- Settings menu,
+- subnavbar,
+- Language button,
+- Scale button.
+
+### Interaction rule
+
+Všechny navbar actions jsou click-only. Hover pouze mění vizuální stav, nikdy nepřepíná funkci ani neotevírá navigační obsah.
+
+## 14. Hover
+
+Hover je mikrointerakce.
+
+Preferuj:
+
+- opacity,
+- background,
+- border,
+- color,
+- malý translate.
+
+Post hover aktuálně používá opacity.
+
+Nepřidávej:
+
+- glow,
+- heavy shadow,
+- scale 1.05,
+- permanent motion,
+- hover jako mechanismus pro přepínání navigačního obsahu.
+
+---
+
+## 15. Focus
+
+Focus musí být viditelný.
+
+Standard:
+
+outline 2px currentColor + offset.
+
+Focus nesmí být odstraněn jen proto, že „kazí čistý design“.
+
+---
+
+## 16. Shadows
+
+Shadow je řízená výjimka.
+
+Používá se primárně pro modal elevation.
+
+Běžný post card shadow nemá být standard.
+
+---
+
+## 17. Borders
+
+Borders jsou primární separator.
+
+Používej:
+
+- --border,
+- --border-soft,
+- --border-strong.
+
+Preferuj 1px.
+
+Nepoužívej border na každém řádku, pokud již existuje jiný jasný separator.
+
+---
+
+## 18. Surface hierarchy
+
+Používej:
+
+bg
+  ↓
+surface
+  ↓
+surface-strong
+  ↓
+accent active
+
+To vytváří hloubku bez barev a heavy shadow.
+
+---
+
+## 19. List mode
+
+Základní editorialní forma:
+
+TITLE
+EXCERPT
+----------------
+CATEGORY       DATE · READ TIME
+
+Nemá být card.
+
+Nemá mít thumbnail.
+
+Nemá mít CTA button.
+
+---
+
+## 20. Grid mode
+
+Grid card může mít:
+
+- 1px border,
+- 16px radius,
+- 20px padding,
+- subtle surface.
+
+Nemá se měnit na dashboard widget.
+
+---
+
+## 21. Magazine mode
+
+The first post is featured; following posts use compact editorial rows.
+
+Featured:
+- 26px vertical / 28px horizontal padding on desktop,
+- 20px padding on mobile,
+- border and subtle glass surface,
+- larger title and excerpt,
+- 12px separation before the following rows.
+
+Other posts:
+- 15px vertical / 4px horizontal padding on desktop,
+- 13px vertical / 2px horizontal padding on mobile,
+- no individual glass card, border, or shadow,
+- one quiet bottom separator,
+- compact kicker/title spacing.
+
+Magazine must read as one featured story followed by an editorial sequence, not a stack of equally weighted cards.
+
+---
+
+## 22. Compact mode
+
+Model:
+
+CATEGORY   TITLE....................... DATE
+
+Vlastnosti:
+
+- nowrap title,
+- ellipsis,
+- malé řádkové padding,
+- bottom border.
+
+Compact musí být skutečně compact.
+
+---
+
+## 23. Newsletter
+
+Newsletter je jeden z největších surface blocks.
+
+Desktop reference:
+
+- margin-top 64px,
+- padding 40px,
+- radius 20px,
+- border.
+
+Mobile:
+
+- smaller padding.
+
+Input:
+
+- 10px radius,
+- border,
+- surface-dark.
+
+Submit:
+
+- 36px circle,
+- accent background.
+
+Newsletter nemá převzít vizuální prvenství nad hero a posty.
+
+---
+
+## 24. Footer links
+
+Web, Mail a GitHub nejsou součástí hlavního navbaru.
+
+Ve footeru používají:
+
+- 32 × 32px icon control,
+- kruhový hit area,
+- 15px icon,
+- transparent default,
+- surface-strong + border-strong on hover/focus.
+
+Footer links jsou čistě navigační. Nemají vlastní contextual panel.
+
+---
+
+## 25. Iconography
+
+Primární sada:
+
+Lucide React.
+
+Standard:
+
+15px, stroke 2.
+
+Ikony mají být malé a opticky konzistentní.
+
+Nepřidávej náhodné ikonové styly z jiných sad bez důvodu.
+
+---
+
+## 26. Brand
+
+Dimple header brand:
+
+- 16px,
+- weight 800,
+- uppercase,
+- tracking přibližně .08em.
+
+Bez gradientu.
+
+Bez velké logomark ilustrace.
+
+---
+
+## 27. Animace
+
+Timing a easing se řídí společným frameworkem v src/motion/index.ts a CSS tokeny v public/styles.css.
+
+- press: 120ms,
+- hover: 180ms,
+- icon: 240ms,
+- panel: 300ms,
+- theme: 420ms,
+- route exit: 250ms,
+- route enter: 380ms.
+
+Používej opacity, color, background-color, border-color a malé transformace. Layout změna používá shared-element View Transitions; starší prohlížeče mají měřený FLIP fallback. Zachovej scroll anchor a zabraň překryvu interakcí během přesunu. Trvalé dekorativní smyčky nejsou povolené.
+
+## 28. Responsive rules
+
+Breakpoint 980px:
+
+header actions mohou scrollovat.
+
+Breakpoint 640px:
+
+- padding 16px,
+- buttons 32px,
+- compact navbar panel,
+- helper text may hide,
+- smaller newsletter,
+- responsive title.
+
+Mobile nesmí získat horizontální overflow kvůli desktop spacing.
+
+---
+
+## 29. UI scale
+
+Aplikace musí fungovat při:
+
+- 90%,
+- 100%,
+- 110%.
+
+Nový komponent nesmí při scale:
+
+- překrývat obsah,
+- vyčnívat,
+- rozbíjet focus ring,
+- vytvářet nechtěný horizontal overflow.
+
+---
+
+## 30. Copy
+
+UI text má být:
+
+- krátký,
+- přímý,
+- klidný,
+- utilitární.
+
+Preferuj jasné labels.
+
+Vyhýbej se marketingovým claimům a dekorativnímu textu bez funkce.
+
+---
+
+## 31. Density
+
+Stránka má být vzdušná.
+
+Základní pořadí:
+
+hero
+→ posts header
+→ posts
+→ newsletter
+→ footer
+
+Nepřidávej panely jen proto, že je volné místo.
+
+---
+
+## 32. Anti-patterns
+
+Bez vědomého redesignu nepřidávat:
+
+- gradient backgrounds,
+- neon accent,
+- glassmorphism,
+- heavy shadows,
+- giant icon cards,
+- dashboard sidebar,
+- excessive pills,
+- badge soup,
+- card-on-card nesting,
+- floating CTA clusters,
+- permanent decorative animations.
+
+---
+
+## 33. Design tokens rule
+
+Rozhodovací pořadí:
+
+1. existující token,
+2. existující spacing,
+3. existující component pattern,
+4. malá lokální odchylka,
+5. nový token až při opakovaném použití.
+
+Nevytvářej druhý paralelní design systém uvnitř projektu.
+
+---
+
+## 34. Component review
+
+Každá nová komponenta musí mít jasnou odpověď na:
+
+- jakou barvu/token používá,
+- jakou typografii používá,
+- jaký spacing pattern používá,
+- proč má daný radius,
+- zda skutečně potřebuje shadow,
+- jak reaguje na hover/focus,
+- co se stane na mobile,
+- co se stane v dark theme,
+- co se stane při 90/100/110%.
+
+---
+
+## 35. Priority
+
+Při konfliktu:
+
+1. clarity,
+2. consistency,
+3. accessibility,
+4. density,
+5. decoration.
+
+---
+
+## 36. Final visual test
+
+    [ ] monochrome
+    [ ] 768px discipline
+    [ ] Google Sans role
+    [ ] Fragment Mono metadata
+    [ ] 1px borders
+    [ ] small icons
+    [ ] visible focus
+    [ ] no unnecessary shadow
+    [ ] no unnecessary color
+    [ ] dark works
+    [ ] mobile works
+    [ ] 90/100/110 works
+
+
+## 37. Motion framework
+
+Runtime je v src/motion/index.ts. Exportuje MOTION presety, motionDirector, MotionHandle a MotionChannel.
+
+### Kanály a výhradní vlastnictví
+- route je exkluzivní transakce stránky. beginRoute() zruší aktivní efekty a zablokuje control motion do endRoute().
+- control je single-flight. Nová změna ikony zruší předchozí motion místo vrstvení.
+- Jedinou pohybující se stránkovou vrstvou je .page-transition. Během route přechodu jsou CSS animace a přechody potomků i hlavičky vypnuté.
+- CSS vlastní hover a surface feedback; WAAPI vlastní pohyb ikony a celé stránky. Jedna vlastnost jednoho elementu nesmí mít dva vlastníky.
+
+### Časování
+- press 120ms, hover 180ms, icon 240ms, panel 300ms, theme 420ms, route exit 250ms, route enter 380ms.
+
+### Navigace
+Otevření článku posílá seznam doleva a detail vstupuje zprava. Zpět a Forward používají opačný směr. Odchozí animace se dokončí a připne před výměnou obsahu; vstupní začne až po commitu nové stránky. Žádný crossfade ani překryv dvou stránek.
+
+### Layout a scroll
+Přepnutí List, Grid, Magazine a Compact používá native shared-element View Transitions bez reloadu. Každý článek má stabilní view-transition-name podle ID, takže se jeho vizuální plocha přesune do nové pozice. V prohlížečích bez API se používá měřený FLIP fallback viditelných karet. První viditelný článek zůstává scroll anchorem a interakce karet je během přesunu dočasně pozastavena.
+
+### Přerušení a přístupnost
+Každá WAAPI animace má cancel handle. Route cleanup uklidí aktivní efekty a uvolní zámek. Runtime kontroluje prefers-reduced-motion při každém spuštění a v tomto režimu používá okamžitou variantu. Všechny ovládací prvky zůstávají ovladatelné klávesnicí.
+
+## 38. Search panel layout
+
+The open search panel is part of the sticky header's normal document flow. It expands the header and pushes page content down instead of covering the hero or the first article. The search field remains a pill; keyboard focus is indicated on the pill container, never by a rectangular browser outline on the inner input.
+
+
+## 39. Refined Editorial UX
+
+- Light theme uses a neutral white canvas; dark theme remains near-black.
+- Text is solid and readable: no emboss, text-fill tricks, or decorative gradients.
+- Search uses a pill field, accent-insensitive matching, keyboard selection, and restrained match highlighting.
+- Interactive icon controls remain true circles; text actions and search use pill geometry.
+- Article detail includes archive position, related posts, and previous/next navigation.
+- Grid and featured surfaces are the only places where rounded content-card geometry is introduced.
+- Hover never changes application state. It gives a small visual response and has an equivalent focus-visible state.
+- Route motion: 250ms exit and 380ms enter; route transitions remain serial and direction-aware.
+- The six current demo posts contain excerpts only. Do not display a reading progress indicator until full article bodies exist.
