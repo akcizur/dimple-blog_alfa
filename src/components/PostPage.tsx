@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import type { Post } from '../data/posts'
 import { MarkdownContent } from './MarkdownContent'
 
@@ -25,10 +25,7 @@ export function PostPage({ post, posts }: PostPageProps) {
   return (
     <main className="main-content post-page">
       <div className="post-page-topline">
-        <a className="back-link" href="./" aria-label="Back to all posts" data-transition-item="back-link" data-cursor-object="true">
-          <ArrowLeft className="ui-icon" size={16} strokeWidth={2} aria-hidden="true" />
-          <span>All posts</span>
-        </a>
+        <span className="post-page-context">READING VIEW</span>
         <span className="post-page-index">
           ARTICLE {articleNumber} <span aria-hidden="true">/</span> {articleTotal}
         </span>
