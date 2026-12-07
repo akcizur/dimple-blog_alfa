@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f1f2f5" />
+    <meta
+      name="description"
+      content="Dimple — independent writing about craft, ideas, and the work."
+    />
+    <script>
+      (() => {
+        try {
+          const savedTheme = localStorage.getItem('dimple-theme')
+          const theme =
+            savedTheme === 'dark' || savedTheme === 'light'
+              ? savedTheme
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light'
+
+          const root = document.documentElement
+          root.dataset.theme = theme
+          root.style.colorScheme = theme
+
+          const themeColor = document.querySelector('meta[name="theme-color"]')
+          if (themeColor) themeColor.content = theme === 'dark' ? '#090a0d' : '#f1f2f5'
+        } catch {
+          // Keep the default theme when browser storage is unavailable.
+        }
+      })()
+    </script>
+    <title>Dimple</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
