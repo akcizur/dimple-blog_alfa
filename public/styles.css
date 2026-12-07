@@ -3575,3 +3575,158 @@ body,
     transition: none !important;
   }
 }
+
+/* -------------------------------------------------------------------------- */
+/* Dimple tactile surfaces: pointer-lit edges, soft depth, quiet press         */
+/* -------------------------------------------------------------------------- */
+
+:root:not([data-theme='dark']) {
+  --dimple-neu-raised:
+    0 12px 27px rgba(24, 30, 40, .065),
+    0 3px 8px rgba(24, 30, 40, .035),
+    inset 0 1px 0 rgba(255, 255, 255, .98),
+    inset 0 -1px 0 rgba(24, 30, 40, .025);
+  --dimple-neu-pressed:
+    inset 0 2px 6px rgba(24, 30, 40, .075),
+    inset 0 -1px 0 rgba(255, 255, 255, .95);
+  --dimple-neu-control:
+    0 3px 9px rgba(24, 30, 40, .07),
+    inset 0 1px 0 rgba(255, 255, 255, .98);
+  --dimple-neu-pointer: rgba(255, 255, 255, .62);
+}
+
+:root[data-theme='dark'] {
+  --dimple-neu-raised:
+    0 14px 30px rgba(0, 0, 0, .34),
+    0 3px 9px rgba(0, 0, 0, .22),
+    inset 0 1px 0 rgba(255, 255, 255, .065),
+    inset 0 -1px 0 rgba(0, 0, 0, .2);
+  --dimple-neu-pressed:
+    inset 0 2px 7px rgba(0, 0, 0, .32),
+    inset 0 -1px 0 rgba(255, 255, 255, .035);
+  --dimple-neu-control:
+    0 3px 10px rgba(0, 0, 0, .26),
+    inset 0 1px 0 rgba(255, 255, 255, .06);
+  --dimple-neu-pointer: rgba(255, 255, 255, .095);
+}
+
+/* Follow the pointer with a soft reflection inside each existing card.
+   The article remains the clipping surface, so text and layout never move. */
+.post-link[data-glow='true']::before,
+.post-link[data-glow='true']::after {
+  content: none;
+}
+
+.post-link[data-glow='true'] > .post {
+  position: relative;
+  z-index: 1;
+}
+
+.post-link[data-glow='true'] > .post::after {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(
+      210px circle at var(--glow-x, 50%) var(--glow-y, 50%),
+      var(--dimple-neu-pointer),
+      transparent 74%
+    );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 260ms ease;
+}
+
+.post-link[data-glow='true'] > .post > * {
+  position: relative;
+  z-index: 1;
+}
+
+.post-list,
+.post-grid,
+.posts-magazine .post-magazine.is-featured,
+.post-compact,
+.post-related-card {
+  transition:
+    transform var(--motion-duration-hover) var(--motion-ease-standard),
+    background-color var(--motion-duration-hover) ease,
+    border-color var(--motion-duration-hover) ease,
+    box-shadow 260ms ease;
+}
+
+.post-link:focus-visible .post-list,
+.post-link:focus-visible .post-grid,
+.posts-magazine .post-link:focus-visible .post-magazine.is-featured,
+.posts-compact .post-link:focus-visible .post-compact,
+.post-related-card:focus-visible {
+  box-shadow: var(--dimple-neu-raised);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .post-link:hover .post-list,
+  .post-link:hover .post-grid,
+  .posts-magazine .post-link:hover .post-magazine.is-featured,
+  .posts-compact .post-link:hover .post-compact,
+  .post-related-card:hover {
+    box-shadow: var(--dimple-neu-raised);
+  }
+
+  .post-link[data-glow='true']:hover > .post::after,
+  .post-link[data-glow='true']:focus-visible > .post::after {
+    opacity: 1;
+  }
+
+  .nav-button:hover,
+  .footer-icon-link:hover,
+  .empty-search-reset:hover {
+    box-shadow: var(--dimple-neu-control);
+  }
+}
+
+/* Pressing compresses the surface rather than adding another hover lift. */
+.post-link:active .post-list,
+.post-link:active .post-grid,
+.posts-magazine .post-link:active .post-magazine.is-featured,
+.posts-compact .post-link:active .post-compact,
+.post-related-card:active,
+.nav-button:active,
+.footer-icon-link:active,
+.empty-search-reset:active {
+  box-shadow: var(--dimple-neu-pressed);
+}
+
+@media (hover: none) {
+  .post-link[data-glow='true'] > .post::after {
+    display: none;
+  }
+
+  .post-link:hover .post-list,
+  .post-link:hover .post-grid,
+  .posts-magazine .post-link:hover .post-magazine.is-featured,
+  .posts-compact .post-link:hover .post-compact,
+  .post-related-card:hover,
+  .nav-button:hover,
+  .footer-icon-link:hover,
+  .empty-search-reset:hover {
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .post-link[data-glow='true'] > .post::after {
+    transition: none;
+  }
+
+  .post-list,
+  .post-grid,
+  .posts-magazine .post-magazine.is-featured,
+  .post-compact,
+  .post-related-card,
+  .nav-button,
+  .footer-icon-link,
+  .empty-search-reset {
+    transition: none !important;
+  }
+}
