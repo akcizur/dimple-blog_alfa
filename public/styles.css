@@ -3570,26 +3570,32 @@ body,
     box-shadow 260ms ease;
 }
 
-/* Let the reflections settle rather than snapping with every pointer event. */
+/* Registered positions inherit from the anchor and ease towards the cursor.
+   Browsers without @property still keep the immediate pointer-following glow. */
 @property --glow-x {
-  syntax: '<length>';
-  inherits: false;
-  initial-value: 0px;
+  syntax: '<length-percentage>';
+  inherits: true;
+  initial-value: 50%;
 }
 
 @property --glow-y {
-  syntax: '<length>';
-  inherits: false;
-  initial-value: 0px;
+  syntax: '<length-percentage>';
+  inherits: true;
+  initial-value: 50%;
+}
+
+.post-link[data-glow='true'] {
+  transition:
+    transform var(--motion-duration-hover) var(--motion-ease-standard),
+    --glow-x 180ms ease-out,
+    --glow-y 180ms ease-out;
 }
 
 .post-link[data-glow='true'] > .post::after {
   transition:
     opacity 360ms ease,
     filter 420ms ease,
-    transform 420ms cubic-bezier(.2, .7, .2, 1),
-    --glow-x 180ms ease-out,
-    --glow-y 180ms ease-out;
+    transform 420ms cubic-bezier(.2, .7, .2, 1);
 }
 
 .post-link:focus-visible .post-list,
