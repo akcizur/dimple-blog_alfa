@@ -3337,3 +3337,134 @@ body,
     text-decoration: none;
   }
 }
+
+
+/* Long-form article body. Keep it inside the existing Dimple visual language. */
+.post-reading-body {
+  max-width: 680px;
+  margin: 34px auto 0;
+  color: var(--text-muted);
+}
+
+.post-reading-body .markdown-content {
+  font-size: 15px;
+  line-height: 1.88;
+  letter-spacing: -.006em;
+}
+
+.post-reading-body .markdown-content > :first-child {
+  margin-top: 0;
+}
+
+.post-reading-body .markdown-content p {
+  margin: 0 0 22px;
+}
+
+.post-reading-body .markdown-content h2 {
+  margin: 39px 0 14px;
+  color: var(--text);
+  font-size: clamp(21px, 3vw, 26px);
+  font-weight: 700;
+  letter-spacing: -.035em;
+  line-height: 1.2;
+}
+
+.post-reading-body .markdown-content h3 {
+  margin: 31px 0 12px;
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: -.025em;
+}
+
+.post-reading-body .markdown-content strong {
+  color: var(--text);
+  font-weight: 650;
+}
+
+.post-reading-body .markdown-content blockquote {
+  margin: 28px 0;
+  padding: 3px 0 3px 19px;
+  border-left: 2px solid var(--border-strong);
+  color: var(--text);
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.post-reading-body .markdown-content ul,
+.post-reading-body .markdown-content ol {
+  margin: 0 0 23px;
+  padding-left: 23px;
+}
+
+.post-reading-body .markdown-content li {
+  margin: 7px 0;
+  padding-left: 4px;
+}
+
+.post-reading-body .markdown-content li::marker {
+  color: var(--text-faint);
+}
+
+.post-reading-body .markdown-content a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 3px;
+}
+
+.post-reading-body .markdown-content a:hover {
+  text-decoration-color: var(--text);
+}
+
+.post-reading-body .markdown-content hr {
+  width: 52px;
+  height: 1px;
+  margin: 35px 0;
+  border: 0;
+  background: var(--border-strong);
+}
+
+.post-reading-body .markdown-content code {
+  padding: 2px 5px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface-strong);
+  color: var(--text);
+  font-family: var(--font-secondary);
+  font-size: .86em;
+}
+
+.post-reading-body .markdown-content pre {
+  overflow-x: auto;
+  margin: 25px 0;
+  padding: 17px 19px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: var(--surface-strong);
+  line-height: 1.7;
+}
+
+.post-reading-body .markdown-content pre code {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font-size: 12px;
+}
+
+@media (max-width: 640px) {
+  .post-reading-body {
+    max-width: 100%;
+    margin-top: 27px;
+  }
+
+  .post-reading-body .markdown-content {
+    font-size: 14px;
+    line-height: 1.82;
+  }
+
+  .post-reading-body .markdown-content h2 {
+    margin-top: 32px;
+  }
+}
