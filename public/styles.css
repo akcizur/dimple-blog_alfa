@@ -2804,13 +2804,11 @@ body,
 }
 
 .post-list {
-  padding: 1px 0;
+  padding: 18px 21px;
 }
 
 .post-list h4 {
-  display: flex;
-  align-items: baseline;
-  gap: 9px;
+  display: block;
   color: var(--text);
   letter-spacing: -.027em;
   transition: color var(--motion-duration-hover) ease;
@@ -2819,6 +2817,9 @@ body,
 .post-list h4::after {
   content: '↗';
   display: inline-block;
+  margin-left: 9px;
+  vertical-align: baseline;
+  white-space: nowrap;
   color: var(--text-soft);
   font-size: .72em;
   font-weight: 400;
@@ -3470,59 +3471,105 @@ body,
 }
 
 /* -------------------------------------------------------------------------- */
-/* Quiet neuromorphic hover                                                   */
-/* Keep Dimple's existing monochrome surfaces, geometry and layout intact.   */
+/* Dimple tactile surfaces: pointer-lit edges, soft depth, quiet press         */
 /* -------------------------------------------------------------------------- */
 
 :root:not([data-theme='dark']) {
   --dimple-neu-raised:
-    0 7px 18px rgba(22, 27, 35, .055),
-    0 2px 5px rgba(22, 27, 35, .035),
-    inset 0 1px 0 rgba(255, 255, 255, .96);
+    0 12px 27px rgba(24, 30, 40, .065),
+    0 3px 8px rgba(24, 30, 40, .035),
+    inset 0 1px 0 rgba(255, 255, 255, .98),
+    inset 0 -1px 0 rgba(24, 30, 40, .025);
   --dimple-neu-pressed:
-    inset 0 2px 5px rgba(22, 27, 35, .055),
-    inset 0 -1px 0 rgba(255, 255, 255, .9);
+    inset 0 2px 6px rgba(24, 30, 40, .075),
+    inset 0 -1px 0 rgba(255, 255, 255, .95);
   --dimple-neu-control:
-    0 2px 7px rgba(22, 27, 35, .055),
-    inset 0 1px 0 rgba(255, 255, 255, .94);
+    0 3px 9px rgba(24, 30, 40, .07),
+    inset 0 1px 0 rgba(255, 255, 255, .98);
+  --dimple-neu-pointer: rgba(255, 255, 255, .62);
 }
 
 :root[data-theme='dark'] {
   --dimple-neu-raised:
-    0 8px 19px rgba(0, 0, 0, .28),
-    0 2px 5px rgba(0, 0, 0, .2),
-    inset 0 1px 0 rgba(255, 255, 255, .045);
+    0 14px 30px rgba(0, 0, 0, .34),
+    0 3px 9px rgba(0, 0, 0, .22),
+    inset 0 1px 0 rgba(255, 255, 255, .065),
+    inset 0 -1px 0 rgba(0, 0, 0, .2);
   --dimple-neu-pressed:
-    inset 0 2px 5px rgba(0, 0, 0, .24),
+    inset 0 2px 7px rgba(0, 0, 0, .32),
     inset 0 -1px 0 rgba(255, 255, 255, .035);
   --dimple-neu-control:
-    0 2px 8px rgba(0, 0, 0, .2),
-    inset 0 1px 0 rgba(255, 255, 255, .045);
+    0 3px 10px rgba(0, 0, 0, .26),
+    inset 0 1px 0 rgba(255, 255, 255, .06);
+  --dimple-neu-pointer: rgba(255, 255, 255, .095);
 }
 
-/* The card only gains a soft lift and shallow light/shade. Its size, radius,
-   spacing and existing directional motion are deliberately unchanged. */
+/* Follow the pointer with a soft reflection inside each existing card.
+   The article remains the clipping surface, so text and layout never move. */
+.post-link[data-glow='true']::before,
+.post-link[data-glow='true']::after {
+  content: none;
+}
+
+.post-link[data-glow='true'] > .post {
+  position: relative;
+  z-index: 1;
+}
+
+.post-link[data-glow='true'] > .post::after {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(
+      210px circle at var(--glow-x, 50%) var(--glow-y, 50%),
+      var(--dimple-neu-pointer),
+      transparent 74%
+    );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 260ms ease;
+}
+
+.post-link[data-glow='true'] > .post > * {
+  position: relative;
+  z-index: 1;
+}
+
+.post-list,
 .post-grid,
 .posts-magazine .post-magazine.is-featured,
+.post-compact,
 .post-related-card {
   transition:
     transform var(--motion-duration-hover) var(--motion-ease-standard),
     background-color var(--motion-duration-hover) ease,
     border-color var(--motion-duration-hover) ease,
-    box-shadow var(--motion-duration-hover) ease;
+    box-shadow 260ms ease;
 }
 
+.post-link:focus-visible .post-list,
 .post-link:focus-visible .post-grid,
 .posts-magazine .post-link:focus-visible .post-magazine.is-featured,
+.posts-compact .post-link:focus-visible .post-compact,
 .post-related-card:focus-visible {
   box-shadow: var(--dimple-neu-raised);
 }
 
 @media (hover: hover) and (pointer: fine) {
+  .post-link:hover .post-list,
   .post-link:hover .post-grid,
   .posts-magazine .post-link:hover .post-magazine.is-featured,
+  .posts-compact .post-link:hover .post-compact,
   .post-related-card:hover {
     box-shadow: var(--dimple-neu-raised);
+  }
+
+  .post-link[data-glow='true']:hover > .post::after,
+  .post-link[data-glow='true']:focus-visible > .post::after {
+    opacity: 1;
   }
 
   .nav-button:hover,
@@ -3532,8 +3579,6 @@ body,
   }
 }
 
-/* A quiet inset response makes circular controls feel tactile without
-   changing their silhouette or introducing a new button treatment. */
 .nav-button,
 .footer-icon-link,
 .empty-search-reset {
@@ -3542,21 +3587,30 @@ body,
     border-color var(--motion-duration-hover) ease,
     color var(--motion-duration-hover) ease,
     transform var(--motion-duration-press) var(--motion-ease-standard),
-    box-shadow var(--motion-duration-hover) ease;
+    box-shadow 260ms ease;
 }
 
-.nav-button:active,
-.footer-icon-link:active,
-.empty-search-reset:active,
+/* Pressing compresses the surface rather than adding another hover lift. */
+.post-link:active .post-list,
 .post-link:active .post-grid,
 .posts-magazine .post-link:active .post-magazine.is-featured,
-.post-related-card:active {
+.posts-compact .post-link:active .post-compact,
+.post-related-card:active,
+.nav-button:active,
+.footer-icon-link:active,
+.empty-search-reset:active {
   box-shadow: var(--dimple-neu-pressed);
 }
 
 @media (hover: none) {
+  .post-link[data-glow='true'] > .post::after {
+    display: none;
+  }
+
+  .post-link:hover .post-list,
   .post-link:hover .post-grid,
   .posts-magazine .post-link:hover .post-magazine.is-featured,
+  .posts-compact .post-link:hover .post-compact,
   .post-related-card:hover,
   .nav-button:hover,
   .footer-icon-link:hover,
@@ -3566,12 +3620,80 @@ body,
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .post-link[data-glow='true'] > .post::after {
+    transition: none;
+  }
+
+  .post-list,
   .post-grid,
   .posts-magazine .post-magazine.is-featured,
+  .post-compact,
   .post-related-card,
   .nav-button,
   .footer-icon-link,
   .empty-search-reset {
     transition: none !important;
+  }
+}
+
+/* List layout repair: restore the card's interior rhythm and natural title flow. */
+.posts-list {
+  align-items: stretch;
+  gap: 14px;
+}
+
+.posts-list > .post-link {
+  width: 100%;
+  min-width: 0;
+}
+
+.posts-list .post-list {
+  width: 100%;
+  min-width: 0;
+  padding: 18px 21px;
+}
+
+.posts-list .post-list h4 {
+  margin: 0 0 9px;
+  line-height: 1.35;
+}
+
+.posts-list .post-list p {
+  max-width: 680px;
+  margin: 0 0 14px;
+}
+
+.posts-list .post-list .post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 16px;
+  row-gap: 6px;
+}
+
+@media (max-width: 640px) {
+  .posts-list {
+    gap: 10px;
+  }
+
+  .posts-list .post-list {
+    padding: 16px 17px;
+    border-radius: 15px;
+  }
+
+  .posts-list .post-list h4 {
+    margin-bottom: 8px;
+    font-size: 17px;
+  }
+
+  .posts-list .post-list p {
+    margin-bottom: 12px;
+    font-size: 13px;
+    line-height: 1.68;
+  }
+
+  .posts-list .post-list .post-meta {
+    column-gap: 12px;
   }
 }
