@@ -28,7 +28,7 @@ Projekt aktuálně nemá:
 - CMS,
 - server-side rendering,
 - skutečnou newsletter integraci,
-- server-side rendering.
+- integrovaný editor obsahu.
 
 Metadata článků jsou v TypeScript datech a texty jednotlivých článků jsou v `src/content/posts/*.md`.
 
@@ -244,11 +244,18 @@ Aktuální model:
 
     type Post = {
       id: number
+      slug: string
       title: string
       excerpt: string
       category: string
       date: string
+      publishedAt: string
       readTime: string
+      wordCount: number
+      tags: string[]
+      content: string
+      relatedIds: number[]
+      seoTitle: string
     }
 
 Pole znamenají:
@@ -260,7 +267,14 @@ Pole znamenají:
 | excerpt | perex |
 | category | tematická skupina |
 | date | zobrazované datum |
-| readTime | délka čtení |
+| readTime | automaticky vypočtená délka čtení |
+| slug | budoucí čistá adresa článku |
+| publishedAt | ISO datum publikace |
+| wordCount | počet slov vypočtený z těla |
+| tags | hledatelné štítky |
+| content | Markdown tělo článku |
+| relatedIds | identifikátory souvisejících článků |
+| seoTitle | odvozený titulek dokumentu |
 
 Aktuálně je zde 6 postů.
 
@@ -813,15 +827,15 @@ Proto:
 
 ### Content
 
-Statický dataset.
+Statické metadata a Markdown soubory v repozitáři.
 
 ### Detail
 
-Excerpt bez body.
+Plný obsah je vykreslen klientským Markdown rendererem.
 
 ### Search
 
-Substring filter.
+Klientský substring filter přes title, excerpt, category, date, tagy a celý text článků.
 
 ### Newsletter
 
@@ -872,19 +886,16 @@ Při růstu lze přidat:
 
 ### Content layer
 
-Markdown, MDX, JSON nebo GitHub-backed content.
+Markdown je aktuální formát. Další možností je build-time MDX nebo externí Git-backed zdroj.
 
 ### Rich Post
 
-- slug,
-- body,
-- tags,
+Možná další metadata:
+
 - author,
-- publishedAt,
 - updatedAt,
 - canonical URL,
-- image,
-- related posts.
+- cover image.
 
 ### Search
 
