@@ -3747,3 +3747,83 @@ body,
     column-gap: 12px;
   }
 }
+
+/* -------------------------------------------------------------------------- */
+/* Quiet cursor/object response                                                */
+/* -------------------------------------------------------------------------- */
+
+/* Individual translate composes with the existing transforms used by card
+   hover and FLIP transitions. The movement is deliberately sub-pixel. */
+[data-glow='true'],
+[data-cursor-object='true'] {
+  translate: 0 0;
+  transition: translate 220ms cubic-bezier(.2, .75, .25, 1);
+}
+
+[data-cursor-near='true'] {
+  translate: var(--cursor-pull-x, 0px) var(--cursor-pull-y, 0px);
+}
+
+/* A card begins to catch a trace of light just before the pointer reaches it.
+   The full hover reflection remains exactly as restrained as before. */
+.post-link[data-cursor-near='true'] > .post::after {
+  opacity: calc(var(--cursor-proximity, 0) * .14);
+  filter: blur(28px);
+  transform: scale(1.025);
+}
+
+.post-link[data-cursor-near='true']:hover > .post::after {
+  opacity: .68;
+  filter: blur(27px);
+  transform: scale(1.1);
+}
+
+/* Existing article navigation surfaces receive the same local, low-contrast
+   highlight, without adding a new border, halo or visual layer at rest. */
+.post-related-card[data-cursor-object='true'] {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.post-related-card[data-cursor-object='true']::before {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(
+      ellipse 48% 34% at var(--glow-x, 50%) var(--glow-y, 50%),
+      var(--dimple-reflection-soft),
+      transparent 82%
+    );
+  opacity: 0;
+  pointer-events: none;
+  filter: blur(22px);
+  transition: opacity 260ms ease;
+}
+
+.post-related-card[data-cursor-object='true'] > * {
+  position: relative;
+  z-index: 1;
+}
+
+.post-related-card[data-cursor-near='true']::before {
+  opacity: calc(var(--cursor-proximity, 0) * .65);
+}
+
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  [data-glow='true'],
+  [data-cursor-object='true'],
+  [data-cursor-near='true'] {
+    translate: none;
+    transition: none;
+  }
+
+  .post-link[data-cursor-near='true'] > .post::after,
+  .post-related-card[data-cursor-object='true']::before {
+    opacity: 0;
+    transition: none;
+  }
+}
