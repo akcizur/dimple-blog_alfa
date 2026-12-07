@@ -797,6 +797,7 @@ Proto:
 | persistent preference | usePreferences.ts |
 | detail postu | PostPage.tsx |
 | build/base path | vite.config.ts |
+| validation | .github/workflows/ci.yml |
 | deployment | .github/workflows/deploy-pages.yml |
 | page metadata | index.html |
 
