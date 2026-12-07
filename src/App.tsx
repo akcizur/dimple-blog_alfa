@@ -609,16 +609,22 @@ export default function App() {
     previousSettingsOpenRef.current = settingsOpen
     const element = settingsIconRef.current
     if (!element) return
-    const rotation = settingsOpen ? -28 : 28
     const motion = motionDirector.play({
       channel: 'control',
       element,
       keyframes: [
-        { opacity: .62, transform: 'rotate(' + rotation + 'deg) scale(.9)' },
-        { opacity: 1, transform: 'rotate(0) scale(1)' },
+        {
+          opacity: .62,
+          transform: settingsOpen ? 'rotate(-18deg) scale(.92)' : 'rotate(22deg) scale(.9)',
+        },
+        {
+          opacity: 1,
+          transform: settingsOpen ? 'rotate(32deg) scale(1)' : 'rotate(0deg) scale(1)',
+        },
       ],
       timing: { duration: 280, easing: 'cubic-bezier(.2, .82, .2, 1)' },
     })
+    void motion.finished.then(() => motion.cancel())
     return () => motion.cancel()
   }, [settingsOpen])
 
@@ -841,8 +847,8 @@ export default function App() {
                 className={'nav-button settings-toggle' + (settingsOpen ? ' is-active' : '')}
                 data-glow="true"
                 onClick={handleSettingsToggle}
-                title="Settings"
-                aria-label="Open settings"
+                title={settingsOpen ? 'Close settings' : 'Settings'}
+                aria-label={settingsOpen ? 'Close settings' : 'Open settings'}
                 aria-expanded={settingsOpen}
                 aria-controls="navbar-settings"
               >
