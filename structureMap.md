@@ -51,7 +51,7 @@ dimple-blog_alfa/
 | `src/content/posts/*.md` | samostatné texty článků |
 | `src/config/viewModes.ts` | pořadí, ikony, popisky a CSS třídy layoutů |
 | `src/data/posts.ts` | statická data šesti článků a typ Post |
-| `src/hooks/usePreferences.ts` | theme, viewMode, spatialMode persistence, and local-clock light phase |
+| `src/hooks/usePreferences.ts` | theme, viewMode persistence, and local-clock light phase |
 | `src/hooks/useSmoothScroll.ts` | Locomotive Scroll lifecycle and app-owned scroll restoration API |
 | `src/motion/index.ts` | sdílené motion presety, exkluzivní kanály, WAAPI a rušení animací |
 | `public/styles.css` | globální CSS, tokeny, komponenty a responsive pravidla |
@@ -84,7 +84,6 @@ Globální stylesheet `public/styles.css` se načítá z HTML shellu; není impo
 `usePreferences()` vlastní:
 - `theme`
 - `viewMode`
-- `spatialMode` (opt-in boolean)
 - local `lightPhase` document attribute (derived, not persisted)
 
 Odvozené hodnoty:
@@ -98,7 +97,6 @@ Newsletter nemá stav přihlášení ani submit handler. UI výslovně informuje
 Storage keys:
 - `dimple-theme`
 - `dimple-view`
-- `dimple-spatial`
 
 Theme se inicializuje z validní hodnoty localStorage, jinak z `prefers-color-scheme`, s fallbackem na light. View mode se načítá pouze tehdy, pokud odpovídá klíči v `VIEW_MODES`; fallback je list.
 
@@ -244,38 +242,38 @@ The existing pointer reflection and neumorphic token system remains in place.
 A fine-pointer CSS layer adds the restrained default Z-axis lift and press
 response to existing post surfaces. It is disabled for touch-only and
 reduced-motion contexts. No extra card markup or second animation runtime is
-introduced. Spatial 3.0 is a separate opt-in mode documented below.
+introduced. Spatial 3.0 is the permanent visual foundation documented below.
 
 
-## 21. Spatial 3.0 opt-in mode
+## 21. Spatial 3.0 permanent visual foundation
 
-The original interface remains the default. `usePreferences.ts` persists the
-`spatialMode` boolean under the compatible `dimple-spatial` localStorage key.
-Missing or invalid values resolve to `false`. The hook sets
-`document.documentElement.dataset.spatial`; only
-`data-spatial="true"` enables Spatial 3.0 styles.
+`index.html` declares `data-spatial="true"` directly on the root HTML
+element. Spatial styles are active before React mounts and are not controlled
+by a hook, localStorage value or navbar action.
 
-`App.tsx` exposes one Spatial 3 control in the existing navbar row. The same
-preference selects the optional route motion preset and enables cursor-derived
-card tilt variables. The requestAnimationFrame pointer loop updates a broad
-ambient field and a smaller core. Card tilt is capped at ±0.8° and all inline
-properties are cleared when the pointer leaves or Spatial is disabled.
+`usePreferences.ts` persists only theme and viewMode. The former
+`dimple-spatial` localStorage value is ignored and has no effect on rendering.
 
-`src/motion/index.ts` exports `SPATIAL_MOTION` separately from baseline
-`MOTION`. Spatial 3.0 uses 260ms / 420ms serial route timing, 64px travel,
-48px depth and 0.8° rotation. Baseline route timings remain unchanged.
+`App.tsx` always selects `SPATIAL_MOTION.page` for article navigation. Its
+requestAnimationFrame pointer loop updates the broad ambient light field and
+smaller core. Card tilt is capped at ±0.8°. Inline pointer values are cleared
+when the pointer leaves an interactive surface.
+
+`src/motion/index.ts` exports `SPATIAL_MOTION` as the route preset used by the
+app: 260ms / 420ms serial route timing, 64px travel, 48px depth and 0.8°
+rotation.
 
 `public/styles.css` scopes the two-layer pointer field, restrained glass,
-monochrome card reflections and optical-depth transforms beneath
-`:root[data-spatial='true']`. The List layout remains editorial. Touch devices
-do not receive pointer tilt, and reduced-motion rules remove all animated
-spatial response. The implementation and QA matrix live in
+monochrome card reflections and optical-depth transforms beneath the static
+`:root[data-spatial='true']` attribute. The List layout remains editorial.
+Touch devices do not receive pointer tilt, and reduced-motion rules remove
+animated spatial response. The implementation and QA matrix live in
 `docs/spatial-3.0.md`.
 
 ## 22. Single-row navbar and Search
 
 The 56px sticky navbar is one adaptive flex row. `App.tsx` renders four
-direct layout selectors, a theme button, a Spatial toggle, and a permanent
+direct layout selectors, a theme button and a permanent
 Search pill. No detached Settings or Search panel is rendered.
 
 The Search input state remains `searchQuery`; `filteredPosts` continues to
@@ -286,11 +284,11 @@ clears and blurs it.
 `public/styles.css` owns the responsive row:
 - the identity stays at intrinsic width except at very narrow mobile widths,
 - layout icons remain grouped in a compact capsule,
-- theme and Spatial actions use fixed circular/pill targets,
+- the theme action uses a fixed circular target,
 - Search uses `flex: 1 1 176px`, a 76px minimum width, and a 252px desktop cap,
 - focus expands its flex share up to 320px,
-- mobile breakpoints shrink controls, hide only the Spatial label, and hide
+- mobile breakpoints shrink controls and hide
   the brand wordmark below 380px when required to preserve one row.
 
-Article detail hides only the four layout selectors; Back, Theme, Spatial, and
+Article detail hides only the four layout selectors; Back, Theme and
 Search remain in the row.
