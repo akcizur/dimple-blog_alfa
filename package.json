@@ -14,7 +14,8 @@
     "@fontsource/fragment-mono": "^5.3.0",
     "lucide-react": "^1.47.0",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "locomotive-scroll": "^5.1.2"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
