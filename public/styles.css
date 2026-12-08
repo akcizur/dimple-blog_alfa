@@ -4364,7 +4364,7 @@ body,
 /* Dimple Spatial 3.0: adaptive monochrome light, optical depth and restrained glass */
 /* -------------------------------------------------------------------------- */
 
-/* No spatial selector is active until the user explicitly enables it. */
+/* Spatial 3.0 is a document-level, always-on presentation layer. */
 :root[data-spatial='true'] {
   --dimple-reflection-strong: rgba(255, 255, 255, .26);
   --dimple-reflection-mid: rgba(255, 255, 255, .16);
