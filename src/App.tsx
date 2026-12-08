@@ -792,7 +792,6 @@ export default function App() {
                       aria-label={`Layout: ${VIEW_MODES[mode].label}`}
                       title={VIEW_MODES[mode].label}
                       aria-pressed={isSelected}
-                      disabled={transitionLockRef.current || layoutTransitionLockRef.current}
                     >
                       <span
                         ref={isSelected ? layoutIconRef : undefined}
