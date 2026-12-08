@@ -232,10 +232,9 @@ Preferences:
 
 ### Event behavior
 
-- přepnutí Layout,
-- přepnutí Theme,
-- otevření Search overlay,
-- layout, theme a search controls.
+- přepnutí jednotlivých Layout režimů,
+- přepnutí Theme a Spatial,
+- psaní, čištění a navigace ve Search inputu.
 
 ---
 
