@@ -7,11 +7,13 @@ export type LightPhase = 'morning' | 'day' | 'evening' | 'night'
 export type Preferences = {
   theme: Theme
   viewMode: ViewMode
+  spatialMode: boolean
 }
 
 const STORAGE_KEYS = {
   theme: 'dimple-theme',
   viewMode: 'dimple-view',
+  spatialMode: 'dimple-spatial',
 } as const
 
 function getCurrentLightPhase(date = new Date()): LightPhase {
@@ -32,6 +34,11 @@ function syncLightPhase() {
   applyLightPhase(getCurrentLightPhase())
 }
 
+function applySpatialMode(enabled: boolean) {
+  if (typeof document === 'undefined') return
+  document.documentElement.dataset.spatial = enabled ? 'true' : 'false'
+}
+
 function applyTheme(theme: Theme) {
   if (typeof document === 'undefined') return
 
@@ -47,15 +54,17 @@ function applyTheme(theme: Theme) {
 
 function getInitialPreferences(): Preferences {
   if (typeof window === 'undefined') {
-    return { theme: 'light', viewMode: 'list' }
+    return { theme: 'light', viewMode: 'list', spatialMode: false }
   }
 
   let savedTheme: string | null = null
   let savedViewMode: string | null = null
+  let savedSpatialMode: string | null = null
 
   try {
     savedTheme = window.localStorage.getItem(STORAGE_KEYS.theme)
     savedViewMode = window.localStorage.getItem(STORAGE_KEYS.viewMode)
+    savedSpatialMode = window.localStorage.getItem(STORAGE_KEYS.spatialMode)
   } catch {
     // Preferences remain usable for this session when storage is unavailable.
   }
@@ -72,9 +81,12 @@ function getInitialPreferences(): Preferences {
       ? savedViewMode as ViewMode
       : 'list'
 
+  const spatialMode = savedSpatialMode === 'true'
+
   applyTheme(theme)
+  applySpatialMode(spatialMode)
   syncLightPhase()
-  return { theme, viewMode }
+  return { theme, viewMode, spatialMode }
 }
 
 export function usePreferences() {
@@ -84,6 +96,7 @@ export function usePreferences() {
     try {
       localStorage.setItem(STORAGE_KEYS.theme, preferences.theme)
       localStorage.setItem(STORAGE_KEYS.viewMode, preferences.viewMode)
+      localStorage.setItem(STORAGE_KEYS.spatialMode, String(preferences.spatialMode))
     } catch {
       // Keep the in-memory preferences when storage is unavailable.
     }
@@ -106,6 +119,7 @@ export function usePreferences() {
     // Update the document before React paints the next frame, avoiding a light
     // document background beneath the dark application during the transition.
     if (key === 'theme') applyTheme(value as Theme)
+    if (key === 'spatialMode') applySpatialMode(Boolean(value))
     setPreferences(current => ({ ...current, [key]: value }))
   }
 
