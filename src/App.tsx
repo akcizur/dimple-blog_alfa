@@ -296,7 +296,7 @@ export default function App() {
         return
       }
 
-      if (preferences.spatialMode) {
+      if (preferences.spatialMode && !motionDirector.prefersReducedMotion()) {
         app.style.setProperty('--spatial-light-x', x.toFixed(1) + 'px')
         app.style.setProperty('--spatial-light-y', y.toFixed(1) + 'px')
         app.style.setProperty('--spatial-light-alpha', '.18')
