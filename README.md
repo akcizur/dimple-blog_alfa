@@ -971,3 +971,54 @@ Layout switches use shared-element View Transitions: each article keeps a stable
 Article navigation uses a cinematic, direction-aware depth move. The current page exits first, then the destination enters from the opposite side with a restrained Y rotation and focus blur; Back and Forward reverse the travel direction. The two pages never overlap. The layout control is intentionally hidden while an article detail is open.
 
 Use MOTION and the matching CSS variables before introducing new timing values.
+
+## 40. Spatial motion and dynamic lighting
+
+The existing Dimple visual system remains the default. The spatial layer is an
+extension of its current monochrome surfaces, typography, compact navigation,
+glass treatment, and article transitions. It does not introduce a second UI
+theme or a new content layout.
+
+### Smooth scrolling
+
+- `locomotive-scroll@^5.1.2` is initialized by `src/hooks/useSmoothScroll.ts`.
+- Wheel input uses Locomotive Scroll v5 / Lenis smoothing (`lerp: 0.085`).
+- Touch scrolling remains native (`syncTouch: false`).
+- `prefers-reduced-motion` is respected by the library.
+- Route navigation and FLIP scroll-anchor correction use the same instance's
+  `scrollTo(..., { immediate: true, force: true })`; this keeps app-owned
+  history restoration deterministic.
+- The root window remains the scroll container. No transformed full-page
+  wrapper or custom scrollbar is introduced.
+
+### Spatial surfaces
+
+Existing pointer reflections and neumorphic tokens remain the foundation.
+Existing content cards gain only a restrained 3D lift on hover, focus, and press.
+No permanent tilt, decorative loop, or new accent color is added. Touch devices
+do not receive hover depth.
+
+### Local-time light profiles
+
+`src/hooks/usePreferences.ts` derives a non-persistent `data-light-phase`
+attribute from the browser's local clock:
+
+| Phase | Local time |
+|---|---|
+| Morning | 05:00–08:59 |
+| Day | 09:00–16:59 |
+| Evening | 17:00–20:59 |
+| Night | 21:00–04:59 |
+
+The phase changes only shadow direction and softness. It never switches the
+user's Light / Dark theme. The existing manual theme preference continues to
+persist in localStorage and takes precedence over system theme detection.
+
+### Files
+
+- `src/hooks/useSmoothScroll.ts` — Locomotive Scroll lifecycle and scroll API
+- `src/hooks/usePreferences.ts` — theme, layout preference, and local light phase
+- `src/App.tsx` — route and layout scroll restoration
+- `public/styles.css` — shadow profiles and restrained 3D surface response
+- `designRules.md` — visual rules and reduced-motion requirements
+- `structureMap.md` — implementation ownership and data flow
