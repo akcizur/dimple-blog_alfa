@@ -10,10 +10,11 @@ visitors. The original Dimple design remains the default source of truth.
 
 | Dimension | Selected value | Implemented behavior |
 |---|---|---|
-| 3D intensity | Expressive | Pointer-driven tilt up to ±4.5°, plus shallow Z lift |
-| Lighting | Cursor | Monochrome specular reflection tracks the pointer |
-| Motion | Cinematic | Serial, directional article exit and entrance |
-| Surface | Glass | Translucent treatment on existing elevated surfaces |
+| Spatial atmosphere | Ultra Spatial | Global cursor light field, layered ambient gradients and depth separation |
+| Geometric depth | Standard | Card tilt capped at ±2.2°, 8px Z lift and 1.006 scale |
+| Lighting | Cursor | Broad ambient pointer field plus a local monochrome specular highlight |
+| Motion | Cinematic | Serial, directional article exit and entrance at standard route depth |
+| Surface | Glass | Layered translucent treatment on existing elevated surfaces |
 
 No alternative Spatial profile selector is needed for this iteration. These
 four values form one deliberate preset.
@@ -40,14 +41,18 @@ preference model. The hook applies
 `document.documentElement.dataset.spatial` so CSS can scope every spatial
 effect behind `:root[data-spatial='true']`.
 
-### Expressive 3D
+### Ultra Spatial atmosphere with standard depth
 
-`src/App.tsx` already receives pointer movement through one
-requestAnimationFrame-throttled handler. Spatial mode extends that handler to
-calculate local normalized pointer coordinates for the active post link.
+`src/App.tsx` uses its existing requestAnimationFrame-throttled pointer handler
+to update one global light field on `.app` and a local highlight position on
+the active surface. The broad atmosphere makes the page feel spatial without
+making individual cards geometrically exaggerated.
 
-- X/Y tilt is clamped to ±4.5°.
-- The post surface lifts up to 18px on the Z axis.
+- The global ambient light has a 560–620px radius and follows the pointer
+  across the app.
+- The local card reflection uses a 240px highlight.
+- X/Y card tilt is clamped to ±2.2°.
+- The post surface lifts up to 8px on the Z axis and scales to 1.006.
 - The existing anchor translate remains separate, so the 2D magnetic pull
   does not compete with the card transform.
 - Pointer leave, target changes, and disabling Spatial clear the inline
@@ -56,10 +61,10 @@ calculate local normalized pointer coordinates for the active post link.
 
 ### Cursor lighting
 
-Existing per-card `--glow-x` and `--glow-y` coordinates remain the only
-light-position source. Spatial mode increases the luminance and definition of
-the existing monochrome reflection. It does not add a second pointer tracker
-or change the brand palette.
+The app-level `--spatial-light-x` / `--spatial-light-y` coordinates drive the
+wide ambient field. Existing per-card `--glow-x` / `--glow-y` coordinates drive
+the close specular layer. Both are fed by the same pointer handler and RAF
+cycle. The palette stays monochrome.
 
 ### Cinematic motion
 
@@ -67,14 +72,14 @@ or change the brand palette.
 
 | Parameter | Value |
 |---|---:|
-| Travel distance | 112px |
-| Depth | 148px |
-| Lift | 12px |
-| Y rotation | 3.1° |
-| Scale | 0.946 |
-| Focus blur | 10px |
-| Exit | 360ms |
-| Entrance | 620ms |
+| Travel distance | 88px |
+| Depth | 88px |
+| Lift | 7px |
+| Y rotation | 2° |
+| Scale | 0.972 |
+| Focus blur | 7px |
+| Exit | 320ms |
+| Entrance | 520ms |
 
 The existing serial route choreography remains unchanged: the outgoing page
 finishes before the next page is committed and animated in. Back and Forward
@@ -99,7 +104,8 @@ or permanent decorative motion is introduced.
 
 - Fine-pointer desktop and pen input can use the cursor light and 3D tilt.
 - Touch scrolling remains native; touch devices do not receive pointer tilt.
-- `prefers-reduced-motion: reduce` disables pointer shimmer and 3D movement.
+- `prefers-reduced-motion: reduce` disables the moving ambient light field,
+  pointer shimmer, and 3D movement.
 - Reduced-motion route navigation uses the existing immediate state change.
 - Glass may remain as a static material for reduced-motion users.
 - Focus indicators remain visible and keyboard operation is unchanged.
@@ -129,11 +135,12 @@ or permanent decorative motion is introduced.
 | Grid / featured Magazine | Existing cards receive glass material |
 | Compact layout | Existing row geometry is preserved |
 | Light and Dark | Same interaction profile, theme-appropriate reflection |
-| Pointer moves over a post | Smooth tilt, clamped to ±4.5° |
+| Pointer moves across app | Wide ambient field follows the cursor |
+| Pointer moves over a post | Smooth card tilt, clamped to ±2.2°, 8px Z lift |
 | Pointer leaves a post | Inline tilt variables are cleared |
 | Touch device | Native touch behavior, no pointer tilt |
 | Keyboard focus | Visible outline and stable depth response |
-| Reduced motion | No cursor shimmer or 3D transform motion |
+| Reduced motion | No moving ambient field, cursor shimmer, or 3D transform motion |
 | Browser Back / Forward | Directional transitions remain serial |
 | 90% / 100% / 110% zoom | No horizontal overflow or clipped controls |
 
@@ -143,3 +150,26 @@ A successful CI type check and production build confirm TypeScript and bundler
 compatibility. They do not prove the visual result in a real browser. Desktop,
 touch, focus, and reduced-motion behavior must still be checked in-browser
 before describing the iteration as visually verified.
+
+
+## Spatial atmosphere and depth contract
+
+Ultra Spatial is primarily a lighting and material treatment, not a request for
+extreme geometry. Keep the environment broad and layered while keeping
+individual content surfaces near the standard physical plane.
+
+| Layer | Standard target |
+|---|---|
+| Ambient pointer field | 560–620px radius, low-contrast, monochrome |
+| Local card highlight | 240px radius, stronger specular response |
+| Card rotation | Maximum ±2.2° |
+| Card Z lift | 8px |
+| Card scale | 1.006 |
+| Route perspective | 1500px |
+| Route depth | 88px |
+| Route Y rotation | 2° |
+
+Do not increase card tilt or Z lift just to make the ambient scene feel more
+spatial. Increase the quality and layering of light, translucency, edge
+reflections, and shadow separation instead. The app-wide cursor field is
+disabled under reduced motion and fades out when the pointer leaves.
