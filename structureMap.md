@@ -16,7 +16,7 @@ dimple-blog_alfa/
 │   └── styles.css
 ├── docs/
 │   ├── navbar-one-row.md
-│   └── spatial-2.0.md
+│   └── spatial-3.0.md
 ├── src/
 │   ├── components/
 │   │   ├── PostCard.tsx
@@ -244,7 +244,7 @@ The existing pointer reflection and neumorphic token system remains in place.
 A fine-pointer CSS layer adds the restrained default Z-axis lift and press
 response to existing post surfaces. It is disabled for touch-only and
 reduced-motion contexts. No extra card markup or second animation runtime is
-introduced. Spatial 2.0 is a separate opt-in mode documented below.
+introduced. Spatial 3.0 is a separate opt-in mode documented below.
 
 
 ## 21. Spatial 3.0 opt-in mode
