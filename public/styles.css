@@ -4364,82 +4364,6 @@ body,
 /* Dimple Spatial 3.0: adaptive monochrome light, optical depth and restrained glass */
 /* -------------------------------------------------------------------------- */
 
-.settings-panel-content--spatial {
-  margin-top: 10px;
-  padding-top: 10px;
-  border-top: 1px solid var(--border-soft);
-}
-
-.settings-spatial-toggle {
-  justify-self: start;
-  min-height: 36px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0 15px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--glass-fill);
-  color: var(--text-muted);
-  font: inherit;
-  font-size: 11px;
-  font-weight: 600;
-  cursor: pointer;
-  transition:
-    color 220ms ease,
-    background-color 220ms ease,
-    border-color 220ms ease,
-    box-shadow 260ms ease,
-    transform 420ms cubic-bezier(.16, 1, .3, 1);
-}
-
-.settings-spatial-toggle:hover,
-.settings-spatial-toggle:focus-visible {
-  border-color: var(--border-strong);
-  background: var(--surface-strong);
-  color: var(--text);
-}
-
-.settings-spatial-toggle.is-active {
-  border-color: var(--border-strong);
-  background: var(--glass-fill-strong);
-  color: var(--text);
-  box-shadow: var(--dimple-neu-raised);
-}
-
-.settings-spatial-toggle:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 3px;
-}
-
-@media (max-width: 640px) {
-  .settings-panel-content--spatial {
-    margin-top: 8px;
-    padding-top: 8px;
-    align-items: start;
-  }
-
-  .settings-panel-content--spatial .settings-panel-heading {
-    flex-wrap: wrap;
-  }
-
-  .settings-panel-content--spatial .settings-panel-heading small {
-    flex-basis: 100%;
-    margin-left: 0;
-  }
-
-  .settings-spatial-toggle {
-    min-height: 34px;
-    padding: 0 12px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .settings-spatial-toggle {
-    transition: none !important;
-  }
-}
-
 /* No spatial selector is active until the user explicitly enables it. */
 :root[data-spatial='true'] {
   --dimple-reflection-strong: rgba(255, 255, 255, .26);
@@ -4738,46 +4662,6 @@ body,
   flex: 0 0 32px;
 }
 
-.header-actions .settings-spatial-toggle {
-  width: auto;
-  min-width: 32px;
-  min-height: 32px;
-  height: 32px;
-  flex: 0 0 auto;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 0 10px;
-  border-radius: 999px;
-  background: var(--glass-fill);
-  box-shadow: inset 0 1px 0 var(--glass-highlight);
-  color: var(--text-muted);
-  font-size: 10px;
-  font-weight: 600;
-  white-space: nowrap;
-  transition:
-    color 130ms ease,
-    background-color 130ms ease,
-    border-color 130ms ease,
-    box-shadow 150ms ease,
-    transform 130ms ease;
-}
-
-.header-actions .settings-spatial-toggle:hover,
-.header-actions .settings-spatial-toggle:focus-visible {
-  background: var(--surface-strong);
-  color: var(--text);
-  border-color: var(--border-strong);
-}
-
-.header-actions .settings-spatial-toggle.is-active {
-  background: var(--glass-fill-strong);
-  border-color: var(--border-strong);
-  box-shadow: inset 0 1px 0 var(--glass-highlight), 0 2px 8px rgba(0, 0, 0, .045);
-  color: var(--text);
-}
-
 .header-actions .nav-search {
   width: auto;
   min-width: 76px;
@@ -4888,21 +4772,12 @@ body,
     flex-basis: 25px;
   }
 
-  .header-actions > .nav-button,
-  .header-actions .settings-spatial-toggle {
+  .header-actions > .nav-button {
     width: 29px;
     min-width: 29px;
     height: 29px;
     min-height: 29px;
     flex-basis: 29px;
-  }
-
-  .header-actions .settings-spatial-toggle {
-    padding: 0;
-  }
-
-  .header-actions .settings-spatial-toggle span {
-    display: none;
   }
 
   .header-actions .nav-search {
@@ -4946,8 +4821,7 @@ body,
     flex-basis: 23px;
   }
 
-  .header-actions > .nav-button,
-  .header-actions .settings-spatial-toggle {
+  .header-actions > .nav-button {
     width: 27px;
     min-width: 27px;
     height: 27px;
@@ -4968,8 +4842,7 @@ body,
 
 @media (prefers-reduced-motion: reduce) {
   .header-actions .nav-search,
-  .navbar-layout-options .settings-layout-option,
-  .header-actions .settings-spatial-toggle {
+  .navbar-layout-options .settings-layout-option {
     transition: none !important;
   }
 }
