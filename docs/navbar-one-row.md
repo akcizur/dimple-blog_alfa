@@ -2,9 +2,9 @@
 
 ## Objective
 
-Every display setting and Search must stay inside one 56px sticky navbar row.
-No detached Settings panel, no Search overlay, no content push-down, and no
-wrapping to a second row.
+Every visible control stays inside one 56px sticky navbar row. The row is
+intentionally limited to navigation, layout, theme and Search. Spatial 3.0 is
+the permanent visual foundation, not a user-facing setting.
 
 ## Row anatomy
 
@@ -14,16 +14,13 @@ From left to right:
 2. Layout selector capsule with four direct icon buttons: List, Grid,
    Magazine, Compact.
 3. Theme toggle: Light / Dark.
-4. Spatial toggle: Ultra Spatial on / off.
-5. Search pill input with a leading search icon and inline clear action.
+4. Search pill input with a leading search icon and inline clear action.
 
-Layout buttons expose their mode with aria-pressed, aria-label, and title.
-Theme and Spatial expose their current state via accessible labels and
-aria-pressed. The Spatial icon remains present on small screens even when
-its visible text label is hidden.
+Layout buttons expose their mode with aria-pressed, aria-label and title.
+Theme exposes its current state via accessible labels.
 
 On article detail, only the listing layout group is hidden. Back, wordmark,
-Theme, Spatial, and Search remain in the row.
+Theme and Search remain in the row.
 
 ## Search pill behavior
 
@@ -39,21 +36,34 @@ Search is always visible as an input, not a collapsed icon button.
 - Escape clears the query and blurs the input.
 - The clear action keeps focus in the input after clearing.
 
+Removing the Spatial button gives Search more room in the same row. The navbar
+does not add a placeholder or empty slot where the old button lived.
+
 ## Responsive sizing
 
 | Viewport | Behavior |
 |---|---|
-| Above 640px | Full four-icon layout capsule, theme, Spatial icon and label, flexible Search |
-| 640px and below | Smaller targets; Spatial label hidden, Spatial icon remains |
+| Above 640px | Full four-icon layout capsule, theme and flexible Search |
+| 640px and below | Smaller layout and theme targets; Search takes the released width |
 | 380px and below | Dimple wordmark hidden if needed; all functional controls remain |
-| Article detail | Layout capsule hidden; all other controls stay visible |
+| Article detail | Layout capsule hidden; Theme and Search stay visible |
 
 The minimum document width remains 320px. The row must not create horizontal
-overflow at 320px, 360px, 390px, 640px, 768px, or desktop widths.
+overflow at 320px, 360px, 390px, 640px, 768px or desktop widths.
+
+## Spatial 3.0 behavior
+
+Spatial 3.0 is always enabled from the initial HTML document paint. It is not
+a navbar control, preference or localStorage value. The runtime keeps the
+existing requestAnimationFrame pointer handler, two-layer monochrome light,
+±0.8° maximum card tilt and serial Spatial route motion.
+
+The visual response continues to respect touch and
+`prefers-reduced-motion`. Native touch scrolling remains unchanged.
 
 ## Interaction and performance
 
-- All actions are directly available with a single click or keyboard activation.
+- All remaining actions are directly available with a single click or keyboard activation.
 - Hover is feedback only and does not change application state.
 - Layout switches retain the existing shared-element / FLIP behavior and scroll
   anchor restoration.
@@ -61,23 +71,24 @@ overflow at 320px, 360px, 390px, 640px, 768px, or desktop widths.
 - Search resizing uses CSS flex transitions, not JavaScript measurements.
 - Spatial pointer movement keeps using the existing requestAnimationFrame
   handler; the navbar does not introduce another event loop.
-- Reduced-motion preferences remove non-essential transitions.
+- Reduced-motion preferences remove non-essential transitions and pointer-driven movement.
 
 ## Implementation ownership
 
 | File | Responsibility |
 |---|---|
-| src/App.tsx | Inline control markup, direct layout selection, theme/spatial toggles, search state and keyboard shortcuts |
+| src/App.tsx | Inline navigation/layout/theme controls, Search state, permanent Spatial pointer response |
 | public/styles.css | Single-row flex layout, pill sizing, breakpoints, focus and reduced-motion behavior |
-| src/hooks/usePreferences.ts | Persisted theme, layout, and Spatial preferences |
-| src/config/viewModes.ts | Layout labels and icons |
+| src/hooks/usePreferences.ts | Persisted theme and layout preferences; local light phase |
+| src/motion/index.ts | Serial Spatial 3.0 route preset |
+| docs/spatial-3.0.md | Permanent Spatial profile and accessibility behavior |
 | designRules.md | Visual and responsive rules |
 | structureMap.md | Actual component and state ownership |
 
 ## Manual verification
 
 - [ ] 320px width: no horizontal overflow; brand can hide.
-- [ ] 360px and 390px: all controls remain in one row.
+- [ ] 360px and 390px: all remaining controls stay in one row.
 - [ ] 640px and 768px: Search flexes without overlapping controls.
 - [ ] Desktop: Search expands on focus and contracts on blur.
 - [ ] Ctrl/Cmd+K focuses and selects Search.
@@ -85,6 +96,6 @@ overflow at 320px, 360px, 390px, 640px, 768px, or desktop widths.
 - [ ] Clear action empties query and restores input focus.
 - [ ] Search filters article body and metadata.
 - [ ] All four layout buttons select their modes directly.
-- [ ] Theme and Spatial remain available on article detail.
-- [ ] Reduced motion disables non-essential navbar transitions.
+- [ ] Light and Dark both keep Spatial 3.0 active.
+- [ ] Reduced motion disables non-essential pointer-driven movement.
 - [ ] Navbar always stays 56px and never pushes page content.
