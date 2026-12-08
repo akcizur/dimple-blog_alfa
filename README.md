@@ -217,7 +217,6 @@ Vlastní zejména:
 Preferences:
 - theme,
 - viewMode,
-- spatialMode.
 
 ### Derived state
 
@@ -392,7 +391,6 @@ The row contains:
 - Dimple brand (and Back to posts on article detail),
 - four direct layout icon controls: List, Grid, Magazine, Compact,
 - Light / Dark theme toggle,
-- Spatial 3.0 toggle,
 - an always-visible Search pill input.
 
 ### Layout
@@ -402,8 +400,8 @@ has a quiet active surface and an accessible label/title.
 
 ### Theme and Spatial
 
-Theme switches Light ↔ Dark. Spatial toggles the optional Ultra Spatial /
-Standard Depth layer. Both controls remain available while reading an article.
+Theme switches Light ↔ Dark. Spatial 3.0 is always active and is not a
+user-facing setting.
 
 ### Search
 
@@ -413,9 +411,8 @@ page content. Ctrl/Cmd+K focuses and selects the query. Escape clears and
 blurs the field. Matching remains accent-insensitive and searches article
 content as well as metadata.
 
-On narrow viewports, controls compress and the Spatial label and brand wordmark
-can hide before any function is removed. Article detail hides only the
-irrelevant layout selector.
+On narrow viewports, layout and theme controls compress before the brand
+wordmark hides. Article detail hides only the irrelevant layout selector.
 
 Language and Scale controls remain out of scope.
 
@@ -429,7 +426,6 @@ Aktuálně persistuje:
 
 - theme,
 - viewMode,
-- spatialMode.
 
 Storage keys:
 
@@ -544,8 +540,9 @@ Design je proto úzký editorial column, ne široký dashboard.
 
 ### Main navbar
 
-All controls share the same 56px row: Dimple, four layout selectors, Theme,
-Spatial, and the flexible Search pill.
+All controls share the same 56px row: Dimple, four layout selectors, Theme
+and the flexible Search pill. Spatial 3.0 is always active in the visual layer,
+not a navbar control.
 
 ### Search
 
@@ -1025,16 +1022,15 @@ persist in localStorage and takes precedence over system theme detection.
 - `public/styles.css` — shadow profiles and restrained 3D surface response
 - `designRules.md` — visual rules and reduced-motion requirements
 - `structureMap.md` — implementation ownership and data flow
-- `docs/spatial-3.0.md` — opt-in Spatial 3.0 behavior and validation
+- `docs/spatial-3.0.md` — permanent Spatial 3.0 behavior and validation
 - `docs/navbar-one-row.md` — one-row adaptive controls and Search pill behavior
 
 
 ## 41. Spatial 3.0 — Adaptive Atmosphere / Optical Depth / Glass
 
-Dimple Spatial 3.0 is the single optional spatial preset. The original Dimple
-interface remains the default. Spatial is off for a fresh visitor and is enabled
-only through the inline navbar control. Its preference remains stored under
-`dimple-spatial`, preserving an existing visitor's choice when upgrading.
+Dimple Spatial 3.0 is the permanent visual foundation. It is active from the
+initial HTML paint, including for fresh visitors. It has no toggle, no
+localStorage preference and no alternate non-spatial presentation.
 
 ### Fixed profile
 
@@ -1062,12 +1058,10 @@ only through the inline navbar control. Its preference remains stored under
 
 ### Compatibility
 
-The `dimple-spatial` storage key and boolean preference are unchanged, so saved
-Spatial choices carry forward without a migration prompt. Theme and layout stay
-independent. Touch behavior remains native. `prefers-reduced-motion` disables
-the moving light field, pointer shimmer and 3D surface motion; route navigation
-uses the existing immediate path. Turning Spatial off restores the original
-Dimple presentation without reload.
+Theme and layout stay independent. The former `dimple-spatial` value is ignored.
+Touch behavior remains native. `prefers-reduced-motion` disables the moving light
+field, pointer shimmer and 3D surface motion; route navigation uses the existing
+immediate path. Spatial 3.0 remains the visual foundation in every theme and layout.
 
 Implementation details and the manual review matrix are in
 [`docs/spatial-3.0.md`](docs/spatial-3.0.md).
@@ -1075,7 +1069,7 @@ Implementation details and the manual review matrix are in
 ## 42. Adaptive one-row navbar
 
 All controls now share one fixed-height navbar row: four direct layout selectors,
-Theme, Spatial, and an always-visible Search pill. Search grows on focus and
+Theme and an always-visible Search pill. Spatial 3.0 is always active and has no navbar control. Search grows on focus and
 flexes with available width; it never opens a detached panel or changes the
 navbar height. Responsive rules reduce button size, hide helper text, and hide
 the brand wordmark only on very narrow screens when needed to preserve the row.
