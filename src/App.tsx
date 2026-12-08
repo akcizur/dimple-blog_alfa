@@ -16,6 +16,7 @@ import { PostCard } from './components/PostCard'
 import { posts } from './data/posts'
 import { VIEW_MODE_ORDER, VIEW_MODES, type ViewMode } from './config/viewModes'
 import { usePreferences } from './hooks/usePreferences'
+import { useSmoothScroll } from './hooks/useSmoothScroll'
 import { MOTION, motionDirector, type MotionHandle } from './motion'
 
 function normalizeSearchValue(value: string) {
@@ -27,6 +28,7 @@ function normalizeSearchValue(value: string) {
 
 export default function App() {
   const { preferences, updatePreference } = usePreferences()
+  const { scrollTo: scrollToPosition } = useSmoothScroll()
   const [searchOpen, setSearchOpen] = useState(false)
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
@@ -133,7 +135,7 @@ export default function App() {
           selectedPostIdRef.current = nextPostId
           setSelectedPostId(nextPostId)
         })
-        window.scrollTo(0, nextPostId === null ? restoreScrollY : 0)
+        scrollToPosition(nextPostId === null ? restoreScrollY : 0)
         return
       }
 
@@ -189,7 +191,7 @@ export default function App() {
         selectedPostIdRef.current = nextPostId
         setSelectedPostId(nextPostId)
       })
-      window.scrollTo(0, nextPostId === null ? restoreScrollY : 0)
+      scrollToPosition(nextPostId === null ? restoreScrollY : 0)
 
       // Prepare the incoming page at the opposite edge and at shallow depth.
       page.style.transform = incomingPose
@@ -223,7 +225,7 @@ export default function App() {
           navigationTargetRef.current = nextPostId
           setSelectedPostId(nextPostId)
         })
-        window.scrollTo(0, nextPostId === null ? restoreScrollY : 0)
+        scrollToPosition(nextPostId === null ? restoreScrollY : 0)
       }
     } finally {
       if (transitionId === transitionIdRef.current) {
@@ -474,7 +476,7 @@ export default function App() {
           snapshot.scrollY + anchorBounds.top - snapshot.anchorTop,
         )
         if (Math.abs(correctedScrollY - window.scrollY) > 1) {
-          window.scrollTo(0, correctedScrollY)
+          scrollToPosition(correctedScrollY)
         }
       }
     }
