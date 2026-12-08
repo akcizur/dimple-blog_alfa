@@ -78,7 +78,6 @@ Globální stylesheet `public/styles.css` se načítá z HTML shellu; není impo
 ## 5. App state
 
 `App.tsx` vlastní:
-- `searchOpen`
 - `searchQuery`
 - `selectedPostId`
 
