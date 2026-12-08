@@ -289,7 +289,7 @@ export default function App() {
       if (preferences.spatialMode && !motionDirector.prefersReducedMotion()) {
         app.style.setProperty('--spatial-light-x', x.toFixed(1) + 'px')
         app.style.setProperty('--spatial-light-y', y.toFixed(1) + 'px')
-        app.style.setProperty('--spatial-light-alpha', '.11')
+        app.style.setProperty('--spatial-light-alpha', '.055')
       }
 
       const eventTarget = cursorEventTargetRef.current
@@ -356,8 +356,8 @@ export default function App() {
       if (preferences.spatialMode && target.matches('.post-link')) {
         const normalizedX = localX / Math.max(bounds.width, 1)
         const normalizedY = localY / Math.max(bounds.height, 1)
-        const tiltX = Math.max(-2.2, Math.min(2.2, (0.5 - normalizedY) * 4.4 * proximity))
-        const tiltY = Math.max(-2.2, Math.min(2.2, (normalizedX - 0.5) * 4.4 * proximity))
+        const tiltX = Math.max(-1.2, Math.min(1.2, (0.5 - normalizedY) * 2.4 * proximity))
+        const tiltY = Math.max(-1.2, Math.min(1.2, (normalizedX - 0.5) * 2.4 * proximity))
         target.style.setProperty('--spatial-tilt-x', tiltX.toFixed(2) + 'deg')
         target.style.setProperty('--spatial-tilt-y', tiltY.toFixed(2) + 'deg')
       } else {
