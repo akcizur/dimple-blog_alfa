@@ -4539,7 +4539,7 @@ body,
   filter: blur(11px);
 }
 
-/* Expressive pointer tilt is composed on the card, never on the page wrapper. */
+/* Standard-depth pointer tilt is composed on the card, never the page wrapper. */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   :root[data-spatial='true'] .post-link[data-cursor-near='true'] > .post-list,
   :root[data-spatial='true'] .post-link[data-cursor-near='true'] > .post-grid,
@@ -4583,6 +4583,10 @@ body,
 }
 
 @media (prefers-reduced-motion: reduce) {
+  :root[data-spatial='true'] .app {
+    --spatial-light-alpha: 0 !important;
+  }
+
   :root[data-spatial='true'] .post-link[data-cursor-near='true'] > .post-list,
   :root[data-spatial='true'] .post-link[data-cursor-near='true'] > .post-grid,
   :root[data-spatial='true'] .posts-magazine .post-link[data-cursor-near='true'] > .post-magazine.is-featured,
