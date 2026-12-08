@@ -4222,3 +4222,139 @@ body,
   outline: 2px solid var(--text);
   outline-offset: 3px;
 }
+
+/* -------------------------------------------------------------------------- */
+/* Spatial light clock: directional shadows without changing the Dimple theme */
+/* -------------------------------------------------------------------------- */
+
+:root {
+  --dimple-shadow-x: 0px;
+  --dimple-shadow-y: 10px;
+  --dimple-shadow-opposite-x: 0px;
+  --dimple-shadow-opposite-y: -10px;
+  --dimple-shadow-blur: 25px;
+  --dimple-shadow-hover-blur: 32px;
+}
+
+:root:not([data-theme='dark']) {
+  --dimple-shadow-color: rgba(24, 30, 40, .06);
+  --dimple-highlight-color: rgba(255, 255, 255, .94);
+  --glass-shadow:
+    var(--dimple-shadow-x) var(--dimple-shadow-y) var(--dimple-shadow-blur) var(--dimple-shadow-color),
+    inset 0 1px 0 var(--dimple-highlight-color);
+  --glass-shadow-hover:
+    var(--dimple-shadow-x) var(--dimple-shadow-y) var(--dimple-shadow-hover-blur) var(--dimple-shadow-color),
+    inset 0 1px 0 var(--dimple-highlight-color);
+  --dimple-neu-raised:
+    var(--dimple-shadow-x) var(--dimple-shadow-y) var(--dimple-shadow-blur) var(--dimple-shadow-color),
+    var(--dimple-shadow-opposite-x) var(--dimple-shadow-opposite-y) var(--dimple-shadow-blur) var(--dimple-highlight-color),
+    inset 0 1px 0 rgba(255, 255, 255, .98),
+    inset 0 -1px 0 rgba(24, 30, 40, .025);
+  --dimple-neu-pressed:
+    inset 0 2px 6px rgba(24, 30, 40, .075),
+    inset 0 -1px 0 var(--dimple-highlight-color);
+  --dimple-neu-control:
+    var(--dimple-shadow-x) var(--dimple-shadow-y) 12px rgba(24, 30, 40, .055),
+    inset 0 1px 0 var(--dimple-highlight-color);
+}
+
+:root[data-theme='dark'] {
+  --dimple-shadow-color: rgba(0, 0, 0, .30);
+  --dimple-highlight-color: rgba(255, 255, 255, .075);
+  --glass-shadow:
+    var(--dimple-shadow-x) var(--dimple-shadow-y) var(--dimple-shadow-blur) var(--dimple-shadow-color),
+    inset 0 1px 0 var(--dimple-highlight-color);
+  --glass-shadow-hover:
+    var(--dimple-shadow-x) var(--dimple-shadow-y) var(--dimple-shadow-hover-blur) var(--dimple-shadow-color),
+    inset 0 1px 0 rgba(255, 255, 255, .10);
+  --dimple-neu-raised:
+    var(--dimple-shadow-x) var(--dimple-shadow-y) var(--dimple-shadow-blur) var(--dimple-shadow-color),
+    var(--dimple-shadow-opposite-x) var(--dimple-shadow-opposite-y) var(--dimple-shadow-blur) var(--dimple-highlight-color),
+    inset 0 1px 0 rgba(255, 255, 255, .065),
+    inset 0 -1px 0 rgba(0, 0, 0, .2);
+  --dimple-neu-pressed:
+    inset 0 2px 7px rgba(0, 0, 0, .30),
+    inset 0 -1px 0 rgba(255, 255, 255, .035);
+  --dimple-neu-control:
+    var(--dimple-shadow-x) var(--dimple-shadow-y) 12px rgba(0, 0, 0, .23),
+    inset 0 1px 0 var(--dimple-highlight-color);
+}
+
+/* Clock ranges use the visitor's local time; only shadow vectors change. */
+:root[data-light-phase='morning'] {
+  --dimple-shadow-x: -6px;
+  --dimple-shadow-y: 8px;
+  --dimple-shadow-opposite-x: 6px;
+  --dimple-shadow-opposite-y: -8px;
+  --dimple-shadow-blur: 24px;
+  --dimple-shadow-hover-blur: 31px;
+}
+
+:root[data-light-phase='day'] {
+  --dimple-shadow-x: 0px;
+  --dimple-shadow-y: 10px;
+  --dimple-shadow-opposite-x: 0px;
+  --dimple-shadow-opposite-y: -10px;
+  --dimple-shadow-blur: 22px;
+  --dimple-shadow-hover-blur: 29px;
+}
+
+:root[data-light-phase='evening'] {
+  --dimple-shadow-x: 7px;
+  --dimple-shadow-y: 10px;
+  --dimple-shadow-opposite-x: -7px;
+  --dimple-shadow-opposite-y: -10px;
+  --dimple-shadow-blur: 27px;
+  --dimple-shadow-hover-blur: 35px;
+}
+
+:root[data-light-phase='night'] {
+  --dimple-shadow-x: 2px;
+  --dimple-shadow-y: 8px;
+  --dimple-shadow-opposite-x: -2px;
+  --dimple-shadow-opposite-y: -8px;
+  --dimple-shadow-blur: 23px;
+  --dimple-shadow-hover-blur: 30px;
+}
+
+/* 3D dilatation is limited to existing content surfaces and fine pointers. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .post-link:hover .post-list,
+  .post-link:hover .post-grid,
+  .posts-magazine .post-link:hover .post-magazine.is-featured,
+  .posts-compact .post-link:hover .post-compact,
+  .post-related-card:hover {
+    transform: perspective(1200px) translate3d(0, -2px, 5px) scale(1.002);
+  }
+
+  .post-link:focus-visible .post-list,
+  .post-link:focus-visible .post-grid,
+  .posts-magazine .post-link:focus-visible .post-magazine.is-featured,
+  .posts-compact .post-link:focus-visible .post-compact,
+  .post-related-card:focus-visible {
+    transform: perspective(1200px) translate3d(0, -1px, 3px);
+  }
+
+  .post-link:active .post-list,
+  .post-link:active .post-grid,
+  .posts-magazine .post-link:active .post-magazine.is-featured,
+  .posts-compact .post-link:active .post-compact,
+  .post-related-card:active {
+    transform: perspective(1200px) translate3d(0, 1px, 0) scale(.997);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .post-link:hover .post-list,
+  .post-link:hover .post-grid,
+  .posts-magazine .post-link:hover .post-magazine.is-featured,
+  .posts-compact .post-link:hover .post-compact,
+  .post-link:focus-visible .post-list,
+  .post-link:focus-visible .post-grid,
+  .posts-magazine .post-link:focus-visible .post-magazine.is-featured,
+  .posts-compact .post-link:focus-visible .post-compact,
+  .post-related-card:hover,
+  .post-related-card:focus-visible {
+    transform: none;
+  }
+}
