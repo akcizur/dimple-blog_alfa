@@ -857,14 +857,14 @@ must be reversible from the existing Settings panel without reloading.
 - **Spatial atmosphere: Ultra.** A broad monochrome ambient field follows
   the pointer across the application, with layered light gradients and deeper
   glass separation. The field is local to the app and never changes the palette.
-- **Geometric depth: Standard.** Card tilt is capped at ±2.2°, Z lift at 8px,
-  and scale at 1.006. Depth remains readable and does not distort typography.
+- **Geometric depth: Standard.** Card tilt is capped at ±1.2°, Z lift at 4px,
+  and scale at 1.001. Depth remains readable and does not distort typography.
 - **Lighting: Cursor.** Existing monochrome reflections become more legible
   and follow the pointer. No colored spotlight, neon glow, or global cursor
   halo is introduced.
 - **Motion: Cinematic.** Article exit and entrance use the separate
-  `SPATIAL_MOTION` preset: 320ms exit, 520ms entrance, 88px travel/depth,
-  2° Y rotation, and controlled focus blur. The two pages remain strictly serial.
+  `SPATIAL_MOTION` preset: 280ms exit, 440ms entrance, 72px travel and 60px
+  depth, 1.2° Y rotation, and controlled focus blur. The two pages remain strictly serial.
 - **Surface: Glass.** Existing elevated surfaces gain translucent fill,
   backdrop blur, a fine rim, and controlled shadow. Do not turn List mode into
   a card stack or add new content containers.
@@ -900,3 +900,20 @@ Verify mode persistence, mode-off parity, all four layouts, Light / Dark,
 desktop pointer movement, touch, browser Back / Forward, keyboard focus,
 reduced motion, and the 90/100/110% zoom range. Do not claim browser validation
 from a successful TypeScript/build workflow alone.
+
+
+## 42. Navbar responsive behavior
+
+All interactive display settings and Search must stay in the same 56px navbar
+row. The row contains the four direct layout controls, Theme, Spatial, and an
+always-visible Search pill. Do not reintroduce a detached settings/search
+panel or let the row wrap.
+
+Search uses flex sizing with a minimum readable width and a capped desktop
+width. Focus increases its flex share. On narrower screens, control targets
+shrink, the Spatial text label hides, and the brand wordmark may hide below
+380px. Functional icons and accessible labels remain available. On article
+detail, only the listing layout group is omitted.
+
+Search keyboard behavior: Ctrl/Cmd+K focuses and selects the query; Escape
+clears and blurs the input. The pill container carries the focus treatment.
