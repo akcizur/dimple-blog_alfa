@@ -82,6 +82,7 @@ Globální stylesheet `public/styles.css` se načítá z HTML shellu; není impo
 `usePreferences()` vlastní:
 - `theme`
 - `viewMode`
+- local `lightPhase` document attribute (derived, not persisted)
 
 Odvozené hodnoty:
 - `selectedPost` — dohledání postu podle ID
