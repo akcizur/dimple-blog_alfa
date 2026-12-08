@@ -82,6 +82,7 @@ Při dalších architektonických změnách je nutné README znovu zkontrolovat.
 
 - React ^19.0.0
 - React DOM ^19.0.0
+- Locomotive Scroll ^5.1.2 (Lenis-based root scroll adapter)
 - TypeScript ^5.7.0
 
 ### Build
@@ -1022,3 +1023,46 @@ persist in localStorage and takes precedence over system theme detection.
 - `public/styles.css` — shadow profiles and restrained 3D surface response
 - `designRules.md` — visual rules and reduced-motion requirements
 - `structureMap.md` — implementation ownership and data flow
+- `docs/spatial-2.0.md` — opt-in Spatial 2.0 behavior and validation
+
+
+## 41. Spatial 2.0 — opt-in expressive preset
+
+Dimple Spatial 2.0 is an optional presentation mode. A fresh browser session
+keeps the original Dimple design: the existing monochrome editorial layout,
+spacing, typography, and interaction behavior remain unchanged. The mode is
+off by default and can be enabled from the leading Settings control. Its state
+is stored under `dimple-spatial`; disabling it immediately restores the
+original presentation.
+
+The selected profile is fixed to:
+
+| Dimension | Spatial 2.0 profile |
+|---|---|
+| 3D intensity | Expressive |
+| Lighting | Cursor-following specular reflection |
+| Motion | Cinematic, serial article transitions |
+| Surface | Translucent glass on existing elevated surfaces |
+
+### Runtime behavior
+
+- Pointer movement adds a maximum ±4.5° card tilt and a shallow 18px Z lift.
+- The monochrome cursor reflection follows the pointer inside the existing card.
+- Route transitions use the dedicated `SPATIAL_MOTION` preset (360ms exit,
+  620ms entrance) while remaining serial and direction-aware.
+- Existing Grid, featured Magazine, newsletter, and related-card surfaces gain
+  a translucent glass material. Editorial List mode is not converted into a
+  stack of cards.
+- The mode uses CSS and the existing Web Animations API. It does not add WebGL,
+  a new canvas, a second motion runtime, or a new accent color.
+
+### Compatibility
+
+Touch input remains native. Pointer tilt is limited to fine pointers and is
+disabled for `prefers-reduced-motion`. Reduced-motion users retain the static
+glass material, but do not receive pointer-driven 3D motion or cursor shimmer.
+The setting persists independently from Light / Dark and the selected post
+layout.
+
+Implementation details and the manual review matrix are in
+[`docs/spatial-2.0.md`](docs/spatial-2.0.md).
