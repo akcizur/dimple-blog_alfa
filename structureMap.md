@@ -156,7 +156,7 @@ Newsletter provider ani backend nejsou nakonfigurovány. Formulář a simulovan�
 Jediný globální stylesheet je `public/styles.css`. Obsahuje:
 - light/dark CSS variables,
 - base styles,
-- header a search panel,
+- single-row header, direct layout/theme/spatial controls, inline adaptive search pill,
 - hero a post listing,
 - čtyři layouty,
 - newsletter a footer,
@@ -255,20 +255,42 @@ invalid values resolve to `false`. The hook sets
 `document.documentElement.dataset.spatial`; only
 `data-spatial="true"` enables the extra Spatial 2.0 CSS.
 
-`App.tsx` exposes the switch in the existing Settings panel. The same
-preference selects the route motion preset and enables cursor-derived card
-tilt variables. The pointer handler uses requestAnimationFrame, limits tilt
-to ±2.2°, and clears per-element properties when the pointer leaves or the
-mode is disabled.
+`App.tsx` exposes the switch directly in the navbar row. The same preference
+selects the route motion preset and enables cursor-derived card tilt variables.
+The pointer handler uses requestAnimationFrame, limits tilt to ±1.2°, and
+clears per-element properties when the pointer leaves or the mode is disabled.
 
 `src/motion/index.ts` exports `SPATIAL_MOTION` separately from `MOTION`.
-Only Spatial mode uses the 320ms / 520ms serial route preset with standard
-88px route depth and 2° rotation. The original route timings are unchanged.
+Only Spatial mode uses the 280ms / 440ms serial route preset with 60px route
+depth and 1.2° rotation. The original route timings are unchanged.
 
 `public/styles.css` scopes the global pointer-driven ambient field, glass
 material, monochrome cursor reflections, and standard-depth transforms beneath
-`:root[data-spatial='true']`. The effect
-does not convert the List layout into cards. Touch devices do not receive
-pointer tilt, and reduced-motion media rules remove the animated surface
-response. Detailed rationale and manual QA coverage live in
-`docs/spatial-2.0.md`.
+`:root[data-spatial='true']`. The effect does not convert the List layout into
+cards. Touch devices do not receive pointer tilt, and reduced-motion media
+rules remove the animated surface response. Detailed rationale and manual QA
+coverage live in `docs/spatial-2.0.md`.
+
+
+## 22. Single-row navbar and Search
+
+The 56px sticky navbar is one adaptive flex row. `App.tsx` renders four
+direct layout selectors, a theme button, a Spatial toggle, and a permanent
+Search pill. No detached Settings or Search panel is rendered.
+
+The Search input state remains `searchQuery`; `filteredPosts` continues to
+derive results from metadata, tags, and Markdown content. The inline clear
+button clears the query. Ctrl/Cmd+K focuses and selects the input; Escape
+clears and blurs it.
+
+`public/styles.css` owns the responsive row:
+- the identity stays at intrinsic width except at very narrow mobile widths,
+- layout icons remain grouped in a compact capsule,
+- theme and Spatial actions use fixed circular/pill targets,
+- Search uses `flex: 1 1 176px`, a 76px minimum width, and a 252px desktop cap,
+- focus expands its flex share up to 320px,
+- mobile breakpoints shrink controls, hide only the Spatial label, and hide
+  the brand wordmark below 380px when required to preserve one row.
+
+Article detail hides only the four layout selectors; Back, Theme, Spatial, and
+Search remain in the row.
