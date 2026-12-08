@@ -392,7 +392,7 @@ The row contains:
 - Dimple brand (and Back to posts on article detail),
 - four direct layout icon controls: List, Grid, Magazine, Compact,
 - Light / Dark theme toggle,
-- Spatial 2.0 toggle,
+- Spatial 3.0 toggle,
 - an always-visible Search pill input.
 
 ### Layout
@@ -1025,54 +1025,52 @@ persist in localStorage and takes precedence over system theme detection.
 - `public/styles.css` — shadow profiles and restrained 3D surface response
 - `designRules.md` — visual rules and reduced-motion requirements
 - `structureMap.md` — implementation ownership and data flow
-- `docs/spatial-2.0.md` — opt-in Spatial 2.0 behavior and validation
+- `docs/spatial-3.0.md` — opt-in Spatial 3.0 behavior and validation
 - `docs/navbar-one-row.md` — one-row adaptive controls and Search pill behavior
 
 
-## 41. Spatial 2.0 — Ultra Spatial / Standard Depth
+## 41. Spatial 3.0 — Adaptive Atmosphere / Optical Depth / Glass
 
-Dimple Spatial 2.0 is an optional presentation mode. A fresh browser session
-keeps the original Dimple design: the existing monochrome editorial layout,
-spacing, typography, and interaction behavior remain unchanged. The mode is
-off by default and can be enabled from the inline Spatial control in the navbar row. Its state
-is stored under `dimple-spatial`; disabling it immediately restores the
-original presentation.
+Dimple Spatial 3.0 is the single optional spatial preset. The original Dimple
+interface remains the default. Spatial is off for a fresh visitor and is enabled
+only through the inline navbar control. Its preference remains stored under
+`dimple-spatial`, preserving an existing visitor's choice when upgrading.
 
-The selected profile is fixed to:
+### Fixed profile
 
-| Dimension | Spatial 2.0 profile |
+| Dimension | Spatial 3.0 |
 |---|---|
-| Spatial atmosphere | Ultra Spatial, global cursor light field and layered glass |
-| Geometric depth | Standard, controlled card and route depth |
-| Lighting | Cursor-following specular reflection |
-| Motion | Cinematic, serial article transitions |
-| Surface | Translucent glass on existing elevated surfaces |
+| Atmosphere | Two-layer monochrome pointer field: broad 720px / 760px halo and a restrained 300px / 320px core |
+| Lighting | Adaptive grayscale light, driven by the existing requestAnimationFrame pointer loop |
+| Geometry | Maximum ±0.8° card tilt, 3px Z lift and 1.001 scale |
+| Route motion | Serial 260ms exit / 420ms entrance, 64px travel, 48px depth and 0.8° rotation |
+| Surface | Existing elevated surfaces only, 18px glass blur and 1.08 saturation |
 
 ### Runtime behavior
 
-- A broad monochrome ambient field follows the pointer across the whole app;
-  the existing card reflection adds a closer 240px specular highlight.
-- Cards use standard depth: maximum ±1.2° tilt, 4px Z lift, and 1.001 scale.
-- Route transitions use the dedicated `SPATIAL_MOTION` preset (280ms exit,
-  440ms entrance, 60px depth, 1.2° rotation) while remaining serial and directional.
-- Existing Grid, featured Magazine, newsletter, and related-card surfaces gain
-  a translucent glass material. Editorial List mode is not converted into a
-  stack of cards.
-- The mode uses CSS and the existing Web Animations API. It does not add WebGL,
-  a new canvas, a second motion runtime, or a new accent color.
+- A broad monochrome field and a smaller core share the live pointer position.
+  Their intensity is deliberately low; there is no colored spotlight or
+  permanent background animation.
+- Cards acknowledge the cursor with a maximum ±0.8° tilt, 3px lift and 1.001
+  scale. The effect stays on the existing card element and never changes layout.
+- Route transitions remain serial and directional. The Spatial 3.0 preset is
+  separate from the baseline `MOTION` values.
+- Glass applies only to existing Grid, featured Magazine, newsletter,
+  related-card and navbar surfaces. List mode remains an editorial list.
+- The implementation uses CSS, the existing pointer loop and Web Animations
+  API. It adds no WebGL, canvas, dependency or second motion runtime.
 
 ### Compatibility
 
-Touch input remains native. Pointer tilt is limited to fine pointers and is
-disabled for `prefers-reduced-motion`. Reduced-motion users retain the static
-glass material, but do not receive pointer-driven 3D motion or cursor shimmer.
-The setting persists independently from Light / Dark and the selected post
-layout. Reduced-motion mode disables the moving ambient light field as well as
-card tilt and cursor shimmer.
+The `dimple-spatial` storage key and boolean preference are unchanged, so saved
+Spatial choices carry forward without a migration prompt. Theme and layout stay
+independent. Touch behavior remains native. `prefers-reduced-motion` disables
+the moving light field, pointer shimmer and 3D surface motion; route navigation
+uses the existing immediate path. Turning Spatial off restores the original
+Dimple presentation without reload.
 
 Implementation details and the manual review matrix are in
-[`docs/spatial-2.0.md`](docs/spatial-2.0.md).
-
+[`docs/spatial-3.0.md`](docs/spatial-3.0.md).
 
 ## 42. Adaptive one-row navbar
 
