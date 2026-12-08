@@ -304,51 +304,52 @@ Aktivace nemá způsobit velký layout shift.
 
 ---
 
-## 13. Direct navbar controls
+## 13. One-row adaptive navbar
 
-Navbar je jediná navigační vrstva. Neexistuje Settings menu ani subnavbar.
+The navbar is the single control surface. There is no detached Settings menu,
+no search overlay, and no second row.
 
-Hlavní řádek obsahuje:
+One 56px row contains:
 
-- Dimple brand,
-- Layout,
-- Theme,
-- Search.
+- Dimple identity and contextual Back link,
+- four direct layout icons (List, Grid, Magazine, Compact),
+- Light / Dark toggle,
+- Spatial 2.0 toggle,
+- always-visible Search pill input.
 
-### Layout
+### Layout controls
 
-Jeden kruhový button.
+Each layout is selected directly by its own circular icon. The selected state
+uses a restrained surface and remains exposed through aria-pressed, title, and
+an accessible label. The layout selector is hidden on article detail because
+the listing layout has no effect there.
 
-Kliknutí cyklicky mění:
+### Search pill
 
-List → Grid → Magazine → Compact → List
+Search lives inside the same flex row as every other control. It has a true
+pill frame, a flexible basis, and a minimum width. Focus increases its flex
+share without changing navbar height, opening another panel, or moving page
+content. Ctrl/Cmd+K focuses and selects its value. Escape clears and blurs it.
 
-Uvnitř je pouze ikona aktuálního layoutu.
+### Responsive behavior
 
-### Theme
+- Desktop: Search uses the remaining row width, capped at its comfortable
+  maximum.
+- Tablet: the Search pill and gaps contract before controls are removed.
+- Mobile: layout icons and action targets shrink; the Spatial word label hides,
+  but its icon and toggle stay available.
+- Very narrow screens: the Dimple wordmark can hide to preserve one-row fit.
+- Article detail: Back, Theme, Spatial, and Search remain in the row.
 
-Jeden kruhový button.
+### Removed patterns
 
-Kliknutí přepíná:
-
-Light ↔ Dark
-
-Uvnitř je pouze ikona aktuálního theme.
-
-### Search
-
-Jeden kruhový button. Kliknutí otevře search field jako overlay pod 56px navbar.
-
-### Removed controls
-
-- Settings menu,
-- subnavbar,
+- detached Settings panel,
+- detached Search panel,
+- second navbar row,
 - Language button,
 - Scale button.
 
-### Interaction rule
-
-Všechny navbar actions jsou click-only. Hover pouze mění vizuální stav, nikdy nepřepíná funkci ani neotevírá navigační obsah.
+Hover is feedback only. Click or keyboard activation changes state.
 
 ## 14. Hover
 
@@ -592,16 +593,16 @@ Používej opacity, color, background-color, border-color a malé transformace. 
 
 Breakpoint 980px:
 
-header actions mohou scrollovat.
+Navbar controls remain in one line and Search flexes into the available width.
 
 Breakpoint 640px:
 
-- padding 16px,
-- buttons 32px,
-- compact navbar panel,
-- helper text may hide,
-- smaller newsletter,
-- responsive title.
+- horizontal padding contracts,
+- layout and action buttons shrink,
+- Spatial helper label hides before its icon,
+- Search keeps a readable minimum width,
+- below 380px the brand wordmark may hide,
+- smaller newsletter and responsive title.
 
 Mobile nesmí získat horizontální overflow kvůli desktop spacing.
 
@@ -753,9 +754,16 @@ Přepnutí List, Grid, Magazine a Compact používá native shared-element View 
 ### Přerušení a přístupnost
 Každá WAAPI animace má cancel handle. Route cleanup uklidí aktivní efekty a uvolní zámek. Runtime kontroluje prefers-reduced-motion při každém spuštění a v tomto režimu používá okamžitou variantu. Všechny ovládací prvky zůstávají ovladatelné klávesnicí.
 
-## 38. Search panel layout
+## 38. Search pill in the navbar row
 
-The open search panel is part of the sticky header's normal document flow. It expands the header and pushes page content down instead of covering the hero or the first article. The search field remains a pill; keyboard focus is indicated on the pill container, never by a rectangular browser outline on the inner input.
+Search is always rendered as a pill input inside the 56px navbar row. The
+container uses flex sizing, a minimum width, and a capped comfortable width.
+Focus increases its flex share; available space determines its final width.
+It never expands the navbar vertically and never pushes the page content.
+
+The input has a leading search icon and an inline clear action. Ctrl/Cmd+K
+focuses and selects the query. Escape clears and blurs the field. Focus is
+communicated by the pill frame, not by an extra rectangular input outline.
 
 
 ## 39. Refined Editorial UX
