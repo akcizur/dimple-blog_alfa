@@ -21,6 +21,7 @@ dimple-blog_alfa/
 │   ├── config/viewModes.ts
 │   ├── data/posts.ts
 │   ├── hooks/usePreferences.ts
+│   ├── hooks/useSmoothScroll.ts
 │   ├── motion/
 │   │   └── index.ts
 │   ├── App.tsx
@@ -47,7 +48,8 @@ dimple-blog_alfa/
 | `src/content/posts/*.md` | samostatné texty článků |
 | `src/config/viewModes.ts` | pořadí, ikony, popisky a CSS třídy layoutů |
 | `src/data/posts.ts` | statická data šesti článků a typ Post |
-| `src/hooks/usePreferences.ts` | theme a viewMode v React state + localStorage |
+| `src/hooks/usePreferences.ts` | theme, viewMode persistence, and local-clock light phase |
+| `src/hooks/useSmoothScroll.ts` | Locomotive Scroll lifecycle and app-owned scroll restoration API |
 | `src/motion/index.ts` | sdílené motion presety, exkluzivní kanály, WAAPI a rušení animací |
 | `public/styles.css` | globální CSS, tokeny, komponenty a responsive pravidla |
 | `vite.config.ts` | React plugin a GitHub Pages base path |
@@ -63,6 +65,7 @@ index.html
             ├── src/data/posts.ts
             ├── src/config/viewModes.ts
             ├── src/hooks/usePreferences.ts
+            ├── src/hooks/useSmoothScroll.ts
             ├── components/PostCard.tsx
             └── components/PostPage.tsx
 ```
@@ -206,3 +209,33 @@ src/motion/index.ts je jediným runtime vlastníkem WAAPI animací.
 - prefersReducedMotion() poskytuje společné rozhodnutí pro okamžitou variantu.
 
 CSS tokeny v public/styles.css odpovídají stejné timing stupnici. Layout switch používá shared-element View Transitions a měřený FLIP fallback; zachovává scroll anchor bez reloadu.
+
+## 18. Smooth scrolling
+
+`src/hooks/useSmoothScroll.ts` initializes Locomotive Scroll 5.1.2 on the
+root window. Wheel smoothing is enabled with a restrained Lenis interpolation
+value; touch input remains native and reduced-motion preferences disable
+smoothing. The hook destroys the instance on unmount.
+
+`App.tsx` uses the hook for article-route scroll restoration and layout-anchor
+correction. Do not add direct app-owned `window.scrollTo()` calls alongside
+this adapter: two independent scroll owners can drift during browser history
+navigation.
+
+## 19. Local-time shadow profile
+
+`usePreferences.ts` derives `document.documentElement.dataset.lightPhase`
+from the browser's local clock and refreshes it periodically and when the page
+becomes visible. The attribute selects CSS shadow-vector tokens in
+`public/styles.css`; it does not change or persist the Light / Dark preference.
+
+The four profiles are morning (05:00–08:59), day (09:00–16:59), evening
+(17:00–20:59), and night (21:00–04:59). Theme-specific shadow colors remain
+independent from the time-based direction and blur.
+
+## 20. Spatial surfaces
+
+The existing pointer reflection and neumorphic token system remains in place.
+A final fine-pointer CSS layer adds only a small Z-axis lift and press response
+to existing post surfaces. It is disabled for touch-only and reduced-motion
+contexts. No extra card markup or second animation runtime is introduced.
