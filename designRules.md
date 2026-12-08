@@ -314,7 +314,7 @@ One 56px row contains:
 - Dimple identity and contextual Back link,
 - four direct layout icons (List, Grid, Magazine, Compact),
 - Light / Dark toggle,
-- Spatial 2.0 toggle,
+- Spatial 3.0 toggle,
 - always-visible Search pill input.
 
 ### Layout controls
@@ -881,7 +881,7 @@ fixed preset, not a settings matrix or a second theme.
 - `public/styles.css` owns the monochrome light field, glass materials,
   reflections, depth transforms and device/reduced-motion media queries.
 - `docs/spatial-3.0.md` is the current implementation and validation guide.
-  Spatial 2.0 is superseded and is not exposed as a second mode.
+  Only the current Spatial 3.0 preset is exposed; there is no version selector.
 
 ### Accessibility and device behavior
 
