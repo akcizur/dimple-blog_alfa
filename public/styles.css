@@ -4470,7 +4470,7 @@ body,
   background:
     radial-gradient(
       circle 560px at var(--spatial-light-x, 50vw) var(--spatial-light-y, 28vh),
-      rgba(255, 255, 255, calc(.62 * var(--spatial-light-alpha, 0))),
+      rgba(255, 255, 255, var(--spatial-light-alpha, 0)),
       transparent 74%
     ),
     radial-gradient(ellipse 70% 42% at 50% -10%, var(--spatial-ambient-light), transparent 78%),
@@ -4483,7 +4483,7 @@ body,
   background:
     radial-gradient(
       circle 620px at var(--spatial-light-x, 50vw) var(--spatial-light-y, 28vh),
-      rgba(255, 255, 255, calc(.58 * var(--spatial-light-alpha, 0))),
+      rgba(255, 255, 255, var(--spatial-light-alpha, 0)),
       transparent 74%
     ),
     radial-gradient(ellipse 72% 45% at 50% -10%, rgba(255, 255, 255, .065), transparent 78%),
