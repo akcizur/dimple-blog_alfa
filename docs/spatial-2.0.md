@@ -11,7 +11,7 @@ visitors. The original Dimple design remains the default source of truth.
 | Dimension | Selected value | Implemented behavior |
 |---|---|---|
 | Spatial atmosphere | Ultra Spatial | Global cursor light field, layered ambient gradients and depth separation |
-| Geometric depth | Standard | Card tilt capped at ±2.2°, 8px Z lift and 1.006 scale |
+| Geometric depth | Standard | Card tilt capped at ±1.2°, 4px Z lift and 1.001 scale |
 | Lighting | Cursor | Broad ambient pointer field plus a local monochrome specular highlight |
 | Motion | Cinematic | Serial, directional article exit and entrance at standard route depth |
 | Surface | Glass | Layered translucent treatment on existing elevated surfaces |
@@ -21,8 +21,8 @@ four values form one deliberate preset.
 
 ## Enable and disable
 
-Open the leading Settings control in the navbar. The Spatial 2.0 row contains
-the opt-in switch.
+Use the inline Spatial control in the navbar row. It remains available on the
+listing and article detail.
 
 - Fresh installations default to the original design.
 - The preference key is `dimple-spatial`.
@@ -51,8 +51,8 @@ making individual cards geometrically exaggerated.
 - The global ambient light has a 560–620px radius and follows the pointer
   across the app.
 - The local card reflection uses a 240px highlight.
-- X/Y card tilt is clamped to ±2.2°.
-- The post surface lifts up to 8px on the Z axis and scales to 1.006.
+- X/Y card tilt is clamped to ±1.2°.
+- The post surface lifts up to 4px on the Z axis and scales to 1.001.
 - The existing anchor translate remains separate, so the 2D magnetic pull
   does not compete with the card transform.
 - Pointer leave, target changes, and disabling Spatial clear the inline
@@ -72,14 +72,14 @@ cycle. The palette stays monochrome.
 
 | Parameter | Value |
 |---|---:|
-| Travel distance | 88px |
-| Depth | 88px |
-| Lift | 7px |
-| Y rotation | 2° |
-| Scale | 0.972 |
-| Focus blur | 7px |
-| Exit | 320ms |
-| Entrance | 520ms |
+| Travel distance | 72px |
+| Depth | 60px |
+| Lift | 4px |
+| Y rotation | 1.2° |
+| Scale | 0.986 |
+| Focus blur | 4px |
+| Exit | 280ms |
+| Entrance | 440ms |
 
 The existing serial route choreography remains unchanged: the outgoing page
 finishes before the next page is committed and animated in. Back and Forward
@@ -94,7 +94,7 @@ Glass is applied only to existing elevated surfaces:
 - featured Magazine card,
 - newsletter surface,
 - related-post cards,
-- existing sticky header and navigation panels.
+- the single-row sticky navbar and its inline Search pill.
 
 List mode stays an editorial list and must not become a stack of cards.
 Colors remain monochrome. No WebGL, canvas layer, third-party visual runtime,
@@ -136,7 +136,7 @@ or permanent decorative motion is introduced.
 | Compact layout | Existing row geometry is preserved |
 | Light and Dark | Same interaction profile, theme-appropriate reflection |
 | Pointer moves across app | Wide ambient field follows the cursor |
-| Pointer moves over a post | Smooth card tilt, clamped to ±2.2°, 8px Z lift |
+| Pointer moves over a post | Smooth card tilt, clamped to ±1.2°, 4px Z lift |
 | Pointer leaves a post | Inline tilt variables are cleared |
 | Touch device | Native touch behavior, no pointer tilt |
 | Keyboard focus | Visible outline and stable depth response |
@@ -162,14 +162,26 @@ individual content surfaces near the standard physical plane.
 |---|---|
 | Ambient pointer field | 560–620px radius, low-contrast, monochrome |
 | Local card highlight | 240px radius, stronger specular response |
-| Card rotation | Maximum ±2.2° |
-| Card Z lift | 8px |
-| Card scale | 1.006 |
+| Card rotation | Maximum ±1.2° |
+| Card Z lift | 4px |
+| Card scale | 1.001 |
 | Route perspective | 1500px |
-| Route depth | 88px |
-| Route Y rotation | 2° |
+| Route depth | 60px |
+| Route Y rotation | 1.2° |
 
 Do not increase card tilt or Z lift just to make the ambient scene feel more
 spatial. Increase the quality and layering of light, translucency, edge
 reflections, and shadow separation instead. The app-wide cursor field is
 disabled under reduced motion and fades out when the pointer leaves.
+
+
+## Navbar contract
+
+The navbar is one 56px row with direct layout controls, Theme, Spatial, and
+the Search pill input. There is no detached settings panel and no search
+overlay. The input flexes into the remaining width and grows on focus. On
+narrow screens, control targets compress and helper labels or the wordmark
+can hide, while all functional controls remain accessible.
+
+The complete responsive and keyboard contract is documented in
+`docs/navbar-one-row.md`.
