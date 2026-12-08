@@ -770,7 +770,7 @@ The open search panel is part of the sticky header's normal document flow. It ex
 - Route motion: 250ms exit and 380ms enter; route transitions remain serial and direction-aware.
 - The six current demo posts contain excerpts only. Do not display a reading progress indicator until full article bodies exist.
 
-## 40. Spatial Default: Soft Depth + Light Clock
+## 40. Spatial Foundations: Soft Depth + Light Clock
 
 ### Default identity
 
@@ -833,3 +833,59 @@ five minutes and when the page becomes visible again.
 Before extending this layer, test desktop wheel, touch, browser Back / Forward,
 layout changes at a non-zero scroll position, Light / Dark, all four local-time
 phases, keyboard focus, and reduced motion.
+
+
+## 41. Spatial 2.0 — Expressive / Cursor / Cinematic / Glass
+
+### Default contract
+
+The original Dimple experience remains the default. `dimple-spatial` is an
+opt-in preference and must resolve to `false` when no saved value exists.
+Never silently enable the Spatial preset for a first-time visitor. The mode
+must be reversible from the existing Settings panel without reloading.
+
+### Fixed profile
+
+- **3D intensity: Expressive.** Fine-pointer interaction may tilt an existing
+  post surface by at most ±4.5° and lift it by 18px. The motion responds to
+  the pointer position, not to an automatic loop.
+- **Lighting: Cursor.** Existing monochrome reflections become more legible
+  and follow the pointer. No colored spotlight, neon glow, or global cursor
+  halo is introduced.
+- **Motion: Cinematic.** Article exit and entrance use the separate
+  `SPATIAL_MOTION` preset: 360ms exit, 620ms entrance, directional travel,
+  perspective, depth, and focus blur. The two pages remain strictly serial.
+- **Surface: Glass.** Existing elevated surfaces gain translucent fill,
+  backdrop blur, a fine rim, and controlled shadow. Do not turn List mode into
+  a card stack or add new content containers.
+
+### Ownership and boundaries
+
+- `usePreferences.ts` owns the persisted boolean and root
+  `data-spatial="true|false"` attribute.
+- `App.tsx` owns the settings control, pointer coordinates, and per-card
+  tilt variables.
+- `src/motion/index.ts` owns the optional route preset. The base `MOTION`
+  values remain untouched.
+- `public/styles.css` owns glass materials, cursor-light intensity, depth,
+  and device/reduced-motion media queries.
+- `docs/spatial-2.0.md` is the implementation and validation guide.
+
+### Accessibility and device behavior
+
+- Keyboard focus receives a stable depth response and a visible focus ring.
+- Touch devices keep native scrolling and do not receive pointer tilt.
+- `prefers-reduced-motion: reduce` disables pointer tilt, cursor shimmer, and
+  expressive surface movement. Route transitions use the existing immediate
+  reduced-motion path.
+- Light / Dark, local-time shadow phase, layout selection, and spatial mode are
+  independent preferences.
+- The original mode must remain visually unchanged when the spatial flag is
+  false.
+
+### Review criteria
+
+Verify mode persistence, mode-off parity, all four layouts, Light / Dark,
+desktop pointer movement, touch, browser Back / Forward, keyboard focus,
+reduced motion, and the 90/100/110% zoom range. Do not claim browser validation
+from a successful TypeScript/build workflow alone.
