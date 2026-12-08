@@ -4823,6 +4823,11 @@ body,
   opacity: .9;
 }
 
+.header-actions .nav-search-input::-webkit-search-cancel-button {
+  display: none;
+  -webkit-appearance: none;
+}
+
 .header-actions .nav-search-clear {
   width: 22px;
   min-width: 22px;
