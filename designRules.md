@@ -850,7 +850,7 @@ phases, keyboard focus, and reduced motion.
 The original Dimple experience remains the default. `dimple-spatial` is an
 opt-in preference and must resolve to `false` when no saved value exists.
 Never silently enable the Spatial preset for a first-time visitor. The mode
-must be reversible from the existing Settings panel without reloading.
+must be reversible from the inline Spatial control without reloading.
 
 ### Fixed profile
 
