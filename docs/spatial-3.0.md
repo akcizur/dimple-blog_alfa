@@ -7,7 +7,7 @@ Dimple editorial interface. It refines light, material and depth without
 replacing the original visual identity. The baseline Dimple presentation
 remains the default for new visitors.
 
-Spatial 2.0 is superseded. There is one Spatial switch and one fixed profile,
+There is one Spatial switch and one fixed profile,
 not multiple versions or a set of independently configurable effects.
 
 ## Default and persistence contract
