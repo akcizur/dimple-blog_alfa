@@ -3,7 +3,6 @@ import { flushSync } from 'react-dom'
 import {
   ArrowLeft,
   Globe2,
-  Layers,
   Mail,
   Moon,
   Search,
@@ -16,7 +15,7 @@ import { posts } from './data/posts'
 import { VIEW_MODE_ORDER, VIEW_MODES, type ViewMode } from './config/viewModes'
 import { usePreferences } from './hooks/usePreferences'
 import { useSmoothScroll } from './hooks/useSmoothScroll'
-import { MOTION, SPATIAL_MOTION, motionDirector, type MotionHandle } from './motion'
+import { SPATIAL_MOTION, motionDirector, type MotionHandle } from './motion'
 
 function normalizeSearchValue(value: string) {
   return value
@@ -76,18 +75,6 @@ export default function App() {
     }
   }, [])
 
-  useEffect(() => {
-    if (!preferences.spatialMode) {
-      releaseCursorTarget()
-      const app = pageRef.current?.closest<HTMLElement>('.app')
-      app?.style.removeProperty('--spatial-light-x')
-      app?.style.removeProperty('--spatial-light-y')
-      app?.style.removeProperty('--spatial-light-alpha')
-      app?.style.removeProperty('--spatial-light-core-alpha')
-    }
-  }, [preferences.spatialMode])
-
-
   function clearActivePageTransition() {
     activePageAnimationsRef.current.forEach(animation => animation.cancel())
     activePageAnimationsRef.current = []
@@ -129,7 +116,7 @@ export default function App() {
     navigationTargetRef.current = nextPostId
     const page = pageRef.current
     const reduceMotion = motionDirector.prefersReducedMotion()
-    const pageMotion = preferences.spatialMode ? SPATIAL_MOTION.page : MOTION.page
+    const pageMotion = SPATIAL_MOTION.page
 
     try {
       if (!page || typeof page.animate !== 'function' || reduceMotion) {
@@ -288,7 +275,7 @@ export default function App() {
         return
       }
 
-      if (preferences.spatialMode && !motionDirector.prefersReducedMotion()) {
+      if (!motionDirector.prefersReducedMotion()) {
         app.style.setProperty('--spatial-light-x', x.toFixed(1) + 'px')
         app.style.setProperty('--spatial-light-y', y.toFixed(1) + 'px')
         app.style.setProperty('--spatial-light-alpha', '.042')
@@ -356,7 +343,7 @@ export default function App() {
       target.style.setProperty('--glow-x', localX.toFixed(1) + 'px')
       target.style.setProperty('--glow-y', localY.toFixed(1) + 'px')
 
-      if (preferences.spatialMode && target.matches('.post-link')) {
+      if (target.matches('.post-link')) {
         const normalizedX = localX / Math.max(bounds.width, 1)
         const normalizedY = localY / Math.max(bounds.height, 1)
         const tiltX = Math.max(-0.8, Math.min(0.8, (0.5 - normalizedY) * 1.6 * proximity))
@@ -824,19 +811,6 @@ export default function App() {
                   <Moon className="ui-icon" size={15} strokeWidth={2} />
                 )}
               </span>
-            </button>
-
-            <button
-              type="button"
-              className={'settings-spatial-toggle' + (preferences.spatialMode ? ' is-active' : '')}
-              data-glow="true"
-              onClick={() => updatePreference('spatialMode', !preferences.spatialMode)}
-              aria-pressed={preferences.spatialMode}
-              aria-label={preferences.spatialMode ? 'Disable Spatial 3.0' : 'Enable Spatial 3.0'}
-              title={preferences.spatialMode ? 'Spatial 3.0 on' : 'Spatial 3.0 off'}
-            >
-              <Layers className="ui-icon" size={14} strokeWidth={1.9} aria-hidden="true" />
-              <span>Spatial 3</span>
             </button>
 
             <div id="navbar-search" className="nav-search" role="search">
