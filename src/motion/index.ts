@@ -99,16 +99,16 @@ class MotionDirector {
 export const motionDirector = new MotionDirector()
 
 
-/** Expressive Spatial 2.0 route motion. The original MOTION preset stays default. */
+/** Ultra Spatial 2.0: expansive atmosphere with standard, readable route depth. */
 export const SPATIAL_MOTION = {
   page: {
-    distance: 112,
-    depth: 148,
-    lift: 12,
-    rotation: 3.1,
-    scale: 0.946,
-    blur: 10,
-    exit: { duration: 360, easing: 'cubic-bezier(.68, 0, .9, .28)' },
-    enter: { duration: 620, easing: 'cubic-bezier(.16, 1, .3, 1)' },
+    distance: 88,
+    depth: 88,
+    lift: 7,
+    rotation: 2,
+    scale: 0.972,
+    blur: 7,
+    exit: { duration: 320, easing: 'cubic-bezier(.68, 0, .9, .28)' },
+    enter: { duration: 520, easing: 'cubic-bezier(.16, 1, .3, 1)' },
   },
 } as const
