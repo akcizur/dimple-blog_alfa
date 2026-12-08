@@ -247,30 +247,30 @@ reduced-motion contexts. No extra card markup or second animation runtime is
 introduced. Spatial 2.0 is a separate opt-in mode documented below.
 
 
-## 21. Spatial 2.0 opt-in mode
+## 21. Spatial 3.0 opt-in mode
 
-The original interface remains the default. `usePreferences.ts` reads and
-persists `spatialMode` using the `dimple-spatial` localStorage key. Missing or
-invalid values resolve to `false`. The hook sets
+The original interface remains the default. `usePreferences.ts` persists the
+`spatialMode` boolean under the compatible `dimple-spatial` localStorage key.
+Missing or invalid values resolve to `false`. The hook sets
 `document.documentElement.dataset.spatial`; only
-`data-spatial="true"` enables the extra Spatial 2.0 CSS.
+`data-spatial="true"` enables Spatial 3.0 styles.
 
-`App.tsx` exposes the switch directly in the navbar row. The same preference
-selects the route motion preset and enables cursor-derived card tilt variables.
-The pointer handler uses requestAnimationFrame, limits tilt to ±1.2°, and
-clears per-element properties when the pointer leaves or the mode is disabled.
+`App.tsx` exposes one Spatial 3 control in the existing navbar row. The same
+preference selects the optional route motion preset and enables cursor-derived
+card tilt variables. The requestAnimationFrame pointer loop updates a broad
+ambient field and a smaller core. Card tilt is capped at ±0.8° and all inline
+properties are cleared when the pointer leaves or Spatial is disabled.
 
-`src/motion/index.ts` exports `SPATIAL_MOTION` separately from `MOTION`.
-Only Spatial mode uses the 280ms / 440ms serial route preset with 60px route
-depth and 1.2° rotation. The original route timings are unchanged.
+`src/motion/index.ts` exports `SPATIAL_MOTION` separately from baseline
+`MOTION`. Spatial 3.0 uses 260ms / 420ms serial route timing, 64px travel,
+48px depth and 0.8° rotation. Baseline route timings remain unchanged.
 
-`public/styles.css` scopes the global pointer-driven ambient field, glass
-material, monochrome cursor reflections, and standard-depth transforms beneath
-`:root[data-spatial='true']`. The effect does not convert the List layout into
-cards. Touch devices do not receive pointer tilt, and reduced-motion media
-rules remove the animated surface response. Detailed rationale and manual QA
-coverage live in `docs/spatial-2.0.md`.
-
+`public/styles.css` scopes the two-layer pointer field, restrained glass,
+monochrome card reflections and optical-depth transforms beneath
+`:root[data-spatial='true']`. The List layout remains editorial. Touch devices
+do not receive pointer tilt, and reduced-motion rules remove all animated
+spatial response. The implementation and QA matrix live in
+`docs/spatial-3.0.md`.
 
 ## 22. Single-row navbar and Search
 
