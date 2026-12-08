@@ -37,6 +37,9 @@ export function useSmoothScroll() {
     const instance = instanceRef.current
 
     if (instance) {
+      // Route content can change height in the same commit; refresh bounds
+      // before restoring a history position from the previous listing.
+      instance.resize()
       instance.scrollTo(target, { immediate: true, force: true })
       return
     }
