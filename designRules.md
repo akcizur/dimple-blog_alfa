@@ -835,7 +835,7 @@ layout changes at a non-zero scroll position, Light / Dark, all four local-time
 phases, keyboard focus, and reduced motion.
 
 
-## 41. Spatial 2.0 — Expressive / Cursor / Cinematic / Glass
+## 41. Spatial 2.0 — Ultra Spatial / Standard Depth / Cursor / Cinematic / Glass
 
 ### Default contract
 
@@ -846,15 +846,17 @@ must be reversible from the existing Settings panel without reloading.
 
 ### Fixed profile
 
-- **3D intensity: Expressive.** Fine-pointer interaction may tilt an existing
-  post surface by at most ±4.5° and lift it by 18px. The motion responds to
-  the pointer position, not to an automatic loop.
+- **Spatial atmosphere: Ultra.** A broad monochrome ambient field follows
+  the pointer across the application, with layered light gradients and deeper
+  glass separation. The field is local to the app and never changes the palette.
+- **Geometric depth: Standard.** Card tilt is capped at ±2.2°, Z lift at 8px,
+  and scale at 1.006. Depth remains readable and does not distort typography.
 - **Lighting: Cursor.** Existing monochrome reflections become more legible
   and follow the pointer. No colored spotlight, neon glow, or global cursor
   halo is introduced.
 - **Motion: Cinematic.** Article exit and entrance use the separate
-  `SPATIAL_MOTION` preset: 360ms exit, 620ms entrance, directional travel,
-  perspective, depth, and focus blur. The two pages remain strictly serial.
+  `SPATIAL_MOTION` preset: 320ms exit, 520ms entrance, 88px travel/depth,
+  2° Y rotation, and controlled focus blur. The two pages remain strictly serial.
 - **Surface: Glass.** Existing elevated surfaces gain translucent fill,
   backdrop blur, a fine rim, and controlled shadow. Do not turn List mode into
   a card stack or add new content containers.
@@ -867,17 +869,18 @@ must be reversible from the existing Settings panel without reloading.
   tilt variables.
 - `src/motion/index.ts` owns the optional route preset. The base `MOTION`
   values remain untouched.
-- `public/styles.css` owns glass materials, cursor-light intensity, depth,
-  and device/reduced-motion media queries.
+- `public/styles.css` owns the global ambient light field, glass materials,
+  cursor-light intensity, standard depth transforms, and device/reduced-motion
+  media queries.
 - `docs/spatial-2.0.md` is the implementation and validation guide.
 
 ### Accessibility and device behavior
 
 - Keyboard focus receives a stable depth response and a visible focus ring.
 - Touch devices keep native scrolling and do not receive pointer tilt.
-- `prefers-reduced-motion: reduce` disables pointer tilt, cursor shimmer, and
-  expressive surface movement. Route transitions use the existing immediate
-  reduced-motion path.
+- `prefers-reduced-motion: reduce` disables the moving ambient light field,
+  pointer tilt, cursor shimmer, and surface movement. Route transitions use
+  the existing immediate reduced-motion path.
 - Light / Dark, local-time shadow phase, layout selection, and spatial mode are
   independent preferences.
 - The original mode must remain visually unchanged when the spatial flag is
