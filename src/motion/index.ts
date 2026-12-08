@@ -99,16 +99,16 @@ class MotionDirector {
 export const motionDirector = new MotionDirector()
 
 
-/** Ultra Spatial 2.0: expansive atmosphere with standard, readable route depth. */
+/** Spatial 3.0: restrained optical depth with a serial, directional page move. */
 export const SPATIAL_MOTION = {
   page: {
-    distance: 72,
-    depth: 60,
-    lift: 4,
-    rotation: 1.2,
-    scale: 0.986,
-    blur: 4,
-    exit: { duration: 280, easing: 'cubic-bezier(.68, 0, .9, .28)' },
-    enter: { duration: 440, easing: 'cubic-bezier(.16, 1, .3, 1)' },
+    distance: 64,
+    depth: 48,
+    lift: 3,
+    rotation: 0.8,
+    scale: 0.992,
+    blur: 3,
+    exit: { duration: 260, easing: 'cubic-bezier(.62, 0, .84, .28)' },
+    enter: { duration: 420, easing: 'cubic-bezier(.16, 1, .3, 1)' },
   },
 } as const
