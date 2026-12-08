@@ -2058,7 +2058,7 @@ button {
 }
 
 .nav-panel.is-open {
-  max-height: 184px;
+  max-height: 112px;
   visibility: visible;
   opacity: 1;
   transform: translate3d(0, 0, 0) scale(1);
