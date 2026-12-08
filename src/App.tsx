@@ -299,7 +299,7 @@ export default function App() {
       if (preferences.spatialMode && !motionDirector.prefersReducedMotion()) {
         app.style.setProperty('--spatial-light-x', x.toFixed(1) + 'px')
         app.style.setProperty('--spatial-light-y', y.toFixed(1) + 'px')
-        app.style.setProperty('--spatial-light-alpha', '.18')
+        app.style.setProperty('--spatial-light-alpha', '.11')
       }
 
       const eventTarget = cursorEventTargetRef.current
