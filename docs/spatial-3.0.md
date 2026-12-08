@@ -2,22 +2,23 @@
 
 ## Purpose
 
-Spatial 3.0 is the single optional spatial preset layered over the established
-Dimple editorial interface. It refines light, material and depth without
-replacing the original visual identity. The baseline Dimple presentation
-remains the default for new visitors.
+Spatial 3.0 is the permanent visual foundation of Dimple. It is not an
+optional mode, theme switch or settings panel. Every visitor receives the
+same spatial design from the first HTML paint. Light/Dark and article layout
+remain user preferences, but Spatial itself is not configurable.
 
-There is one Spatial switch and one fixed profile,
-not multiple versions or a set of independently configurable effects.
+The established Dimple identity remains intact: monochrome palette, existing
+typography, editorial column, compact navigation and restrained surfaces.
+Spatial enriches the presentation without replacing the content design.
 
-## Default and persistence contract
+## Always-on contract
 
-- Fresh installations start with Spatial disabled.
-- The existing `dimple-spatial` localStorage key is retained.
-- Only the literal value `true` enables Spatial.
-- Existing saved choices survive the 3.0 update without migration or reset.
-- The mode can be turned off from the navbar without reloading.
-- Theme and article layout remain independent preferences.
+- The root HTML element declares `data-spatial="true"` before CSS is rendered.
+- The mode is not stored in localStorage and has no runtime toggle.
+- The former `dimple-spatial` preference is ignored.
+- No Spatial button, indicator, empty navbar slot or version selector is shown.
+- Light/Dark and the four article layouts remain independent preferences.
+- `prefers-reduced-motion` still limits dynamic effects for accessibility.
 
 ## Fixed Spatial 3.0 profile
 
@@ -46,11 +47,11 @@ animation. The pointer loop is throttled with the existing
 
 ## Runtime architecture
 
-### Preference
+### Activation
 
-`src/hooks/usePreferences.ts` owns the persisted `spatialMode` boolean and
-applies `document.documentElement.dataset.spatial`. The key stays
-`dimple-spatial` to preserve users' current selection.
+`index.html` sets `data-spatial="true"` directly on the root HTML element.
+This ensures that Spatial styling is active before React starts. The preference
+hook does not manage, read or write a Spatial setting.
 
 ### Adaptive light
 
@@ -58,7 +59,7 @@ applies `document.documentElement.dataset.spatial`. The key stays
 `--spatial-light-x`, `--spatial-light-y`, `--spatial-light-alpha` and
 `--spatial-light-core-alpha` on the application surface. The two CSS radial
 gradients use the same coordinates but different radii and strengths. Pointer
-leave and mode-off both clear the active light state.
+leave clears the active light state.
 
 ### Optical depth
 
@@ -70,11 +71,11 @@ Press returns the card toward the base plane.
 
 ### Route motion
 
-`src/motion/index.ts` exports `SPATIAL_MOTION` separately from `MOTION`.
-Spatial navigation remains serial and directional. The outgoing page completes
-its exit before the destination is committed and animated in. Back and Forward
-reverse the direction. Spatial being disabled restores the untouched baseline
-preset.
+`src/motion/index.ts` exports `SPATIAL_MOTION`. It is the only route preset
+used by the application. Spatial navigation remains serial and directional.
+The outgoing page completes its exit before the destination is committed and
+animated in. Back and Forward reverse the direction. The baseline non-spatial
+route preset is not used by the app.
 
 ### Glass and reflections
 
@@ -100,15 +101,16 @@ pointer data as the ambient field. No additional content containers are added.
 - Static glass may remain visible for reduced-motion users.
 - Keyboard controls and focus indicators remain unchanged.
 - Light/Dark theme and the local-time shadow profile remain independent.
-- Turning Spatial off restores the baseline Dimple styling without reload.
+- Spatial remains visually active regardless of theme, layout or browser storage.
 
 ## Files
 
 | File | Responsibility |
 |---|---|
-| `src/hooks/usePreferences.ts` | Opt-in state, persistence and root attribute |
-| `src/App.tsx` | Navbar switch, pointer coordinates and card tilt |
-| `src/motion/index.ts` | Baseline and Spatial route presets |
+| `index.html` | Always-on root Spatial attribute |
+| `src/App.tsx` | Permanent pointer coordinates and card depth |
+| `src/hooks/usePreferences.ts` | Theme, layout and local-time preferences only |
+| `src/motion/index.ts` | Spatial 3.0 serial route preset |
 | `public/styles.css` | Ambient light, materials, reflections, depth and media queries |
 | `README.md` | Project behavior and operating contract |
 | `designRules.md` | Visual constraints and accessibility contract |
@@ -118,13 +120,13 @@ pointer data as the ambient field. No additional content containers are added.
 
 | Scenario | Expected result |
 |---|---|
-| Fresh browser storage | Original Dimple mode |
-| Existing `dimple-spatial=true` | Spatial 3.0 remains enabled after update |
-| Enable / disable Spatial | Immediate mode change without reload |
+| Fresh browser storage | Spatial 3.0 is active immediately |
+| Old `dimple-spatial=false` value | Ignored; Spatial 3.0 remains active |
+| Navbar | No Spatial switch, label, badge or empty slot |
 | List layout | Editorial rows, no card-stack conversion |
 | Grid / featured Magazine | Existing surfaces receive restrained glass |
 | Compact layout | Existing row geometry is preserved |
-| Light and Dark | Same interaction profile, theme-appropriate monochrome light |
+| Light and Dark | Same Spatial response, theme-appropriate monochrome light |
 | Pointer across app | Soft two-layer field follows cursor |
 | Pointer over a post | Tilt never exceeds ±0.8°, lift stays at 3px |
 | Pointer leaves a post | Inline tilt and cursor variables are cleared |
