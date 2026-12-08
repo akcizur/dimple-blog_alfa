@@ -97,3 +97,18 @@ class MotionDirector {
 }
 
 export const motionDirector = new MotionDirector()
+
+
+/** Expressive Spatial 2.0 route motion. The original MOTION preset stays default. */
+export const SPATIAL_MOTION = {
+  page: {
+    distance: 112,
+    depth: 148,
+    lift: 12,
+    rotation: 3.1,
+    scale: 0.946,
+    blur: 10,
+    exit: { duration: 360, easing: 'cubic-bezier(.68, 0, .9, .28)' },
+    enter: { duration: 620, easing: 'cubic-bezier(.16, 1, .3, 1)' },
+  },
+} as const
