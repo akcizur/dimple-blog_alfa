@@ -15,7 +15,7 @@ import { posts } from './data/posts'
 import { VIEW_MODE_ORDER, VIEW_MODES, type ViewMode } from './config/viewModes'
 import { usePreferences } from './hooks/usePreferences'
 import { useSmoothScroll } from './hooks/useSmoothScroll'
-import { SPATIAL_MOTION, motionDirector, type MotionHandle } from './motion'
+import { MOTION, SPATIAL_MOTION, motionDirector, type MotionHandle } from './motion'
 
 function normalizeSearchValue(value: string) {
   return value
