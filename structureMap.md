@@ -14,6 +14,8 @@ dimple-blog_alfa/
 ├── public/
 │   ├── .nojekyll
 │   └── styles.css
+├── docs/
+│   └── spatial-2.0.md
 ├── src/
 │   ├── components/
 │   │   ├── PostCard.tsx
@@ -48,7 +50,7 @@ dimple-blog_alfa/
 | `src/content/posts/*.md` | samostatné texty článků |
 | `src/config/viewModes.ts` | pořadí, ikony, popisky a CSS třídy layoutů |
 | `src/data/posts.ts` | statická data šesti článků a typ Post |
-| `src/hooks/usePreferences.ts` | theme, viewMode persistence, and local-clock light phase |
+| `src/hooks/usePreferences.ts` | theme, viewMode, spatialMode persistence, and local-clock light phase |
 | `src/hooks/useSmoothScroll.ts` | Locomotive Scroll lifecycle and app-owned scroll restoration API |
 | `src/motion/index.ts` | sdílené motion presety, exkluzivní kanály, WAAPI a rušení animací |
 | `public/styles.css` | globální CSS, tokeny, komponenty a responsive pravidla |
@@ -82,6 +84,7 @@ Globální stylesheet `public/styles.css` se načítá z HTML shellu; není impo
 `usePreferences()` vlastní:
 - `theme`
 - `viewMode`
+- `spatialMode` (opt-in boolean)
 - local `lightPhase` document attribute (derived, not persisted)
 
 Odvozené hodnoty:
@@ -95,6 +98,7 @@ Newsletter nemá stav přihlášení ani submit handler. UI výslovně informuje
 Storage keys:
 - `dimple-theme`
 - `dimple-view`
+- `dimple-spatial`
 
 Theme se inicializuje z validní hodnoty localStorage, jinak z `prefers-color-scheme`, s fallbackem na light. View mode se načítá pouze tehdy, pokud odpovídá klíči v `VIEW_MODES`; fallback je list.
 
@@ -237,6 +241,33 @@ independent from the time-based direction and blur.
 ## 20. Spatial surfaces
 
 The existing pointer reflection and neumorphic token system remains in place.
-A final fine-pointer CSS layer adds only a small Z-axis lift and press response
-to existing post surfaces. It is disabled for touch-only and reduced-motion
-contexts. No extra card markup or second animation runtime is introduced.
+A fine-pointer CSS layer adds the restrained default Z-axis lift and press
+response to existing post surfaces. It is disabled for touch-only and
+reduced-motion contexts. No extra card markup or second animation runtime is
+introduced. Spatial 2.0 is a separate opt-in mode documented below.
+
+
+## 21. Spatial 2.0 opt-in mode
+
+The original interface remains the default. `usePreferences.ts` reads and
+persists `spatialMode` using the `dimple-spatial` localStorage key. Missing or
+invalid values resolve to `false`. The hook sets
+`document.documentElement.dataset.spatial`; only
+`data-spatial="true"` enables the extra Spatial 2.0 CSS.
+
+`App.tsx` exposes the switch in the existing Settings panel. The same
+preference selects the route motion preset and enables cursor-derived card
+tilt variables. The pointer handler uses requestAnimationFrame, limits tilt
+to ±4.5°, and clears per-element properties when the pointer leaves or the
+mode is disabled.
+
+`src/motion/index.ts` exports `SPATIAL_MOTION` separately from `MOTION`.
+Only Spatial mode uses the 360ms / 620ms serial route preset. The original
+route timings are unchanged.
+
+`public/styles.css` scopes glass material, increased monochrome reflections,
+and expressive transforms beneath `:root[data-spatial='true']`. The effect
+does not convert the List layout into cards. Touch devices do not receive
+pointer tilt, and reduced-motion media rules remove the animated surface
+response. Detailed rationale and manual QA coverage live in
+`docs/spatial-2.0.md`.
