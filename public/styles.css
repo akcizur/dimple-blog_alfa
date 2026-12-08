@@ -4282,9 +4282,9 @@ body,
 
 /* Clock ranges use the visitor's local time; only shadow vectors change. */
 :root[data-light-phase='morning'] {
-  --dimple-shadow-x: -6px;
+  --dimple-shadow-x: 6px;
   --dimple-shadow-y: 8px;
-  --dimple-shadow-opposite-x: 6px;
+  --dimple-shadow-opposite-x: -6px;
   --dimple-shadow-opposite-y: -8px;
   --dimple-shadow-blur: 24px;
   --dimple-shadow-hover-blur: 31px;
@@ -4300,9 +4300,9 @@ body,
 }
 
 :root[data-light-phase='evening'] {
-  --dimple-shadow-x: 7px;
+  --dimple-shadow-x: -7px;
   --dimple-shadow-y: 10px;
-  --dimple-shadow-opposite-x: -7px;
+  --dimple-shadow-opposite-x: 7px;
   --dimple-shadow-opposite-y: -10px;
   --dimple-shadow-blur: 27px;
   --dimple-shadow-hover-blur: 35px;
