@@ -314,7 +314,6 @@ One 56px row contains:
 - Dimple identity and contextual Back link,
 - four direct layout icons (List, Grid, Magazine, Compact),
 - Light / Dark toggle,
-- Spatial 3.0 toggle,
 - always-visible Search pill input.
 
 ### Layout controls
@@ -336,10 +335,9 @@ content. Ctrl/Cmd+K focuses and selects its value. Escape clears and blurs it.
 - Desktop: Search uses the remaining row width, capped at its comfortable
   maximum.
 - Tablet: the Search pill and gaps contract before controls are removed.
-- Mobile: layout icons and action targets shrink; the Spatial word label hides,
-  but its icon and toggle stay available.
+- Mobile: layout and theme targets shrink before the brand wordmark hides.
 - Very narrow screens: the Dimple wordmark can hide to preserve one-row fit.
-- Article detail: Back, Theme, Spatial, and Search remain in the row.
+- Article detail: Back, Theme and Search remain in the row.
 
 ### Removed patterns
 
@@ -843,14 +841,14 @@ layout changes at a non-zero scroll position, Light / Dark, all four local-time
 phases, keyboard focus, and reduced motion.
 
 
-## 41. Spatial 3.0 — Adaptive Atmosphere / Optical Depth / Glass
+## 41. Spatial 3.0 — Permanent Adaptive Atmosphere / Optical Depth / Glass
 
-### Default contract
+### Always-on contract
 
-The original Dimple experience remains the default. `dimple-spatial` is an
-opt-in boolean and resolves to `false` when no saved value exists. Keep the
-existing key so current visitors retain their selection. Spatial 3.0 is one
-fixed preset, not a settings matrix or a second theme.
+Spatial 3.0 is the permanent visual foundation of Dimple. It is declared on
+the root HTML element before the stylesheet renders. It is not a preference,
+toggle, alternate theme or configurable mode. No non-spatial fallback is
+exposed in the application.
 
 ### Fixed visual profile
 
@@ -863,25 +861,24 @@ fixed preset, not a settings matrix or a second theme.
 - **Lighting: Cursor.** The pointer field and card reflection are grayscale,
   low intensity and requestAnimationFrame-throttled. No colored spotlight,
   cursor halo outside the app or continuous idle animation.
-- **Motion: Serial.** Route exit and entrance use `SPATIAL_MOTION`: 260ms
-  exit, 420ms entrance, 64px travel, 48px depth, 0.8° rotation and 3px lift.
-  The two pages must never overlap.
+- **Motion: Serial.** Route exit and entrance always use `SPATIAL_MOTION`:
+  260ms exit, 420ms entrance, 64px travel, 48px depth, 0.8° rotation and 3px
+  lift. The two pages must never overlap.
 - **Surface: Restrained glass.** Existing elevated surfaces use 18px blur and
   1.08 saturation. List mode remains an editorial list; do not add containers
   or glass styling to every row.
 
 ### Ownership and boundaries
 
-- `usePreferences.ts` owns the persisted boolean and root
-  `data-spatial="true|false"` attribute.
-- `App.tsx` owns the one navbar switch, pointer coordinates, ambient light
-  variables and per-card tilt variables.
-- `src/motion/index.ts` owns `SPATIAL_MOTION`. Baseline `MOTION` remains
-  unchanged.
+- `index.html` declares `data-spatial="true"` before the first paint.
+- `usePreferences.ts` owns theme, viewMode and the derived local-time phase;
+  it does not store or toggle Spatial.
+- `App.tsx` owns pointer coordinates, ambient light variables and per-card
+  tilt variables.
+- `src/motion/index.ts` owns the route preset used by every navigation.
 - `public/styles.css` owns the monochrome light field, glass materials,
   reflections, depth transforms and device/reduced-motion media queries.
 - `docs/spatial-3.0.md` is the current implementation and validation guide.
-  Only the current Spatial 3.0 preset is exposed; there is no version selector.
 
 ### Accessibility and device behavior
 
@@ -889,27 +886,26 @@ fixed preset, not a settings matrix or a second theme.
 - Touch devices keep native scrolling and do not receive pointer tilt.
 - `prefers-reduced-motion: reduce` disables the ambient pointer field, cursor
   shimmer, tilt and surface movement. Route transitions use the immediate path.
-- Light / Dark, local-time shadow phase, layout selection and Spatial remain
-  independent preferences.
-- With Spatial off, the existing Dimple visual system remains unchanged.
+- Light / Dark, local-time shadow phase and layout selection remain independent.
+- Spatial 3.0 remains the visual foundation in every preference state.
 
 ### Review criteria
 
-Verify mode persistence, mode-off parity, all four layouts, Light / Dark,
-desktop pointer movement, touch, browser Back / Forward, keyboard focus,
-reduced motion and the 90/100/110% zoom range. A successful TypeScript/build
-workflow is not a substitute for in-browser visual validation.
+Verify all four layouts, Light / Dark, desktop pointer movement, touch,
+browser Back / Forward, keyboard focus, reduced motion and the 90/100/110% zoom
+range. A successful TypeScript/build workflow is not a substitute for
+in-browser visual validation.
 
 ## 42. Navbar responsive behavior
 
 All interactive display settings and Search must stay in the same 56px navbar
-row. The row contains the four direct layout controls, Theme, Spatial, and an
+row. The row contains the four direct layout controls, Theme, and an
 always-visible Search pill. Do not reintroduce a detached settings/search
 panel or let the row wrap.
 
 Search uses flex sizing with a minimum readable width and a capped desktop
 width. Focus increases its flex share. On narrower screens, control targets
-shrink, the Spatial text label hides, and the brand wordmark may hide below
+shrink, the brand wordmark may hide below
 380px. Functional icons and accessible labels remain available. On article
 detail, only the listing layout group is omitted.
 
