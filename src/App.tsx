@@ -87,7 +87,13 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    if (!preferences.spatialMode) releaseCursorTarget()
+    if (!preferences.spatialMode) {
+      releaseCursorTarget()
+      const app = pageRef.current?.closest<HTMLElement>('.app')
+      app?.style.removeProperty('--spatial-light-x')
+      app?.style.removeProperty('--spatial-light-y')
+      app?.style.removeProperty('--spatial-light-alpha')
+    }
   }, [preferences.spatialMode])
 
 
@@ -265,6 +271,8 @@ export default function App() {
   }
 
   function handleAppPointerLeave() {
+    const app = pageRef.current?.closest<HTMLElement>('.app')
+    app?.style.setProperty('--spatial-light-alpha', '0')
     if (cursorFrameRef.current !== null) {
       window.cancelAnimationFrame(cursorFrameRef.current)
       cursorFrameRef.current = null
@@ -286,6 +294,12 @@ export default function App() {
       if (!app) {
         releaseCursorTarget()
         return
+      }
+
+      if (preferences.spatialMode) {
+        app.style.setProperty('--spatial-light-x', x.toFixed(1) + 'px')
+        app.style.setProperty('--spatial-light-y', y.toFixed(1) + 'px')
+        app.style.setProperty('--spatial-light-alpha', '.18')
       }
 
       const eventTarget = cursorEventTargetRef.current
@@ -352,8 +366,8 @@ export default function App() {
       if (preferences.spatialMode && target.matches('.post-link')) {
         const normalizedX = localX / Math.max(bounds.width, 1)
         const normalizedY = localY / Math.max(bounds.height, 1)
-        const tiltX = Math.max(-4.5, Math.min(4.5, (0.5 - normalizedY) * 9 * proximity))
-        const tiltY = Math.max(-4.5, Math.min(4.5, (normalizedX - 0.5) * 9 * proximity))
+        const tiltX = Math.max(-2.2, Math.min(2.2, (0.5 - normalizedY) * 4.4 * proximity))
+        const tiltY = Math.max(-2.2, Math.min(2.2, (normalizedX - 0.5) * 4.4 * proximity))
         target.style.setProperty('--spatial-tilt-x', tiltX.toFixed(2) + 'deg')
         target.style.setProperty('--spatial-tilt-y', tiltY.toFixed(2) + 'deg')
       } else {
@@ -977,7 +991,7 @@ export default function App() {
                 <div className="settings-panel-heading">
                   <span className="settings-panel-kicker">SPATIAL LAYER</span>
                   <strong>Spatial 2.0</strong>
-                  <small>Expressive 3D · Cursor light · Cinematic · Glass</small>
+                  <small>Ultra spatial · Standard depth · Cursor light · Glass</small>
                 </div>
                 <button
                   type="button"
