@@ -433,8 +433,6 @@ export default function App() {
       return
     }
 
-    setSearchOpen(false)
-    setSettingsOpen(false)
     event.preventDefault()
     const currentState = window.history.state ?? {}
     window.history.replaceState(
