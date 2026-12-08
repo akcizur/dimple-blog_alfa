@@ -17,7 +17,7 @@ import { posts } from './data/posts'
 import { VIEW_MODE_ORDER, VIEW_MODES, type ViewMode } from './config/viewModes'
 import { usePreferences } from './hooks/usePreferences'
 import { useSmoothScroll } from './hooks/useSmoothScroll'
-import { MOTION, motionDirector, type MotionHandle } from './motion'
+import { MOTION, SPATIAL_MOTION, motionDirector, type MotionHandle } from './motion'
 
 function normalizeSearchValue(value: string) {
   return value
@@ -86,6 +86,10 @@ export default function App() {
     }
   }, [])
 
+  useEffect(() => {
+    if (!preferences.spatialMode) releaseCursorTarget()
+  }, [preferences.spatialMode])
+
 
   function clearActivePageTransition() {
     activePageAnimationsRef.current.forEach(animation => animation.cancel())
@@ -128,6 +132,7 @@ export default function App() {
     navigationTargetRef.current = nextPostId
     const page = pageRef.current
     const reduceMotion = motionDirector.prefersReducedMotion()
+    const pageMotion = preferences.spatialMode ? SPATIAL_MOTION.page : MOTION.page
 
     try {
       if (!page || typeof page.animate !== 'function' || reduceMotion) {
@@ -150,19 +155,19 @@ export default function App() {
       // A cinematic page move: directional travel, restrained perspective,
       // shallow depth, and a focus pull. Exit and entrance remain strictly serial.
       const outgoingX = direction === 'forward'
-        ? -MOTION.page.distance
-        : MOTION.page.distance
+        ? -pageMotion.distance
+        : pageMotion.distance
       const incomingX = -outgoingX
       const outgoingRotation = direction === 'forward'
-        ? -MOTION.page.rotation
-        : MOTION.page.rotation
+        ? -pageMotion.rotation
+        : pageMotion.rotation
       const incomingRotation = -outgoingRotation
       const makeTravelPose = (x: number, rotation: number) =>
-        'translate3d(' + x + 'px, ' + MOTION.page.lift + 'px, -' + MOTION.page.depth + 'px) ' +
-        'rotateY(' + rotation + 'deg) scale(' + MOTION.page.scale + ')'
+        'translate3d(' + x + 'px, ' + pageMotion.lift + 'px, -' + pageMotion.depth + 'px) ' +
+        'rotateY(' + rotation + 'deg) scale(' + pageMotion.scale + ')'
       const outgoingPose = makeTravelPose(outgoingX, outgoingRotation)
       const incomingPose = makeTravelPose(incomingX, incomingRotation)
-      const softFocus = 'blur(' + MOTION.page.blur + 'px)'
+      const softFocus = 'blur(' + pageMotion.blur + 'px)'
 
       page.style.transformOrigin = 'center 48%'
       const outgoingMotion = motionDirector.play({
@@ -172,7 +177,7 @@ export default function App() {
           { transform: 'translate3d(0, 0, 0) rotateY(0deg) scale(1)', opacity: 1, filter: 'blur(0px)' },
           { transform: outgoingPose, opacity: 0, filter: softFocus },
         ],
-        timing: MOTION.page.exit,
+        timing: pageMotion.exit,
       })
       activePageAnimationsRef.current = [outgoingMotion]
       if (!(await outgoingMotion.finished)) throw new Error('Page exit motion was cancelled')
@@ -205,7 +210,7 @@ export default function App() {
           { transform: incomingPose, opacity: 0, filter: softFocus },
           { transform: 'translate3d(0, 0, 0) rotateY(0deg) scale(1)', opacity: 1, filter: 'blur(0px)' },
         ],
-        timing: MOTION.page.enter,
+        timing: pageMotion.enter,
       })
       activePageAnimationsRef.current = [incomingMotion]
       if (!(await incomingMotion.finished)) throw new Error('Page entrance motion was cancelled')
@@ -254,6 +259,8 @@ export default function App() {
     target.style.removeProperty('--cursor-proximity')
     target.style.removeProperty('--cursor-pull-x')
     target.style.removeProperty('--cursor-pull-y')
+    target.style.removeProperty('--spatial-tilt-x')
+    target.style.removeProperty('--spatial-tilt-y')
     activeCursorTargetRef.current = null
   }
 
@@ -341,6 +348,19 @@ export default function App() {
       target.style.setProperty('--cursor-pull-y', pullY.toFixed(2) + 'px')
       target.style.setProperty('--glow-x', localX.toFixed(1) + 'px')
       target.style.setProperty('--glow-y', localY.toFixed(1) + 'px')
+
+      if (preferences.spatialMode && target.matches('.post-link')) {
+        const normalizedX = localX / Math.max(bounds.width, 1)
+        const normalizedY = localY / Math.max(bounds.height, 1)
+        const tiltX = Math.max(-4.5, Math.min(4.5, (0.5 - normalizedY) * 9 * proximity))
+        const tiltY = Math.max(-4.5, Math.min(4.5, (normalizedX - 0.5) * 9 * proximity))
+        target.style.setProperty('--spatial-tilt-x', tiltX.toFixed(2) + 'deg')
+        target.style.setProperty('--spatial-tilt-y', tiltY.toFixed(2) + 'deg')
+      } else {
+        target.style.removeProperty('--spatial-tilt-x')
+        target.style.removeProperty('--spatial-tilt-y')
+      }
+
       activeCursorTargetRef.current = target
     })
   }
@@ -952,6 +972,24 @@ export default function App() {
                     )
                   })}
                 </div>
+              </div>
+              <div className="settings-panel-content settings-panel-content--spatial">
+                <div className="settings-panel-heading">
+                  <span className="settings-panel-kicker">SPATIAL LAYER</span>
+                  <strong>Spatial 2.0</strong>
+                  <small>Expressive 3D · Cursor light · Cinematic · Glass</small>
+                </div>
+                <button
+                  type="button"
+                  className={'settings-spatial-toggle' + (preferences.spatialMode ? ' is-active' : '')}
+                  data-glow="true"
+                  onClick={() => updatePreference('spatialMode', !preferences.spatialMode)}
+                  aria-pressed={preferences.spatialMode}
+                  aria-label={preferences.spatialMode ? 'Disable Spatial 2.0 and restore the original design' : 'Enable Spatial 2.0'}
+                  tabIndex={settingsOpen ? 0 : -1}
+                >
+                  {preferences.spatialMode ? 'Spatial enabled' : 'Enable Spatial 2.0'}
+                </button>
               </div>
             </div>
           </div>
