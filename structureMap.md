@@ -15,6 +15,7 @@ dimple-blog_alfa/
 │   ├── .nojekyll
 │   └── styles.css
 ├── docs/
+│   ├── navbar-one-row.md
 │   └── spatial-2.0.md
 ├── src/
 │   ├── components/
