@@ -4361,7 +4361,7 @@ body,
 
 
 /* -------------------------------------------------------------------------- */
-/* Dimple Spatial 2.0: opt-in expressive depth, cursor lighting, cinematic glass */
+/* Dimple Spatial 3.0: adaptive monochrome light, optical depth and restrained glass */
 /* -------------------------------------------------------------------------- */
 
 .settings-panel-content--spatial {
@@ -4442,36 +4442,44 @@ body,
 
 /* No spatial selector is active until the user explicitly enables it. */
 :root[data-spatial='true'] {
-  --dimple-reflection-strong: rgba(255, 255, 255, .24);
-  --dimple-reflection-mid: rgba(255, 255, 255, .14);
-  --dimple-reflection-soft: rgba(255, 255, 255, .075);
-  --spatial-ambient-light: rgba(255, 255, 255, .085);
-  --spatial-glass-fill: rgba(255, 255, 255, .10);
-  --spatial-glass-edge: rgba(255, 255, 255, .34);
+  --dimple-reflection-strong: rgba(255, 255, 255, .26);
+  --dimple-reflection-mid: rgba(255, 255, 255, .16);
+  --dimple-reflection-soft: rgba(255, 255, 255, .085);
+  --spatial-light-rgb: 255 255 255;
+  --spatial-ambient-light: rgba(255, 255, 255, .072);
+  --spatial-glass-fill: rgba(255, 255, 255, .085);
+  --spatial-glass-edge: rgba(255, 255, 255, .28);
 }
 
 :root:not([data-theme='dark'])[data-spatial='true'] {
-  --spatial-ambient-light: rgba(34, 42, 56, .045);
-  --spatial-glass-fill: rgba(255, 255, 255, .24);
-  --spatial-glass-edge: rgba(255, 255, 255, .72);
+  --spatial-light-rgb: 34 42 56;
+  --spatial-ambient-light: rgba(34, 42, 56, .038);
+  --spatial-glass-fill: rgba(255, 255, 255, .19);
+  --spatial-glass-edge: rgba(255, 255, 255, .62);
 }
 
 :root[data-theme='dark'][data-spatial='true'] {
-  --dimple-reflection-strong: rgba(255, 255, 255, .25);
-  --dimple-reflection-mid: rgba(255, 255, 255, .15);
-  --dimple-reflection-soft: rgba(255, 255, 255, .08);
-  --spatial-ambient-light: rgba(255, 255, 255, .085);
-  --spatial-glass-fill: rgba(255, 255, 255, .085);
-  --spatial-glass-edge: rgba(255, 255, 255, .20);
+  --dimple-reflection-strong: rgba(255, 255, 255, .27);
+  --dimple-reflection-mid: rgba(255, 255, 255, .16);
+  --dimple-reflection-soft: rgba(255, 255, 255, .085);
+  --spatial-light-rgb: 255 255 255;
+  --spatial-ambient-light: rgba(255, 255, 255, .072);
+  --spatial-glass-fill: rgba(255, 255, 255, .075);
+  --spatial-glass-edge: rgba(255, 255, 255, .22);
 }
 
 /* Ultra-wide spatial atmosphere follows one global pointer-light field. */
 :root[data-spatial='true'] .app {
   background:
     radial-gradient(
-      circle 560px at var(--spatial-light-x, 50vw) var(--spatial-light-y, 28vh),
-      rgba(255, 255, 255, var(--spatial-light-alpha, 0)),
-      transparent 74%
+      circle 720px at var(--spatial-light-x, 50vw) var(--spatial-light-y, 28vh),
+      rgb(var(--spatial-light-rgb) / var(--spatial-light-alpha, 0)),
+      transparent 72%
+    ),
+    radial-gradient(
+      circle 300px at var(--spatial-light-x, 50vw) var(--spatial-light-y, 28vh),
+      rgb(var(--spatial-light-rgb) / var(--spatial-light-core-alpha, 0)),
+      transparent 78%
     ),
     radial-gradient(ellipse 70% 42% at 50% -10%, var(--spatial-ambient-light), transparent 78%),
     radial-gradient(ellipse 42% 34% at 100% 58%, rgba(255, 255, 255, .035), transparent 80%),
@@ -4482,11 +4490,16 @@ body,
 :root[data-theme='dark'][data-spatial='true'] .app {
   background:
     radial-gradient(
-      circle 620px at var(--spatial-light-x, 50vw) var(--spatial-light-y, 28vh),
-      rgba(255, 255, 255, var(--spatial-light-alpha, 0)),
-      transparent 74%
+      circle 760px at var(--spatial-light-x, 50vw) var(--spatial-light-y, 28vh),
+      rgb(var(--spatial-light-rgb) / var(--spatial-light-alpha, 0)),
+      transparent 72%
     ),
-    radial-gradient(ellipse 72% 45% at 50% -10%, rgba(255, 255, 255, .065), transparent 78%),
+    radial-gradient(
+      circle 320px at var(--spatial-light-x, 50vw) var(--spatial-light-y, 28vh),
+      rgb(var(--spatial-light-rgb) / var(--spatial-light-core-alpha, 0)),
+      transparent 78%
+    ),
+    radial-gradient(ellipse 72% 45% at 50% -10%, rgba(255, 255, 255, .055), transparent 78%),
     radial-gradient(ellipse 42% 36% at 100% 58%, rgba(255, 255, 255, .025), transparent 80%),
     var(--bg);
   background-attachment: fixed;
@@ -4500,23 +4513,23 @@ body,
   background: color-mix(in srgb, var(--glass-fill-strong) 72%, var(--spatial-glass-fill));
   border-color: var(--spatial-glass-edge);
   box-shadow: var(--glass-shadow-hover), inset 0 1px 0 var(--glass-highlight);
-  -webkit-backdrop-filter: blur(22px) saturate(1.12);
-  backdrop-filter: blur(22px) saturate(1.12);
+  -webkit-backdrop-filter: blur(18px) saturate(1.08);
+  backdrop-filter: blur(18px) saturate(1.08);
 }
 
 :root[data-spatial='true'] .site-header,
-:root[data-spatial='true'] .nav-panel {
-  -webkit-backdrop-filter: blur(22px) saturate(1.12);
-  backdrop-filter: blur(22px) saturate(1.12);
+:root[data-spatial='true'] .nav-search {
+  -webkit-backdrop-filter: blur(18px) saturate(1.08);
+  backdrop-filter: blur(18px) saturate(1.08);
 }
 
 /* Cursor light gains a visible but still monochrome specular highlight. */
 :root[data-spatial='true'] .post-link[data-glow='true'] > .post::after {
   background:
     radial-gradient(
-      circle 240px at var(--glow-x, 50%) var(--glow-y, 50%),
-      rgba(255, 255, 255, .16) 0%,
-      rgba(255, 255, 255, .055) 34%,
+      circle 260px at var(--glow-x, 50%) var(--glow-y, 50%),
+      rgba(255, 255, 255, .14) 0%,
+      rgba(255, 255, 255, .045) 34%,
       transparent 76%
     ),
     radial-gradient(
@@ -4530,12 +4543,12 @@ body,
 }
 
 :root[data-spatial='true'] .post-link[data-cursor-near='true'] > .post::after {
-  opacity: calc(var(--cursor-proximity, 0) * .52);
+  opacity: calc(var(--cursor-proximity, 0) * .44);
 }
 
 :root[data-spatial='true'] .post-link[data-cursor-near='true']:hover > .post::after,
 :root[data-spatial='true'] .post-link[data-cursor-near='true']:focus-visible > .post::after {
-  opacity: .64;
+  opacity: .56;
   filter: blur(14px);
 }
 
@@ -4550,8 +4563,8 @@ body,
       perspective(1200px)
       rotateX(var(--spatial-tilt-x, 0deg))
       rotateY(var(--spatial-tilt-y, 0deg))
-      translate3d(0, -1px, 4px)
-      scale(1.002);
+      translate3d(0, -1px, 3px)
+      scale(1.001);
     transform-style: preserve-3d;
     backface-visibility: hidden;
   }
@@ -4561,7 +4574,7 @@ body,
   :root[data-spatial='true'] .posts-magazine .post-link:focus-visible > .post-magazine.is-featured,
   :root[data-spatial='true'] .post-link:focus-visible > .post-compact,
   :root[data-spatial='true'] .post-related-card:focus-visible {
-    transform: perspective(1200px) translate3d(0, -1px, 3px) scale(1.001);
+    transform: perspective(1400px) translate3d(0, -1px, 2px) scale(1.001);
     transform-style: preserve-3d;
   }
 
@@ -4574,7 +4587,7 @@ body,
 }
 
 :root[data-spatial='true'] .page-stage {
-  perspective: 1500px;
+  perspective: 1600px;
   perspective-origin: 50% 42%;
 }
 
@@ -4585,6 +4598,7 @@ body,
 @media (prefers-reduced-motion: reduce) {
   :root[data-spatial='true'] .app {
     --spatial-light-alpha: 0 !important;
+    --spatial-light-core-alpha: 0 !important;
   }
 
   :root[data-spatial='true'] .post-link[data-cursor-near='true'] > .post-list,
