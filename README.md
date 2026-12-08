@@ -211,7 +211,6 @@ Vlastní zejména:
 
 ### State
 
-- searchOpen,
 - searchQuery,
 - selectedPostId.
 
@@ -694,7 +693,7 @@ Header actions mohou horizontálně scrollovat.
 - menší header,
 - menší controls,
 - menší main padding,
-- search overlay zůstává v content disciplíně,
+- Search pill remains in the single navbar row,
 - newsletter se zmenší.
 
 ---
