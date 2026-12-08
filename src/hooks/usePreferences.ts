@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { VIEW_MODES, type ViewMode } from '../config/viewModes'
 
 export type Theme = 'light' | 'dark'
+export type LightPhase = 'morning' | 'day' | 'evening' | 'night'
 
 export type Preferences = {
   theme: Theme
@@ -12,6 +13,24 @@ const STORAGE_KEYS = {
   theme: 'dimple-theme',
   viewMode: 'dimple-view',
 } as const
+
+function getCurrentLightPhase(date = new Date()): LightPhase {
+  const hour = date.getHours()
+
+  if (hour >= 5 && hour < 9) return 'morning'
+  if (hour >= 9 && hour < 17) return 'day'
+  if (hour >= 17 && hour < 21) return 'evening'
+  return 'night'
+}
+
+function applyLightPhase(phase: LightPhase) {
+  if (typeof document === 'undefined') return
+  document.documentElement.dataset.lightPhase = phase
+}
+
+function syncLightPhase() {
+  applyLightPhase(getCurrentLightPhase())
+}
 
 function applyTheme(theme: Theme) {
   if (typeof document === 'undefined') return
@@ -54,6 +73,7 @@ function getInitialPreferences(): Preferences {
       : 'list'
 
   applyTheme(theme)
+  syncLightPhase()
   return { theme, viewMode }
 }
 
@@ -68,6 +88,19 @@ export function usePreferences() {
       // Keep the in-memory preferences when storage is unavailable.
     }
   }, [preferences])
+
+  // Shadow direction follows the device's local clock. The light/dark theme
+  // itself is never changed automatically and remains under user control.
+  useEffect(() => {
+    syncLightPhase()
+    const intervalId = window.setInterval(syncLightPhase, 5 * 60 * 1000)
+    document.addEventListener('visibilitychange', syncLightPhase)
+
+    return () => {
+      window.clearInterval(intervalId)
+      document.removeEventListener('visibilitychange', syncLightPhase)
+    }
+  }, [])
 
   function updatePreference<K extends keyof Preferences>(key: K, value: Preferences[K]) {
     // Update the document before React paints the next frame, avoiding a light
