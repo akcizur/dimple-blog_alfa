@@ -1026,6 +1026,7 @@ persist in localStorage and takes precedence over system theme detection.
 - `designRules.md` — visual rules and reduced-motion requirements
 - `structureMap.md` — implementation ownership and data flow
 - `docs/spatial-2.0.md` — opt-in Spatial 2.0 behavior and validation
+- `docs/navbar-one-row.md` — one-row adaptive controls and Search pill behavior
 
 
 ## 41. Spatial 2.0 — Ultra Spatial / Standard Depth
@@ -1033,7 +1034,7 @@ persist in localStorage and takes precedence over system theme detection.
 Dimple Spatial 2.0 is an optional presentation mode. A fresh browser session
 keeps the original Dimple design: the existing monochrome editorial layout,
 spacing, typography, and interaction behavior remain unchanged. The mode is
-off by default and can be enabled from the leading Settings control. Its state
+off by default and can be enabled from the inline Spatial control in the navbar row. Its state
 is stored under `dimple-spatial`; disabling it immediately restores the
 original presentation.
 
@@ -1051,9 +1052,9 @@ The selected profile is fixed to:
 
 - A broad monochrome ambient field follows the pointer across the whole app;
   the existing card reflection adds a closer 240px specular highlight.
-- Cards use standard depth: maximum ±2.2° tilt, 8px Z lift, and 1.006 scale.
-- Route transitions use the dedicated `SPATIAL_MOTION` preset (320ms exit,
-  520ms entrance, 88px depth, 2° rotation) while remaining serial and directional.
+- Cards use standard depth: maximum ±1.2° tilt, 4px Z lift, and 1.001 scale.
+- Route transitions use the dedicated `SPATIAL_MOTION` preset (280ms exit,
+  440ms entrance, 60px depth, 1.2° rotation) while remaining serial and directional.
 - Existing Grid, featured Magazine, newsletter, and related-card surfaces gain
   a translucent glass material. Editorial List mode is not converted into a
   stack of cards.
@@ -1071,3 +1072,15 @@ card tilt and cursor shimmer.
 
 Implementation details and the manual review matrix are in
 [`docs/spatial-2.0.md`](docs/spatial-2.0.md).
+
+
+## 42. Adaptive one-row navbar
+
+All controls now share one fixed-height navbar row: four direct layout selectors,
+Theme, Spatial, and an always-visible Search pill. Search grows on focus and
+flexes with available width; it never opens a detached panel or changes the
+navbar height. Responsive rules reduce button size, hide helper text, and hide
+the brand wordmark only on very narrow screens when needed to preserve the row.
+
+See [`docs/navbar-one-row.md`](docs/navbar-one-row.md) for the interaction and
+responsive contract.
