@@ -769,3 +769,67 @@ The open search panel is part of the sticky header's normal document flow. It ex
 - Hover never changes application state. It gives a small visual response and has an equivalent focus-visible state.
 - Route motion: 250ms exit and 380ms enter; route transitions remain serial and direction-aware.
 - The six current demo posts contain excerpts only. Do not display a reading progress indicator until full article bodies exist.
+
+## 40. Spatial Default: Soft Depth + Light Clock
+
+### Default identity
+
+The existing Dimple design remains the default and visual source of truth.
+Preserve the current monochrome palette, typography, content width, navbar,
+spacing, card geometry, existing pointer reflections, and serial article
+transitions. Spatial effects extend the current interface; they do not replace
+it or create a separate theme.
+
+### Neumorphic surfaces
+
+- Continue using the existing `--dimple-neu-*` and `--glass-shadow*` tokens.
+- Keep shadows restrained and tied to the existing surface hierarchy.
+- Use the raised / pressed distinction for existing interactive surfaces only.
+- Do not add a shadow to every row or introduce a new accent color.
+
+### 3D dilatation
+
+- Existing content surfaces may rise by a few CSS pixels in Z on fine-pointer
+  hover or focus.
+- Press state compresses toward the base plane.
+- No permanent card tilt, large scale, or continuous animation.
+- Touch devices keep native interaction without hover depth.
+- `prefers-reduced-motion: reduce` disables the 3D transform response.
+
+### Smooth scrolling
+
+- The application uses Locomotive Scroll v5.1.2, built on Lenis.
+- The root window remains the scroll container; do not transform the full page
+  or replace the browser scrollbar.
+- Mouse-wheel smoothing is enabled with a restrained interpolation value.
+- Touch scrolling stays native.
+- Reduced-motion preferences turn smoothing off.
+- App-owned history restoration and layout-anchor correction must use the
+  shared `useSmoothScroll()` adapter, not direct `window.scrollTo()`.
+
+### Dynamic day / night shadow profiles
+
+The `data-light-phase` attribute is derived from the visitor's local clock.
+The phase does not change the Light / Dark theme or persist to localStorage.
+
+| Phase | Local time | Shadow direction |
+|---|---|---|
+| Morning | 05:00–08:59 | Upper-left light, lower-right cast |
+| Day | 09:00–16:59 | Short, mostly vertical shadow |
+| Evening | 17:00–20:59 | Upper-right light, lower-left cast |
+| Night | 21:00–04:59 | Short, soft ambient depth |
+
+Only shadow vectors and blur are adjusted. Surface colors, contrast, text,
+borders, and theme selection remain stable. Phase changes are checked every
+five minutes and when the page becomes visible again.
+
+### Implementation
+
+- `src/hooks/useSmoothScroll.ts` owns the Locomotive Scroll instance and cleanup.
+- `src/hooks/usePreferences.ts` sets the local light phase.
+- `src/App.tsx` routes programmatic history restoration through the scroll hook.
+- `public/styles.css` owns directional shadow tokens and 3D surface transforms.
+
+Before extending this layer, test desktop wheel, touch, browser Back / Forward,
+layout changes at a non-zero scroll position, Light / Dark, all four local-time
+phases, keyboard focus, and reduced motion.
