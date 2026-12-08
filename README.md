@@ -216,7 +216,8 @@ Vlastní zejména:
 
 Preferences:
 - theme,
-- viewMode.
+- viewMode,
+- spatialMode.
 
 ### Derived state
 
@@ -427,7 +428,8 @@ src/hooks/usePreferences.ts
 Aktuálně persistuje:
 
 - theme,
-- viewMode.
+- viewMode,
+- spatialMode.
 
 Storage keys:
 
