@@ -2,12 +2,11 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ChangeEvent
 import { flushSync } from 'react-dom'
 import {
   ArrowLeft,
-  Check,
   Globe2,
+  Layers,
   Mail,
   Moon,
   Search,
-  Settings,
   Sun,
   X,
 } from 'lucide-react'
@@ -29,21 +28,12 @@ function normalizeSearchValue(value: string) {
 export default function App() {
   const { preferences, updatePreference } = usePreferences()
   const { scrollTo: scrollToPosition } = useSmoothScroll()
-  const [searchOpen, setSearchOpen] = useState(false)
-  const [settingsOpen, setSettingsOpen] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
   const searchInputRef = useRef<HTMLInputElement>(null)
-  const searchButtonRef = useRef<HTMLButtonElement>(null)
-  const settingsButtonRef = useRef<HTMLButtonElement>(null)
-  const settingsPanelRef = useRef<HTMLDivElement>(null)
-  const settingsIconRef = useRef<HTMLSpanElement>(null)
   const layoutIconRef = useRef<HTMLSpanElement>(null)
   const themeIconRef = useRef<HTMLSpanElement>(null)
-  const searchIconRef = useRef<HTMLSpanElement>(null)
   const previousViewModeRef = useRef(preferences.viewMode)
   const previousThemeRef = useRef(preferences.theme)
-  const previousSearchOpenRef = useRef(searchOpen)
-  const previousSettingsOpenRef = useRef(settingsOpen)
   const layoutSnapshotRef = useRef<{
     scrollY: number
     anchorPostId: string | null
@@ -624,47 +614,6 @@ export default function App() {
   }, [preferences.theme])
 
   useEffect(() => {
-    if (previousSearchOpenRef.current === searchOpen) return
-    previousSearchOpenRef.current = searchOpen
-    const element = searchIconRef.current
-    if (!element) return
-    const rotation = searchOpen ? 72 : -72
-    const motion = motionDirector.play({
-      channel: 'control', element,
-      keyframes: [
-        { opacity: .58, transform: 'rotate(' + rotation + 'deg) scale(.84)' },
-        { opacity: 1, transform: 'rotate(0) scale(1)' },
-      ],
-      timing: MOTION.control.icon,
-    })
-    return () => motion.cancel()
-  }, [searchOpen])
-
-  useEffect(() => {
-    if (previousSettingsOpenRef.current === settingsOpen) return
-    previousSettingsOpenRef.current = settingsOpen
-    const element = settingsIconRef.current
-    if (!element) return
-    const motion = motionDirector.play({
-      channel: 'control',
-      element,
-      keyframes: [
-        {
-          opacity: .62,
-          transform: settingsOpen ? 'rotate(-18deg) scale(.92)' : 'rotate(22deg) scale(.9)',
-        },
-        {
-          opacity: 1,
-          transform: settingsOpen ? 'rotate(32deg) scale(1)' : 'rotate(0deg) scale(1)',
-        },
-      ],
-      timing: { duration: 280, easing: 'cubic-bezier(.2, .82, .2, 1)' },
-    })
-    void motion.finished.then(() => motion.cancel())
-    return () => motion.cancel()
-  }, [settingsOpen])
-
-  useEffect(() => {
     // This app owns scroll restoration because each history entry stores its
     // own position. Native restoration can otherwise race the shared morph.
     const previousScrollRestoration = window.history.scrollRestoration
@@ -685,8 +634,6 @@ export default function App() {
     )
 
     const syncPost = (event: PopStateEvent) => {
-      setSearchOpen(false)
-      setSettingsOpen(false)
       historyBackPendingRef.current = false
       const nextIndex = Number.isInteger(event.state?.__kaapHistoryIndex)
         ? event.state.__kaapHistoryIndex as number
@@ -711,76 +658,22 @@ export default function App() {
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (transitionLockRef.current) return
-
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
         event.preventDefault()
-        setSettingsOpen(false)
-        setSearchOpen(true)
+        searchInputRef.current?.focus()
+        searchInputRef.current?.select()
         return
       }
 
-      if (event.key === 'Escape') {
-        if (searchOpen) {
-          closeSearch()
-        } else if (settingsOpen) {
-          setSettingsOpen(false)
-          window.requestAnimationFrame(() => settingsButtonRef.current?.focus())
-        }
+      if (event.key === 'Escape' && document.activeElement === searchInputRef.current) {
+        setSearchQuery('')
+        searchInputRef.current?.blur()
       }
     }
 
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [searchOpen, settingsOpen])
-
-  useEffect(() => {
-    if (searchOpen) searchInputRef.current?.focus()
-  }, [searchOpen])
-
-
-  useEffect(() => {
-    if (!settingsOpen) return
-
-    const handleOutsidePointer = (event: PointerEvent) => {
-      const target = event.target
-      if (!(target instanceof Node)) return
-      if (settingsButtonRef.current?.contains(target)) return
-      if (settingsPanelRef.current?.contains(target)) return
-      setSettingsOpen(false)
-    }
-
-    document.addEventListener('pointerdown', handleOutsidePointer)
-    return () => document.removeEventListener('pointerdown', handleOutsidePointer)
-  }, [settingsOpen])
-
-
-  function closeSearch() {
-    setSearchOpen(false)
-    setSearchQuery('')
-    window.requestAnimationFrame(() => searchButtonRef.current?.focus())
-  }
-
-  function handleSearchToggle() {
-    if (transitionLockRef.current) return
-    if (searchOpen) {
-      closeSearch()
-      return
-    }
-    setSettingsOpen(false)
-    setSearchOpen(true)
-  }
-
-  function handleSettingsToggle() {
-    if (transitionLockRef.current || selectedPostId !== null) return
-    if (settingsOpen) {
-      setSettingsOpen(false)
-      window.requestAnimationFrame(() => settingsButtonRef.current?.focus())
-      return
-    }
-    setSearchOpen(false)
-    setSettingsOpen(true)
-  }
+  }, [])
 
   function handleLayoutChange(nextMode: ViewMode) {
     if (
@@ -862,13 +755,10 @@ export default function App() {
 
   return (
     <div className="app" onClick={handleAppClick} onPointerMove={handleGlowPointerMove} onPointerLeave={handleAppPointerLeave}>
-      <header
-        ref={headerRef}
-        className={'site-header' + (searchOpen ? ' has-search-open' : '') + (settingsOpen ? ' has-settings-open' : '')}
-      >
+      <header ref={headerRef} className="site-header">
         <div className="header-inner">
-          <div className="header-leading">
-            {selectedPost ? (
+          <div className="header-identity">
+            {selectedPost && (
               <a
                 href="./"
                 className="nav-button nav-back back-link"
@@ -878,34 +768,47 @@ export default function App() {
               >
                 <ArrowLeft className="ui-icon" size={16} strokeWidth={2} aria-hidden="true" />
               </a>
-            ) : (
-              <button
-                ref={settingsButtonRef}
-                type="button"
-                className={'nav-button settings-toggle' + (settingsOpen ? ' is-active' : '')}
-                data-glow="true"
-                onClick={handleSettingsToggle}
-                title={settingsOpen ? 'Close settings' : 'Settings'}
-                aria-label={settingsOpen ? 'Close settings' : 'Open settings'}
-                aria-expanded={settingsOpen}
-                aria-controls="navbar-settings"
-              >
-                <span ref={settingsIconRef} className="settings-icon-wrap" aria-hidden="true">
-                  <Settings className="ui-icon" size={16} strokeWidth={1.9} />
-                </span>
-              </button>
             )}
+            <a
+              className="brand brand-link soft-emboss soft-emboss--header header-brand"
+              href="./"
+              aria-label="Dimple home"
+            >
+              Dimple
+            </a>
           </div>
 
-          <a
-            className="brand brand-link soft-emboss soft-emboss--header header-brand"
-            href="./"
-            aria-label="Dimple home"
-          >
-            Dimple
-          </a>
-
           <nav className="header-actions" aria-label="Site controls">
+            {!selectedPost && (
+              <div className="navbar-layout-options" role="group" aria-label="Post layout">
+                {VIEW_MODE_ORDER.map(mode => {
+                  const ViewIcon = VIEW_MODES[mode].icon
+                  const isSelected = viewMode === mode
+                  return (
+                    <button
+                      key={mode}
+                      type="button"
+                      className={'settings-layout-option' + (isSelected ? ' is-active' : '')}
+                      data-glow="true"
+                      onClick={() => handleLayoutChange(mode)}
+                      aria-label={`Layout: ${VIEW_MODES[mode].label}`}
+                      title={VIEW_MODES[mode].label}
+                      aria-pressed={isSelected}
+                      disabled={transitionLockRef.current || layoutTransitionLockRef.current}
+                    >
+                      <span
+                        ref={isSelected ? layoutIconRef : undefined}
+                        className="settings-layout-icon"
+                        aria-hidden="true"
+                      >
+                        <ViewIcon className="ui-icon" size={14} strokeWidth={1.9} />
+                      </span>
+                    </button>
+                  )
+                })}
+              </div>
+            )}
+
             <button
               type="button"
               className="nav-button"
@@ -924,99 +827,20 @@ export default function App() {
             </button>
 
             <button
-              ref={searchButtonRef}
               type="button"
-              className={`nav-button search-toggle${searchOpen ? ' is-active' : ''}`}
+              className={'settings-spatial-toggle' + (preferences.spatialMode ? ' is-active' : '')}
               data-glow="true"
-              onClick={handleSearchToggle}
-              title={searchOpen ? 'Close search' : 'Search'}
-              aria-label={searchOpen ? 'Close search' : 'Search'}
-              aria-expanded={searchOpen}
-              aria-controls="navbar-search"
+              onClick={() => updatePreference('spatialMode', !preferences.spatialMode)}
+              aria-pressed={preferences.spatialMode}
+              aria-label={preferences.spatialMode ? 'Disable Spatial 2.0' : 'Enable Spatial 2.0'}
+              title={preferences.spatialMode ? 'Spatial 2.0 on' : 'Spatial 2.0 off'}
             >
-              <span ref={searchIconRef} key={searchOpen ? 'close' : 'search'} className={'nav-icon-swap nav-icon-swap--search-' + (searchOpen ? 'open' : 'closed')} aria-hidden="true">
-                {searchOpen ? (
-                  <X className="ui-icon" size={15} strokeWidth={2} />
-                ) : (
-                  <Search className="ui-icon" size={15} strokeWidth={2} />
-                )}
-              </span>
+              <Layers className="ui-icon" size={14} strokeWidth={1.9} aria-hidden="true" />
+              <span>Spatial</span>
             </button>
-          </nav>
-        </div>
 
-        {!selectedPost && (
-          <div
-            ref={settingsPanelRef}
-            id="navbar-settings"
-            className={'nav-panel nav-panel--settings' + (settingsOpen ? ' is-open' : '')}
-            aria-hidden={!settingsOpen}
-          >
-            <div className="nav-panel-inner settings-panel-inner">
-              <div className="settings-panel-content">
-                <div className="settings-panel-heading">
-                  <span className="settings-panel-kicker">DISPLAY</span>
-                  <strong>Layout</strong>
-                  <small>Choose how posts are arranged</small>
-                </div>
-                <div className="settings-layout-options" role="group" aria-label="Post layout">
-                  {VIEW_MODE_ORDER.map(mode => {
-                    const ViewIcon = VIEW_MODES[mode].icon
-                    const isSelected = viewMode === mode
-                    return (
-                      <button
-                        key={mode}
-                        type="button"
-                        className={'settings-layout-option' + (isSelected ? ' is-active' : '')}
-                        data-glow="true"
-                        onClick={() => handleLayoutChange(mode)}
-                        aria-pressed={isSelected}
-                        tabIndex={settingsOpen ? 0 : -1}
-                      >
-                        <span
-                          ref={isSelected ? layoutIconRef : undefined}
-                          className="settings-layout-icon"
-                          aria-hidden="true"
-                        >
-                          <ViewIcon className="ui-icon" size={15} strokeWidth={1.9} />
-                        </span>
-                        <span>{VIEW_MODES[mode].label}</span>
-                        {isSelected && <Check className="settings-layout-check" size={13} strokeWidth={2} aria-hidden="true" />}
-                      </button>
-                    )
-                  })}
-                </div>
-              </div>
-              <div className="settings-panel-content settings-panel-content--spatial">
-                <div className="settings-panel-heading">
-                  <span className="settings-panel-kicker">SPATIAL LAYER</span>
-                  <strong>Spatial 2.0</strong>
-                  <small>Ultra spatial · Standard depth · Cursor light · Glass</small>
-                </div>
-                <button
-                  type="button"
-                  className={'settings-spatial-toggle' + (preferences.spatialMode ? ' is-active' : '')}
-                  data-glow="true"
-                  onClick={() => updatePreference('spatialMode', !preferences.spatialMode)}
-                  aria-pressed={preferences.spatialMode}
-                  aria-label={preferences.spatialMode ? 'Disable Spatial 2.0 and restore the original design' : 'Enable Spatial 2.0'}
-                  tabIndex={settingsOpen ? 0 : -1}
-                >
-                  {preferences.spatialMode ? 'Spatial enabled' : 'Enable Spatial 2.0'}
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
-
-        <div
-          id="navbar-search"
-          className={'nav-panel nav-panel--search' + (searchOpen ? ' is-open' : '')}
-          aria-hidden={!searchOpen}
-        >
-          <div className="nav-panel-inner">
-            <div className="nav-search" role="search">
-              <Search className="ui-icon" size={15} strokeWidth={2} aria-hidden="true" />
+            <div id="navbar-search" className="nav-search" role="search">
+              <Search className="ui-icon nav-search-icon" size={15} strokeWidth={2} aria-hidden="true" />
               <input
                 ref={searchInputRef}
                 className="nav-search-input"
@@ -1035,25 +859,26 @@ export default function App() {
                     pageRef.current?.querySelector<HTMLAnchorElement>('.posts .post-link')?.click()
                   }
                 }}
-                placeholder="Search by title, topic, date, and article text..."
+                placeholder="Search…"
                 aria-label="Search posts"
                 aria-keyshortcuts="Control+K Meta+K"
-                tabIndex={searchOpen ? 0 : -1}
               />
               {searchQuery && (
                 <button
                   type="button"
                   className="nav-search-clear"
                   data-glow="true"
-                  onClick={() => setSearchQuery('')}
+                  onClick={() => {
+                    setSearchQuery('')
+                    searchInputRef.current?.focus()
+                  }}
                   aria-label="Clear search"
-                  tabIndex={searchOpen ? 0 : -1}
                 >
-                  <X className="ui-icon" size={14} strokeWidth={2} aria-hidden="true" />
+                  <X className="ui-icon" size={13} strokeWidth={2} aria-hidden="true" />
                 </button>
               )}
             </div>
-          </div>
+          </nav>
         </div>
       </header>
 
