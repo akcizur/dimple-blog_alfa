@@ -32,11 +32,6 @@ function syncLightPhase() {
   applyLightPhase(getCurrentLightPhase())
 }
 
-function applySpatialMode() {
-  if (typeof document === 'undefined') return
-  document.documentElement.dataset.spatial = 'true'
-}
-
 function applyTheme(theme: Theme) {
   if (typeof document === 'undefined') return
 
@@ -78,7 +73,6 @@ function getInitialPreferences(): Preferences {
       : 'list'
 
   applyTheme(theme)
-  applySpatialMode()
   syncLightPhase()
   return { theme, viewMode }
 }
