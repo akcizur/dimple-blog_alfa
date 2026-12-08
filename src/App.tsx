@@ -833,7 +833,7 @@ export default function App() {
               onClick={() => updatePreference('spatialMode', !preferences.spatialMode)}
               aria-pressed={preferences.spatialMode}
               aria-label={preferences.spatialMode ? 'Disable Spatial 3.0' : 'Enable Spatial 3.0'}
-              title={preferences.spatialMode ? 'Spatial 3.0 on' : 'Spatial 2.0 off'}
+              title={preferences.spatialMode ? 'Spatial 3.0 on' : 'Spatial 3.0 off'}
             >
               <Layers className="ui-icon" size={14} strokeWidth={1.9} aria-hidden="true" />
               <span>Spatial 3</span>
