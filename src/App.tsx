@@ -83,6 +83,7 @@ export default function App() {
       app?.style.removeProperty('--spatial-light-x')
       app?.style.removeProperty('--spatial-light-y')
       app?.style.removeProperty('--spatial-light-alpha')
+      app?.style.removeProperty('--spatial-light-core-alpha')
     }
   }, [preferences.spatialMode])
 
@@ -263,6 +264,7 @@ export default function App() {
   function handleAppPointerLeave() {
     const app = pageRef.current?.closest<HTMLElement>('.app')
     app?.style.setProperty('--spatial-light-alpha', '0')
+    app?.style.setProperty('--spatial-light-core-alpha', '0')
     if (cursorFrameRef.current !== null) {
       window.cancelAnimationFrame(cursorFrameRef.current)
       cursorFrameRef.current = null
@@ -289,7 +291,8 @@ export default function App() {
       if (preferences.spatialMode && !motionDirector.prefersReducedMotion()) {
         app.style.setProperty('--spatial-light-x', x.toFixed(1) + 'px')
         app.style.setProperty('--spatial-light-y', y.toFixed(1) + 'px')
-        app.style.setProperty('--spatial-light-alpha', '.055')
+        app.style.setProperty('--spatial-light-alpha', '.042')
+        app.style.setProperty('--spatial-light-core-alpha', '.018')
       }
 
       const eventTarget = cursorEventTargetRef.current
@@ -356,8 +359,8 @@ export default function App() {
       if (preferences.spatialMode && target.matches('.post-link')) {
         const normalizedX = localX / Math.max(bounds.width, 1)
         const normalizedY = localY / Math.max(bounds.height, 1)
-        const tiltX = Math.max(-1.2, Math.min(1.2, (0.5 - normalizedY) * 2.4 * proximity))
-        const tiltY = Math.max(-1.2, Math.min(1.2, (normalizedX - 0.5) * 2.4 * proximity))
+        const tiltX = Math.max(-0.8, Math.min(0.8, (0.5 - normalizedY) * 1.6 * proximity))
+        const tiltY = Math.max(-0.8, Math.min(0.8, (normalizedX - 0.5) * 1.6 * proximity))
         target.style.setProperty('--spatial-tilt-x', tiltX.toFixed(2) + 'deg')
         target.style.setProperty('--spatial-tilt-y', tiltY.toFixed(2) + 'deg')
       } else {
@@ -829,11 +832,11 @@ export default function App() {
               data-glow="true"
               onClick={() => updatePreference('spatialMode', !preferences.spatialMode)}
               aria-pressed={preferences.spatialMode}
-              aria-label={preferences.spatialMode ? 'Disable Spatial 2.0' : 'Enable Spatial 2.0'}
-              title={preferences.spatialMode ? 'Spatial 2.0 on' : 'Spatial 2.0 off'}
+              aria-label={preferences.spatialMode ? 'Disable Spatial 3.0' : 'Enable Spatial 3.0'}
+              title={preferences.spatialMode ? 'Spatial 3.0 on' : 'Spatial 2.0 off'}
             >
               <Layers className="ui-icon" size={14} strokeWidth={1.9} aria-hidden="true" />
-              <span>Spatial</span>
+              <span>Spatial 3</span>
             </button>
 
             <div id="navbar-search" className="nav-search" role="search">
