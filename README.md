@@ -1026,7 +1026,7 @@ persist in localStorage and takes precedence over system theme detection.
 - `docs/spatial-2.0.md` — opt-in Spatial 2.0 behavior and validation
 
 
-## 41. Spatial 2.0 — opt-in expressive preset
+## 41. Spatial 2.0 — Ultra Spatial / Standard Depth
 
 Dimple Spatial 2.0 is an optional presentation mode. A fresh browser session
 keeps the original Dimple design: the existing monochrome editorial layout,
@@ -1039,17 +1039,19 @@ The selected profile is fixed to:
 
 | Dimension | Spatial 2.0 profile |
 |---|---|
-| 3D intensity | Expressive |
+| Spatial atmosphere | Ultra Spatial, global cursor light field and layered glass |
+| Geometric depth | Standard, controlled card and route depth |
 | Lighting | Cursor-following specular reflection |
 | Motion | Cinematic, serial article transitions |
 | Surface | Translucent glass on existing elevated surfaces |
 
 ### Runtime behavior
 
-- Pointer movement adds a maximum ±4.5° card tilt and a shallow 18px Z lift.
-- The monochrome cursor reflection follows the pointer inside the existing card.
-- Route transitions use the dedicated `SPATIAL_MOTION` preset (360ms exit,
-  620ms entrance) while remaining serial and direction-aware.
+- A broad monochrome ambient field follows the pointer across the whole app;
+  the existing card reflection adds a closer 240px specular highlight.
+- Cards use standard depth: maximum ±2.2° tilt, 8px Z lift, and 1.006 scale.
+- Route transitions use the dedicated `SPATIAL_MOTION` preset (320ms exit,
+  520ms entrance, 88px depth, 2° rotation) while remaining serial and directional.
 - Existing Grid, featured Magazine, newsletter, and related-card surfaces gain
   a translucent glass material. Editorial List mode is not converted into a
   stack of cards.
@@ -1062,7 +1064,8 @@ Touch input remains native. Pointer tilt is limited to fine pointers and is
 disabled for `prefers-reduced-motion`. Reduced-motion users retain the static
 glass material, but do not receive pointer-driven 3D motion or cursor shimmer.
 The setting persists independently from Light / Dark and the selected post
-layout.
+layout. Reduced-motion mode disables the moving ambient light field as well as
+card tilt and cursor shimmer.
 
 Implementation details and the manual review matrix are in
 [`docs/spatial-2.0.md`](docs/spatial-2.0.md).
