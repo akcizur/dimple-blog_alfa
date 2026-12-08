@@ -258,15 +258,16 @@ invalid values resolve to `false`. The hook sets
 `App.tsx` exposes the switch in the existing Settings panel. The same
 preference selects the route motion preset and enables cursor-derived card
 tilt variables. The pointer handler uses requestAnimationFrame, limits tilt
-to ±4.5°, and clears per-element properties when the pointer leaves or the
+to ±2.2°, and clears per-element properties when the pointer leaves or the
 mode is disabled.
 
 `src/motion/index.ts` exports `SPATIAL_MOTION` separately from `MOTION`.
-Only Spatial mode uses the 360ms / 620ms serial route preset. The original
-route timings are unchanged.
+Only Spatial mode uses the 320ms / 520ms serial route preset with standard
+88px route depth and 2° rotation. The original route timings are unchanged.
 
-`public/styles.css` scopes glass material, increased monochrome reflections,
-and expressive transforms beneath `:root[data-spatial='true']`. The effect
+`public/styles.css` scopes the global pointer-driven ambient field, glass
+material, monochrome cursor reflections, and standard-depth transforms beneath
+`:root[data-spatial='true']`. The effect
 does not convert the List layout into cards. Touch devices do not receive
 pointer tilt, and reduced-motion media rules remove the animated surface
 response. Detailed rationale and manual QA coverage live in
