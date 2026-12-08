@@ -843,64 +843,62 @@ layout changes at a non-zero scroll position, Light / Dark, all four local-time
 phases, keyboard focus, and reduced motion.
 
 
-## 41. Spatial 2.0 — Ultra Spatial / Standard Depth / Cursor / Cinematic / Glass
+## 41. Spatial 3.0 — Adaptive Atmosphere / Optical Depth / Glass
 
 ### Default contract
 
 The original Dimple experience remains the default. `dimple-spatial` is an
-opt-in preference and must resolve to `false` when no saved value exists.
-Never silently enable the Spatial preset for a first-time visitor. The mode
-must be reversible from the inline Spatial control without reloading.
+opt-in boolean and resolves to `false` when no saved value exists. Keep the
+existing key so current visitors retain their selection. Spatial 3.0 is one
+fixed preset, not a settings matrix or a second theme.
 
-### Fixed profile
+### Fixed visual profile
 
-- **Spatial atmosphere: Ultra.** A broad monochrome ambient field follows
-  the pointer across the application, with layered light gradients and deeper
-  glass separation. The field is local to the app and never changes the palette.
-- **Geometric depth: Standard.** Card tilt is capped at ±1.2°, Z lift at 4px,
-  and scale at 1.001. Depth remains readable and does not distort typography.
-- **Lighting: Cursor.** Existing monochrome reflections become more legible
-  and follow the pointer. No colored spotlight, neon glow, or global cursor
-  halo is introduced.
-- **Motion: Cinematic.** Article exit and entrance use the separate
-  `SPATIAL_MOTION` preset: 280ms exit, 440ms entrance, 72px travel and 60px
-  depth, 1.2° Y rotation, and controlled focus blur. The two pages remain strictly serial.
-- **Surface: Glass.** Existing elevated surfaces gain translucent fill,
-  backdrop blur, a fine rim, and controlled shadow. Do not turn List mode into
-  a card stack or add new content containers.
+- **Atmosphere: Adaptive monochrome.** One broad pointer field (720px light /
+  760px dark) and one quiet core (300px / 320px) share the same pointer
+  coordinates. The field stays inside the app and never changes the palette.
+- **Geometry: Optical depth.** Card tilt is capped at ±0.8°, Z lift at 3px,
+  and scale at 1.001. The response is local to the pointer and never distorts
+  text or changes layout.
+- **Lighting: Cursor.** The pointer field and card reflection are grayscale,
+  low intensity and requestAnimationFrame-throttled. No colored spotlight,
+  cursor halo outside the app or continuous idle animation.
+- **Motion: Serial.** Route exit and entrance use `SPATIAL_MOTION`: 260ms
+  exit, 420ms entrance, 64px travel, 48px depth, 0.8° rotation and 3px lift.
+  The two pages must never overlap.
+- **Surface: Restrained glass.** Existing elevated surfaces use 18px blur and
+  1.08 saturation. List mode remains an editorial list; do not add containers
+  or glass styling to every row.
 
 ### Ownership and boundaries
 
 - `usePreferences.ts` owns the persisted boolean and root
   `data-spatial="true|false"` attribute.
-- `App.tsx` owns the settings control, pointer coordinates, and per-card
-  tilt variables.
-- `src/motion/index.ts` owns the optional route preset. The base `MOTION`
-  values remain untouched.
-- `public/styles.css` owns the global ambient light field, glass materials,
-  cursor-light intensity, standard depth transforms, and device/reduced-motion
-  media queries.
-- `docs/spatial-2.0.md` is the implementation and validation guide.
+- `App.tsx` owns the one navbar switch, pointer coordinates, ambient light
+  variables and per-card tilt variables.
+- `src/motion/index.ts` owns `SPATIAL_MOTION`. Baseline `MOTION` remains
+  unchanged.
+- `public/styles.css` owns the monochrome light field, glass materials,
+  reflections, depth transforms and device/reduced-motion media queries.
+- `docs/spatial-3.0.md` is the current implementation and validation guide.
+  Spatial 2.0 is superseded and is not exposed as a second mode.
 
 ### Accessibility and device behavior
 
-- Keyboard focus receives a stable depth response and a visible focus ring.
+- Keyboard focus keeps a stable 2px depth response and a visible focus ring.
 - Touch devices keep native scrolling and do not receive pointer tilt.
-- `prefers-reduced-motion: reduce` disables the moving ambient light field,
-  pointer tilt, cursor shimmer, and surface movement. Route transitions use
-  the existing immediate reduced-motion path.
-- Light / Dark, local-time shadow phase, layout selection, and spatial mode are
+- `prefers-reduced-motion: reduce` disables the ambient pointer field, cursor
+  shimmer, tilt and surface movement. Route transitions use the immediate path.
+- Light / Dark, local-time shadow phase, layout selection and Spatial remain
   independent preferences.
-- The original mode must remain visually unchanged when the spatial flag is
-  false.
+- With Spatial off, the existing Dimple visual system remains unchanged.
 
 ### Review criteria
 
 Verify mode persistence, mode-off parity, all four layouts, Light / Dark,
 desktop pointer movement, touch, browser Back / Forward, keyboard focus,
-reduced motion, and the 90/100/110% zoom range. Do not claim browser validation
-from a successful TypeScript/build workflow alone.
-
+reduced motion and the 90/100/110% zoom range. A successful TypeScript/build
+workflow is not a substitute for in-browser visual validation.
 
 ## 42. Navbar responsive behavior
 
