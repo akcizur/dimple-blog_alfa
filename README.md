@@ -227,8 +227,8 @@ Preferences:
 ### Effects
 
 - popstate listener,
-- Escape listener pro search overlay,
-- focus search inputu.
+- Ctrl/Cmd+K focuses the inline search input,
+- Escape clears and blurs the active search input.
 
 ### Event behavior
 
@@ -385,35 +385,40 @@ Není zde:
 
 ## 13. Main navbar controls
 
-Navbar je bez Settings menu a bez subnavbaru.
+The navbar is one fixed-height, adaptive row. It does not open a second
+settings row or a detached search panel.
 
-Hlavní řádek obsahuje:
+The row contains:
 
-- Layout button,
-- Theme button,
-- Search button.
+- Dimple brand (and Back to posts on article detail),
+- four direct layout icon controls: List, Grid, Magazine, Compact,
+- Light / Dark theme toggle,
+- Spatial 2.0 toggle,
+- an always-visible Search pill input.
 
 ### Layout
 
-Jeden kruhový button. Kliknutím se cyklicky mění:
+Each of the four layout icons selects its layout directly. The selected mode
+has a quiet active surface and an accessible label/title.
 
-List → Grid → Magazine → Compact → List
+### Theme and Spatial
 
-Button zobrazuje pouze ikonu aktuálního layoutu.
-
-### Theme
-
-Jeden kruhový button. Kliknutím se přepíná:
-
-Light ↔ Dark
-
-Button zobrazuje pouze aktuální theme ikonu.
+Theme switches Light ↔ Dark. Spatial toggles the optional Ultra Spatial /
+Standard Depth layer. Both controls remain available while reading an article.
 
 ### Search
 
-Jeden kruhový button. Kliknutím se otevře search field jako překryvný panel pod 56px navbar.
+Search is a real pill input inside the same navbar row. It expands when focused
+and flexes to the available width; it never creates a second row or pushes the
+page content. Ctrl/Cmd+K focuses and selects the query. Escape clears and
+blurs the field. Matching remains accent-insensitive and searches article
+content as well as metadata.
 
-Lang a Scale controls byly odstraněny.
+On narrow viewports, controls compress and the Spatial label and brand wordmark
+can hide before any function is removed. Article detail hides only the
+irrelevant layout selector.
+
+Language and Scale controls remain out of scope.
 
 ## 14. Preferences
 
@@ -539,16 +544,13 @@ Design je proto úzký editorial column, ne široký dashboard.
 
 ### Main navbar
 
-- Dimple,
-- Layout,
-- Theme,
-- Search.
+All controls share the same 56px row: Dimple, four layout selectors, Theme,
+Spatial, and the flexible Search pill.
 
-### Search overlay
+### Search
 
-Search se otevírá pod navbarovou linií jako překryvný panel.
-
-Panel je mimo běžný layout flow, takže otevření search neposouvá obsah stránky.
+Search is permanently embedded in that row. Its pill grows on focus and
+shrinks with available width. No search overlay or second navbar row is rendered.
 
 ### Footer links
 
