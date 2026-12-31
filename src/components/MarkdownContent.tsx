@@ -4,7 +4,7 @@ function safeLink(destination: string) {
   const value = destination.trim()
   if (
     value.startsWith('#') ||
-    value.startsWith('/') ||
+    (value.startsWith('/') && !value.startsWith('//')) ||
     value.startsWith('./') ||
     value.startsWith('../') ||
     /^https?:\/\//i.test(value) ||
