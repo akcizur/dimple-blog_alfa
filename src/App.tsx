@@ -50,7 +50,7 @@ export default function App() {
   const [selectedPostId, setSelectedPostId] = useState<number | null>(() => {
     const value = new URLSearchParams(window.location.search).get('post')
     const id = value ? Number(value) : NaN
-    return Number.isInteger(id) && id > 0 ? id : null
+    return Number.isInteger(id) && id > 0 && posts.some(post => post.id === id) ? id : null
   })
 
   const pageRef = useRef<HTMLDivElement>(null)
@@ -453,10 +453,31 @@ export default function App() {
     : undefined
 
   useEffect(() => {
-    document.title = selectedPost?.seoTitle ?? 'Dimple | Independent writing'
-    const descriptionTag = document.querySelector<HTMLMetaElement>('meta[name="description"]')
-    if (descriptionTag) descriptionTag.content = selectedPost?.excerpt ??
+    const pageTitle = selectedPost?.seoTitle ?? 'Dimple | Independent writing'
+    const pageDescription = selectedPost?.excerpt ??
       'Dimple is an independent editorial space for writing about craft, ideas, and the work.'
+
+    document.title = pageTitle
+
+    const updateMeta = (selector: string, content: string) => {
+      const element = document.querySelector<HTMLMetaElement>(selector)
+      if (element) element.content = content
+    }
+
+    updateMeta('meta[name="description"]', pageDescription)
+    updateMeta('meta[property="og:title"]', pageTitle)
+    updateMeta('meta[property="og:description"]', pageDescription)
+    updateMeta('meta[property="og:type"]', selectedPost ? 'article' : 'website')
+    updateMeta('meta[name="twitter:title"]', pageTitle)
+    updateMeta('meta[name="twitter:description"]', pageDescription)
+
+    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')
+    if (canonical) {
+      const canonicalUrl = new URL(window.location.pathname, window.location.origin)
+      if (selectedPost) canonicalUrl.searchParams.set('post', String(selectedPost.id))
+      canonical.href = canonicalUrl.toString()
+      updateMeta('meta[property="og:url"]', canonical.href)
+    }
   }, [selectedPost])
 
   const filteredPosts = useMemo(() => {
@@ -743,6 +764,7 @@ export default function App() {
 
   return (
     <div className="app" onClick={handleAppClick} onPointerMove={handleGlowPointerMove} onPointerLeave={handleAppPointerLeave}>
+      <a className="skip-link" href="#main-content">Skip to content</a>
       <header ref={headerRef} className="site-header">
         <div className="header-inner">
           <div className="header-identity">
@@ -861,7 +883,7 @@ export default function App() {
       {selectedPost ? (
         <PostPage post={selectedPost} posts={posts} />
       ) : (
-        <main className="main-content">
+        <main className="main-content" id="main-content">
           <section className="hero">
             <h1 className="hero-title soft-emboss soft-emboss--canvas" data-transition-item="hero-title">
               Writing about craft,<br />ideas, and the work.
@@ -909,12 +931,7 @@ export default function App() {
             </div>
           )}
 
-          <section className="newsletter" data-transition-item="newsletter">
-            <div className="newsletter-copy">
-              <h3 className="soft-emboss soft-emboss--glass">Get it in your inbox</h3>
-              <p>Email subscriptions are not connected yet. This section will be activated when a real mailing service is configured.</p>
-            </div>
-          </section>
+
         </main>
       )}
         </div>
@@ -924,7 +941,7 @@ export default function App() {
         <div className="footer-inner">
           <div className="footer-copy">
             <span><strong>DIMPLE</strong> · Independent writing</span>
-            <span>© 2026</span>
+            <span>© {new Date().getFullYear()}</span>
           </div>
 
           <nav className="footer-links" aria-label="External links">
