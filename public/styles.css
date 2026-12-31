@@ -4873,3 +4873,148 @@ body,
       scale(1.001);
   }
 }
+
+
+/* -------------------------------------------------------------------------- */
+/* Editorial UX maintenance: accessibility, reading comfort and mobile cost    */
+/* -------------------------------------------------------------------------- */
+
+.app {
+  min-width: 320px;
+  overflow-x: clip;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 1000;
+  top: 8px;
+  left: 8px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 0 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(calc(-100% - 16px));
+  transition: transform 160ms ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+
+.nav-search:focus-within {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+
+.nav-search-input:focus,
+.nav-search-input:focus-visible {
+  outline: 0;
+}
+
+.nav-button,
+.settings-layout-option,
+.nav-search-clear,
+.footer-icon-link {
+  border-radius: 50%;
+}
+
+.back-link,
+.empty-search-reset,
+.skip-link {
+  border-radius: 999px;
+}
+
+#main-content {
+  scroll-margin-top: 72px;
+}
+
+.post-reading-body .markdown-content {
+  max-width: 66ch;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.post-reading-body .markdown-content p {
+  text-wrap: pretty;
+}
+
+.post-reading-body .markdown-content pre {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.post-reading-body .markdown-content :where(h2, h3) {
+  scroll-margin-top: 82px;
+}
+
+.search-match {
+  border-radius: 2px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .site-header,
+  .nav-search {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .app {
+    background-attachment: scroll;
+  }
+
+  .post-link[data-glow='true']::before,
+  .post-link[data-glow='true']::after,
+  .post-link > .post::after {
+    display: none !important;
+  }
+
+  [data-cursor-near='true'] {
+    translate: none !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero-title {
+    font-size: clamp(29px, 9.5vw, 36px);
+  }
+
+  .main-content {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .post-detail-title {
+    overflow-wrap: anywhere;
+  }
+
+  .post-neighbors {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skip-link {
+    transition: none;
+  }
+
+  html:focus-within {
+    scroll-behavior: auto;
+  }
+}
