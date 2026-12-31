@@ -8,17 +8,17 @@
 **GitHub Pages:** https://akcizur.github.io/dimple-blog_alfa/  
 **Website reference:** https://dimple.blog  
 **Default branch:** main  
-**Documented revision:** 24 November 2026 · exclusive motion framework
+**Documented revision:** 31 December 2026 · editorial UX and accessibility maintenance
 
 ---
 
 ## UX refresh
 
-The established Dimple design remains the visual source of truth: monochrome palette, existing typography, translucent surfaces, navbar proportions, card geometry, and motion language are preserved. The content layer now supports six full Markdown articles, long-form reading, and full-text search without replacing the original visual system.
+The established Dimple design remains the visual source of truth: monochrome palette, Google Sans and Fragment Mono, compact one-row navigation, four archive layouts, and restrained spatial transitions. The maintenance pass improves article metadata, curated related reading, keyboard focus, skip navigation, canonical/social metadata, and touch-device rendering. The inactive newsletter placeholder has been removed until a real subscription service exists.
 
 ## 1. Co projekt je
 
-KAAP je malá klientská webová aplikace pro publikační rozhraní Dimple. Vše běží v prohlížeči a produkční výstup je statický.
+Dimple je malý klientský publikační web. Vše běží v prohlížeči a produkční výstup je statický.
 
 Projekt aktuálně nemá:
 
@@ -54,7 +54,7 @@ Hlavní technické části:
 | package name | dimple |
 | application brand | Dimple |
 | website | dimple.blog |
-| Pages site | /kaap/ |
+| Pages site | /dimple-blog_alfa/ |
 
 Repository name a UI identity nejsou stejné. To je současný záměrný stav.
 
