@@ -54,7 +54,7 @@ export function PostCard({ post, mode, index, searchQuery, articleClassName }: P
   } as CSSProperties
   if (mode === 'compact') {
     return (
-      <a className="post-link" href={`?post=${post.id}`} style={viewTransitionStyle} aria-label={`Read ${post.title}`} data-transition-item="post-card" data-post-id={post.id} data-glow="true"><article className={articleClassName} tabIndex={0}>
+      <a className="post-link" href={`?post=${post.id}`} style={viewTransitionStyle} aria-label={`Read ${post.title}`} data-transition-item="post-card" data-post-id={post.id} data-glow="true"><article className={articleClassName}>
         <div className="compact-copy">
           <span className="post-category">{highlightSearchMatch(post.category, searchQuery)}</span>
           <span className="compact-title">{highlightSearchMatch(post.title, searchQuery)}</span>
@@ -68,7 +68,7 @@ export function PostCard({ post, mode, index, searchQuery, articleClassName }: P
     return (
       <a className="post-link" href={`?post=${post.id}`} style={viewTransitionStyle} aria-label={`Read ${post.title}`} data-transition-item="post-card" data-post-id={post.id} data-glow="true"><article
         className={`${articleClassName}${index === 0 ? ' is-featured' : ''}`}
-        tabIndex={0}
+       
       >
         <div className="post-kicker">{highlightSearchMatch(post.category, searchQuery)} · <span className="post-kicker-date">{post.date}</span></div>
         <h4 className="soft-emboss soft-emboss--glass">{highlightSearchMatch(post.title, searchQuery)}</h4>
@@ -79,7 +79,7 @@ export function PostCard({ post, mode, index, searchQuery, articleClassName }: P
 
   if (mode === 'grid') {
     return (
-      <a className="post-link" href={`?post=${post.id}`} style={viewTransitionStyle} aria-label={`Read ${post.title}`} data-transition-item="post-card" data-post-id={post.id} data-glow="true"><article className={articleClassName} tabIndex={0}>
+      <a className="post-link" href={`?post=${post.id}`} style={viewTransitionStyle} aria-label={`Read ${post.title}`} data-transition-item="post-card" data-post-id={post.id} data-glow="true"><article className={articleClassName}>
         <div className="post-kicker">{highlightSearchMatch(post.category, searchQuery)}</div>
         <h4 className="soft-emboss soft-emboss--glass">{highlightSearchMatch(post.title, searchQuery)}</h4>
         <p>{highlightSearchMatch(post.excerpt, searchQuery)}</p>
@@ -89,7 +89,7 @@ export function PostCard({ post, mode, index, searchQuery, articleClassName }: P
   }
 
   return (
-    <a className="post-link" href={`?post=${post.id}`} style={viewTransitionStyle} aria-label={`Read ${post.title}`} data-transition-item="post-card" data-post-id={post.id} data-glow="true"><article className={articleClassName} tabIndex={0}>
+    <a className="post-link" href={`?post=${post.id}`} style={viewTransitionStyle} aria-label={`Read ${post.title}`} data-transition-item="post-card" data-post-id={post.id} data-glow="true"><article className={articleClassName}>
       <h4 className="soft-emboss soft-emboss--glass">{highlightSearchMatch(post.title, searchQuery)}</h4>
       <p>{highlightSearchMatch(post.excerpt, searchQuery)}</p>
       <div className="post-meta">
