@@ -12,18 +12,18 @@ export function PostPage({ post, posts }: PostPageProps) {
   const olderPost = posts[postIndex + 1]
   const newerPost = postIndex > 0 ? posts[postIndex - 1] : undefined
 
-  const sameCategory = posts.filter(
-    item => item.id !== post.id && item.category === post.category,
+  const curatedRelated = post.relatedIds
+    .map(id => posts.find(item => item.id === id))
+    .filter((item): item is Post => Boolean(item))
+  const fallbackRelated = posts.filter(
+    item => item.id !== post.id && !post.relatedIds.includes(item.id),
   )
-  const otherPosts = posts.filter(
-    item => item.id !== post.id && item.category !== post.category,
-  )
-  const relatedPosts = [...sameCategory, ...otherPosts].slice(0, 2)
+  const relatedPosts = [...curatedRelated, ...fallbackRelated].slice(0, 2)
   const articleNumber = String(Math.max(postIndex + 1, 1)).padStart(2, '0')
   const articleTotal = String(posts.length).padStart(2, '0')
 
   return (
-    <main className="main-content post-page">
+    <main className="main-content post-page" id="main-content">
       <div className="post-page-topline">
         <span className="post-page-context">READING VIEW</span>
         <span className="post-page-index">
@@ -49,7 +49,7 @@ export function PostPage({ post, posts }: PostPageProps) {
         <div className="post-detail-meta" data-transition-item="post-meta">
           <span className="post-detail-readtime">{post.readTime} read</span>
           <span className="post-detail-meta-dot" aria-hidden="true">·</span>
-          <span className="post-detail-meta-label">Independent writing</span>
+          <span className="post-detail-meta-label">{post.wordCount.toLocaleString()} words</span>
         </div>
 
         <div className="post-detail-rule" data-transition-item="post-rule" />
